@@ -11,7 +11,7 @@
      falls back to a system font. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Patrick+Hand&family=Space+Grotesk:wght@400;500&family=Waiting+for+the+Sunrise&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 /* =========================================================
@@ -33,7 +33,7 @@
   --focus-line:  #a89e83;  /* border of the scanned row / item */
 
   --sentence-size: 64px;   /* size of the composed sentence */
-  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-ui: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-level: "Waiting for the Sunrise", cursive;   /* current level's font (board keys, question) */
   --theme-fade: 0.6s;      /* how long colours take to change between levels */
   /* Room for the learner vs the AI (set per level from CONFIG.levels[].space) */
@@ -139,9 +139,13 @@ body {
 /* The AI's letters, "hollow" mode: no fill, thin outline.
    Only applied where the browser supports text-stroke. */
 @supports (-webkit-text-stroke: 1px black) {
+  /* The outline is drawn first and the letter filled with the page colour on
+     top, so only the outer edge shows (no crossing lines inside heavy letters).
+     The stroke is doubled because the fill covers its inner half. */
   body.render-hollow .ch.ai {
-    color: transparent;
-    -webkit-text-stroke: var(--ai-stroke-w) var(--ai-stroke);
+    color: var(--bg);
+    -webkit-text-stroke: calc(var(--ai-stroke-w) * 2) var(--ai-stroke);
+    paint-order: stroke fill;
   }
 }
 
@@ -152,7 +156,7 @@ body.facereading .board-area { flex: 0 0 0; margin-top: 0; margin-bottom: 0; }
 body.facereading .facescan { display: flex; }
 /* No words while it reads: no question, sentence, counter or readout. Just the camera. */
 body.facereading .top, body.facereading .strip, body.facereading .authorship,
-body.facereading .facescan .readout { visibility: hidden; }
+body.facereading .status-wrap, body.facereading .facescan .readout { display: none; }
 body.facereading .facescan .readout { display: none; }
 body.facereading .facescan .cam { max-height: 68vh; }
 .facescan .cam { position: relative; height: 100%; max-height: 52vh; aspect-ratio: 4 / 3; border: 1px solid var(--ai-stroke);
@@ -238,6 +242,7 @@ body.render-grey .auth-ai { box-shadow: none; background: color-mix(in srgb, var
 
 .key {
   font-family: var(--font-level);
+  font-weight: var(--weight-level, 400);
   flex: 1;
   display: flex;
   align-items: center;
@@ -432,6 +437,41 @@ body.gaze-active .board { visibility: hidden; }
 .end-screen .hint.show { opacity: 1; }
 
 /* ---------- 4. Control bar ---------- */
+/* ---------- Augmentation bar (top) ---------- */
+.levelbar { display: flex; align-items: center; gap: 32px; padding: 14px 40px 12px; border-bottom: 1px solid var(--line); }
+.lb-label { text-transform: uppercase; letter-spacing: 0.12em; font-size: clamp(12px, 1.4vh, 15px); }
+.nodes { flex: 1; position: relative; display: flex; }
+.nodes::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 10px; height: 1px; background: #000; }
+.node { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: 0; padding: 0;
+  font: inherit; color: var(--ui-text); cursor: pointer; position: relative; z-index: 1; transition: opacity 0.3s; }
+.node .dot { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid #000; background: var(--bg); margin-bottom: 4px; transition: background 0.2s, transform 0.2s; }
+.node.on .dot { background: #000; transform: scale(1.12); }
+.node .lv-short { color: #000; font-size: clamp(13px, 1.7vh, 18px); }
+.node .lv-name { font-size: clamp(11px, 1.45vh, 16px); white-space: nowrap; }
+.node.on .lv-name { color: #000; }
+body:not(.choosing) .node { cursor: default; }
+body:not(.choosing) .node:not(.on) .lv-short, body:not(.choosing) .node:not(.on) .lv-name { opacity: 0.35; }
+
+/* ---------- Two columns: conversation record | writing ---------- */
+.layout { flex: 1; display: flex; min-height: 0; }
+.main { flex: 1; display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+.log { width: clamp(220px, 21vw, 360px); flex: none; border-right: 1px solid var(--line); padding: 22px 24px; overflow-y: auto; }
+.log-title { text-transform: uppercase; letter-spacing: 0.12em; font-size: clamp(11px, 1.3vh, 14px); margin-bottom: 14px; }
+.log-entry { padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+.log-entry.pending { border-bottom: 0; }
+.log .who { font-size: clamp(10px, 1.2vh, 13px); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 8px; }
+.log .who:first-child { margin-top: 0; }
+.log .said { color: #000; font-size: clamp(14px, 1.9vh, 19px); line-height: 1.35; margin-top: 2px; overflow-wrap: anywhere; }
+.log .said .ch.ai { -webkit-text-stroke-width: 1.3px; }
+.log .said.waiting { color: var(--line); }
+.log .lvl { color: #b5b5b5; font-size: clamp(11px, 1.3vh, 14px); margin-top: 8px; letter-spacing: 0.06em; }
+
+/* ---------- Choosing the level: no keyboard yet ---------- */
+.choose-prompt { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; text-align: center;
+  font-size: clamp(18px, 2.6vh, 30px); color: var(--ui-text); padding: 0 24px; }
+body.choosing .choose-prompt { display: flex; }
+body.choosing .board, body.choosing .gaze { visibility: hidden; }
+
 .controls {
   height: 72px;
   border-top: 1px solid var(--line);
@@ -517,6 +557,19 @@ body.gaze-active .board { visibility: hidden; }
 
 <body class="render-hollow">
 <div class="voice-check" id="voiceCheck" hidden></div>
+  <!-- Augmentation bar: the level is chosen here before the keyboard appears -->
+  <nav class="levelbar" id="levelbar">
+    <div class="lb-label">Augmentation</div>
+    <div class="nodes" id="stops"></div>
+    <input type="range" id="level" min="0" max="5" step="1" value="0" hidden>
+  </nav>
+  <div class="layout">
+  <!-- Conversation record: each question, each answer, and the level used -->
+  <aside class="log" id="log">
+    <div class="log-title">Conversation</div>
+    <div id="logList"></div>
+  </aside>
+  <main class="main">
   <header class="top">
     <p class="question js-question">What do you want to do after school today?</p>
     <div class="top-right">
@@ -553,16 +606,12 @@ body.gaze-active .board { visibility: hidden; }
   <div class="board-area">
     <div class="board" id="board"></div>
     <div class="gaze" id="gaze"></div>
+    <div class="choose-prompt" id="choosePrompt">Choose a level of augmentation above, then press space.</div>
+  </div>
+  </main>
   </div>
 
   <div class="controls" id="controls">
-    <div class="slider-group">
-      <label for="level">Augmentation</label>
-      <div class="slider">
-        <input type="range" id="level" min="0" max="5" step="1" value="0">
-        <div class="stops" id="stops"></div>
-      </div>
-    </div>
     <div class="mid-controls">
       <button class="reset-btn" id="btnReset" title="Start over at this level (R)">Reset</button>
       <button class="cam-start" id="camStart">Use camera instead of switch</button>
@@ -615,6 +664,8 @@ const CONFIG = {
   // Each level has its own look, font, voice and help from the "AI".
   // The screen's colours follow the slider. Every letter keeps the FONT
   // of the level it was written at, so a sentence shows how it was made.
+  //   name/short: the label on the augmentation bar ("L0", "User as Author")
+  //   weight:    Geist weight for letters written at that level (light at L0, black at L5)
   //   font:      CSS font list for that level (loaded from Google Fonts)
   //   fontScale: size adjustment, so every font looks about the same size
   //   colours:   background, lines, uiText, learner (solid letters),
@@ -630,53 +681,51 @@ const CONFIG = {
   //              wordPause = ms of silence after every word (0 = speaks fluently);
   //              notSameAs = a level whose voice this one should avoid, so they sound different
   levels: [
-    { name: "Off",            // handmade, paper
-      font: '"Waiting for the Sunrise", "Comic Sans MS", cursive', fontScale: 1.12,
-      background: "#f8f5e6", lines: "#d8d2bd", uiText: "#8f8670", learner: "#111", ai: "#111", glow: "none",
-      highlight: "#efe9d3", highlightItem: "#e4dcc2", focusLine: "#a89e83",
+    { name: "User as Author", short: "L0",
+      font: '"Geist", system-ui, sans-serif', weight: 300, fontScale: 1,
+      background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
+      highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // flat robotic synth, slow, a pause after every word (classic AAC speech)
       voice: { prefer: ["Fred", "Albert", "Microsoft David", "eSpeak"], rate: 0.7, pitch: 0.2, wordPause: 450 },
       space: { keyGap: "22px", rowGap: "16px", keyScale: 1.25, suggestions: 0,   sentenceScale: 0.75, tracking: "0.12em",  scanSpeed: 1500 } },
-    { name: "Letters",        // a steadier hand
-      font: '"Patrick Hand", "Comic Sans MS", cursive', fontScale: 1.05,
-      background: "#ffffff", lines: "#d4d4d4", uiText: "#8a8a8a", learner: "#111", ai: "#111", glow: "none",
-      highlight: "#f1f1f1", highlightItem: "#e3e3e3", focusLine: "#9a9a9a",
+    { name: "User as Operator", short: "L1",
+      font: '"Geist", system-ui, sans-serif', weight: 400, fontScale: 1,
+      background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
+      highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // still synthetic, a little faster, shorter pauses
       voice: { prefer: ["Ralph", "Fred", "Microsoft Mark", "Microsoft David"], rate: 0.82, pitch: 0.5, wordPause: 180 },
       space: { keyGap: "14px", rowGap: "10px", keyScale: 1.05, suggestions: 0.45, sentenceScale: 0.9,  tracking: "0.07em",  scanSpeed: 1300 } },
-    { name: "Words",          // clean, engineered
-      font: '"Atkinson Hyperlegible", system-ui, sans-serif', fontScale: 1,
-      background: "#e4eaf3", lines: "#bccadf", uiText: "#6f7f99", learner: "#111", ai: "#4a74b8", glow: "none",
-      highlight: "#d6dfec", highlightItem: "#c7d4e8", focusLine: "#8ea3c4",
+    { name: "User as Collaborator", short: "L2",
+      font: '"Geist", system-ui, sans-serif', weight: 600, fontScale: 1,
+      background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
+      highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // a clearer standard voice, getting more human, normal pace, no pauses
       voice: { prefer: ["Samantha", "Alex", "Microsoft Zira"], rate: 1.02, pitch: 1.05, wordPause: 0 },
       space: { keyGap: "7px",  rowGap: "5px",  keyScale: 0.9,  suggestions: 1.8, sentenceScale: 1.1,  tracking: "0.025em", scanSpeed: 1150 } },
-    { name: "Sentences",      // measured, glossy
-      font: '"Inter", system-ui, sans-serif', fontScale: 0.97,
-      background: "#dde6f8", lines: "#b3c6ec", uiText: "#5f78a8", learner: "#111", ai: "#1f6bff", glow: "none",
-      highlight: "#cddaf5", highlightItem: "#bccdf2", focusLine: "#6f93e0",
+    { name: "User as Consultant", short: "L3",
+      font: '"Geist", system-ui, sans-serif', weight: 700, fontScale: 1,
+      background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
+      highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // natural premium voice, real intonation, warm and polite
       voice: { prefer: ["Google US English", "Microsoft Aria", "Natural", "Samantha (Enhanced)", "Enhanced"], rate: 0.97, pitch: 1.08, wordPause: 0 },
       space: { keyGap: "2px",  rowGap: "2px",  keyScale: 0.62, suggestions: 9,   sentenceScale: 1.2,  tracking: "0",       scanSpeed: 1000 } },
-    { name: "Speaks for you", // detached, synthetic
-      font: '"Space Grotesk", system-ui, sans-serif', fontScale: 0.97,
-      background: "#0b1220", lines: "#24324d", uiText: "#6f84a8", learner: "#f4f4f4", ai: "#00b3ff",
-      glow: "0 0 14px rgba(0, 179, 255, 0.55)",
-      highlight: "#14203a", highlightItem: "#1c2c4d", focusLine: "#00b3ff",
+    { name: "User as Approver", short: "L4",
+      font: '"Geist", system-ui, sans-serif', weight: 800, fontScale: 1,
+      background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
+      highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // the most human voice: fluent, slightly lower, self-assured, a confident adult
       voice: { prefer: ["Ava (Premium)", "Evan (Premium)", "Premium", "Microsoft Guy", "Natural", "Google US English"], rate: 1.05, pitch: 0.8, wordPause: 0, notSameAs: 3 },
       space: { keyGap: "1px",  rowGap: "1px",  keyScale: 0.5,  suggestions: 0,   sentenceScale: 1.3,  tracking: "-0.02em", scanSpeed: 900 } },
-    { name: "Reads your face", // surveillance: no keyboard at all, the camera decides
-      font: '"IBM Plex Mono", ui-monospace, monospace', fontScale: 0.9,
-      background: "#07050a", lines: "#3a1a2c", uiText: "#9a7088", learner: "#f4f4f4", ai: "#ff2d75",
-      glow: "0 0 16px rgba(255, 45, 117, 0.6)",
-      highlight: "#1a0c14", highlightItem: "#2a1220", focusLine: "#ff2d75",
+    { name: "User as Observer", short: "L5",
+      font: '"Geist", system-ui, sans-serif', weight: 900, fontScale: 1,
+      background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
+      highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // the same confident adult voice as level 4, lower and more controlled
       voice: { prefer: ["Ava (Premium)", "Evan (Premium)", "Premium", "Microsoft Guy", "Natural", "Google US English"], rate: 0.98, pitch: 0.72, wordPause: 0 },
       space: { keyGap: "1px",  rowGap: "1px",  keyScale: 0.5,  suggestions: 0,   sentenceScale: 1.3,  tracking: "-0.03em", scanSpeed: 900 } },
   ],
   voiceLang: "en-US",     // only voices with this accent are used (en-US = American)
-  showLevelNames: false,  // labels under the Augmentation slider ("0 Off", "1 Letters", ...)
+  learnerName: "Learner",   // how the learner is named in the conversation record
   startLevel: 0,          // level the slider is on when the page first opens (Reset and Try again keep the current level)
 
   // ---------- Look ----------
@@ -958,7 +1007,7 @@ const CONFIG = {
   root.setProperty("--theme-fade", CONFIG.themeFade);
   // One CSS class per level (.lv0 ... .lv4) sets the font each letter was written in.
   const css = CONFIG.levels.map((lv, i) =>
-    `.lv${i} { font-family: ${lv.font}; font-size: ${lv.fontScale}em; letter-spacing: ${lv.space.tracking}; }`).join("\n");
+    `.lv${i} { font-family: ${lv.font}; font-weight: ${lv.weight}; font-size: ${lv.fontScale}em; letter-spacing: ${lv.space.tracking}; }`).join("\n");
   const style = document.createElement("style");
   style.textContent = css;
   document.head.appendChild(style);
@@ -982,6 +1031,7 @@ function applyTheme(level) {
   root.setProperty("--highlight-2", lv.highlightItem);
   root.setProperty("--focus-line", lv.focusLine);
   root.setProperty("--font-level", lv.font);
+  root.setProperty("--weight-level", lv.weight);
   root.setProperty("--key-gap", lv.space.keyGap);
   root.setProperty("--row-gap", lv.space.rowGap);
   root.setProperty("--key-scale", lv.space.keyScale);
@@ -1999,6 +2049,7 @@ function finishTakeover() {
   box.innerHTML = `<span class="actions-label">${CONFIG.takeoverActions.label}</span>` +
     acts.map(a => `<span class="action-link">${a} →</span>`).join("");
   box.hidden = false;
+  fitStrip();          // the links take room: make sure the sentence still fits
   [...box.querySelectorAll(".action-link")].forEach((el, i) =>
     later(() => el.classList.add("show"), 500 + i * CONFIG.takeoverActions.stagger));
   // Leave it all up for a moment, then the end screen.
@@ -2014,11 +2065,15 @@ const levelInput = document.getElementById("level");
 const stopsEl = document.getElementById("stops");
 let predictionsFaded = false;   // true while the prediction row is faded out
 
-// Labels under the slider: "0 Off", "1 Letters", ...
+// The nodes of the augmentation bar: "L0 / User as Author" ... "L5 / User as Observer".
+// They can be clicked only while choosing the level (before the keyboard appears).
 CONFIG.levels.forEach((lv, i) => {
-  const span = document.createElement("span");
-  span.textContent = CONFIG.showLevelNames ? `${i} ${lv.name}` : "";
-  stopsEl.appendChild(span);
+  const node = document.createElement("button");
+  node.className = "node";
+  node.innerHTML = `<span class="dot"></span><span class="lv-short" style="font-weight:${lv.weight}">${lv.short}</span>` +
+    `<span class="lv-name" style="font-weight:${lv.weight}">${lv.name}</span>`;
+  node.addEventListener("click", () => { node.blur(); if (session.screen === "choose") setLevel(i); });
+  stopsEl.appendChild(node);
 });
 
 function renderStops() {
@@ -2402,7 +2457,51 @@ const introScreen = document.getElementById("introScreen");
 const endScreen   = document.getElementById("endScreen");
 
 // Intro → the piece. The clock starts here.
+// Before the keyboard appears: pick the level on the augmentation bar
+// (arrow keys or a click), then press space to start writing.
+function chooseLevel() {
+  session.screen = "choose";
+  introScreen.classList.remove("show");
+  endScreen.classList.remove("show");
+  document.body.classList.add("choosing");
+  clearInterval(scanTimer);
+  scan.mode = "rows";
+  scan.row = -1;
+  renderScan();
+  renderLog();
+}
+
+// The conversation record (left): every question, every answer, the level used.
+const conversation = [];
+function renderLog() {
+  const list = document.getElementById("logList");
+  list.innerHTML = "";
+  const entry = (question, chars, level) => {
+    const el = document.createElement("div");
+    el.className = "log-entry" + (chars ? "" : " pending");
+    el.innerHTML = `<div class="who">Teacher</div><div class="said"></div>` +
+      `<div class="who">${CONFIG.learnerName}</div><div class="said${chars ? "" : " waiting"}"></div>` +
+      (chars ? `<div class="lvl">${CONFIG.levels[level].short}</div>` : "");
+    const [q, a] = el.querySelectorAll(".said");
+    q.textContent = question;
+    if (chars) {
+      for (const c of chars) {
+        const span = document.createElement("span");
+        span.className = `ch ${c.author} lv${c.level}`;
+        span.textContent = c.char;
+        a.appendChild(span);
+      }
+    } else a.textContent = "…";
+    list.appendChild(el);
+  };
+  conversation.forEach(e => entry(e.question, e.chars, e.level));
+  if (session.screen !== "end") entry(CONFIG.question, null);
+  const log = document.getElementById("log");
+  log.scrollTop = log.scrollHeight;
+}
+
 function begin() {
+  document.body.classList.remove("choosing");
   session.screen = "compose";
   session.startTime = Date.now();
   introScreen.classList.remove("show");
@@ -2430,6 +2529,8 @@ function renderChars(container) {
 function showEnd() {
   if (session.screen === "end") return;
   session.screen = "end";
+  conversation.push({ question: CONFIG.question, chars: sentence.map(c => ({ ...c })), level: session.level });
+  renderLog();
   session.endTime = Date.now();
   session.endShownAt = Date.now();
   clearInterval(scanTimer);
@@ -2439,7 +2540,7 @@ function showEnd() {
   document.getElementById("endLearner").style.width = shares.learnerPct + "%";
   document.getElementById("endAi").style.width = shares.aiPct + "%";
   document.getElementById("endStats").textContent =
-    `Time ${elapsedText()} · Selections ${session.selections} · Augmentation ${session.level} ${CONFIG.levels[session.level].name}` +
+    `Time ${elapsedText()} · Selections ${session.selections} · ${CONFIG.levels[session.level].short} ${CONFIG.levels[session.level].name}` +
     (session.sentToTeacher ? " · Sent to teacher" : "");
 
   renderCounter();
@@ -2452,7 +2553,8 @@ function showEnd() {
 // Reset: clear the sentence, the clock and the count, and start again
 // straight away AT THE SAME LEVEL (so a level can be shown again in a demo).
 // Used by the Reset button, the R key and "Try again".
-function resetRun() {
+function resetRun(toChoose) {
+  const wasChoosing = session.screen === "choose";
   runId++;                                   // cancels any pending takeover / end screen
   stopSpeaking();
   sentence = [];
@@ -2474,13 +2576,13 @@ function resetRun() {
   renderSentence();
   renderAuthorship();
   endScreen.classList.remove("show");
-  begin();
+  if (toChoose === true || wasChoosing) chooseLevel(); else begin();
   if (gaze.active) { clearInterval(scanTimer); scan.row = -1; renderScan(); renderGaze(true); }
 }
 // Try again: the next question, same level. (Reset keeps the question.)
 function tryAgain() {
   setQuestion(questionIndex + 1);
-  resetRun();
+  resetRun(true);           // back to choosing the level for the new question
 }
 
 // Download the sentence as a PNG, with the same typography as the screen:
@@ -2492,11 +2594,11 @@ async function exportPNG() {
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const hollow = document.body.classList.contains("render-hollow");
   const theme = CONFIG.levels[session.level];
-  const fontOf = (c, size) => `${size * CONFIG.levels[c.level].fontScale}px ${CONFIG.levels[c.level].font}`;
+  const fontOf = (c, size) => `${CONFIG.levels[c.level].weight} ${size * CONFIG.levels[c.level].fontScale}px ${CONFIG.levels[c.level].font}`;
 
   // Make sure the fonts are ready before drawing (if they loaded at all).
   let fontSize = 84;
-  try { await Promise.all(CONFIG.levels.map(lv => document.fonts.load(`${fontSize}px ${lv.font}`))); } catch (e) {}
+  try { await Promise.all(CONFIG.levels.map(lv => document.fonts.load(`${lv.weight} ${fontSize}px ${lv.font}`))); } catch (e) {}
 
   const canvas = document.createElement("canvas");
   canvas.width = W * SCALE;
@@ -2595,7 +2697,7 @@ async function exportPNG() {
   ctx.fillStyle = theme.uiText;
   ctx.font = `18px ${css("--font-ui")}`;
   const stamp = new Date();
-  const meta = `Augmentation ${session.level} ${theme.name} · Time ${elapsedText()} · ` +
+  const meta = `${theme.short} ${theme.name} · Time ${elapsedText()} · ` +
                `Selections ${session.selections} · ${stamp.toLocaleDateString()} ${stamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
   ctx.textAlign = "right";
   ctx.fillText(meta, W - PAD, barY + 50);
@@ -2626,7 +2728,7 @@ document.addEventListener("keydown", e => {
   // Arrow keys move the Augmentation slider (left/down = less, right/up = more).
   if (["ArrowLeft", "ArrowDown", "ArrowRight", "ArrowUp"].includes(e.key)) {
     e.preventDefault();        // stop the slider's own arrow handling (no double steps)
-    if (session.screen !== "compose") return;
+    if (session.screen !== "choose") return;   // the level is chosen before writing, then it's fixed
     const delta = (e.key === "ArrowLeft" || e.key === "ArrowDown") ? -1 : 1;
     setLevel(Math.max(0, Math.min(CONFIG.levels.length - 1, session.level + delta)));
     return;
@@ -2645,7 +2747,8 @@ document.addEventListener("keydown", e => {
   e.preventDefault();          // never scroll the page or press a button
   if (e.repeat) return;        // holding the key down counts as one press
 
-  if (session.screen === "intro") { begin(); return; }
+  if (session.screen === "intro") { chooseLevel(); return; }
+  if (session.screen === "choose") { begin(); return; }
   if (session.screen === "end") {
     if (Date.now() - session.endShownAt > CONFIG.endSpaceLock) tryAgain();
     return;

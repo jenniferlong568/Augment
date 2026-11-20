@@ -1,6 +1,6 @@
 # Augmented Keyboard Interaction
 
-An interactive piece about the verb *augment*. The viewer answers one question with a single switch (the spacebar). A scripted "AI" offers to finish their words and sentences. Every letter remembers who wrote it: the learner's letters are solid, and the AI's letters are hollow outlines. As augmentation rises, the screen moves from handwritten paper to a glowing machine, and the voice from robotic to human.
+An interactive piece about the verb *augment*. The viewer first chooses a level of augmentation on the bar at the top (from **L0 User as Author** to **L5 User as Observer**), then answers a teacher's question with a single switch (the spacebar). A scripted "AI" offers to finish their words and sentences. Every letter remembers who wrote it: the learner's letters are solid, and the AI's letters are hollow outlines. The page is black and white at every level and set in Geist, and the type gets heavier with each level, so a sentence shows how much was augmented. The voice moves from robotic to human. A conversation record on the left keeps every question, every answer, and the level used.
 
 ## How to run it
 
@@ -13,28 +13,28 @@ An interactive piece about the verb *augment*. The viewer answers one question w
 
 | Key | What it does |
 |---|---|
-| Space | The switch. On the intro: begin. While writing: open the highlighted row, then choose the highlighted key. On the end screen: try again (after 2.5 s). |
-| ← ↓ / → ↑ | Move the Augmentation slider down / up (the mouse works too). |
-| R | Reset: start over at the same level (same as the Reset button). |
+| Space | The switch. On the intro: go to choosing the level. While choosing: start writing at that level. While writing: open the highlighted row, then choose the highlighted key. On the end screen: try again (after 2.5 s). |
+| ← ↓ / → ↑ | While choosing the level: move along the augmentation bar (clicking a node works too). The level is fixed once writing starts. |
+| R | Reset: start over at the same level and question (same as the Reset button). |
 | V | Voice check: shows which voice each level found on this computer, with a Test button for each. Press V again to close. |
-| Mouse | Reset, the hollow/grey toggle, the camera button, and Try again / Export on the end screen. |
+| Mouse | The level nodes (while choosing), Reset, the hollow/grey toggle, the camera button, and Try again / Export on the end screen. |
 
 ## The flow
 
-Intro → write an answer → **SPEAK** (or level 4 speaks for you) → end screen with the sentence, the authorship bar, time and selections → **Export** saves a PNG → **Try again** or **Reset** starts over at the same level.
+Intro → **choose the level** on the bar at the top → space → the keyboard appears → write an answer → **SPEAK** (or L3–L5 speak for you) → end screen with the sentence, the authorship bar, time and selections → the answer is added to the conversation record with its level (e.g. "L2") → **Export** saves a PNG → **Try again** asks the next question and goes back to choosing the level; **Reset** starts the same question again at the same level.
 
 ## The six levels
 
-| Level | Look and font | What the AI offers | Voice |
+| Level | Weight (Geist) | What the AI offers | Voice |
 |---|---|---|---|
-| 0 Off | cream paper, Waiting for the Sunrise | nothing | flat robotic synth, slow, a pause after every word (classic AAC) |
-| 1 Letters | white, Patrick Hand | 3 next letters | still synthetic, a little faster, shorter pauses |
-| 2 Words | pale blue-grey, Atkinson Hyperlegible | 3 word completions | a clearer standard voice, normal pace, no pauses |
-| 3 Sentences | light blue, Inter | after one letter the keyboard goes and 4 sentences that **begin with that letter** take its place | a natural, premium voice (Siri / "natural" voices), warm and polite |
-| 4 Speaks for you | dark navy, Space Grotesk, glowing blue | no suggestions; after one letter, writes a formal sentence and speaks it without asking | the most human voice on the computer, slightly lower and self-assured (a different voice from level 3 when one exists) |
-| 5 Reads your face | near-black, IBM Plex Mono, glowing pink | nothing: the camera turns on by itself, a face box tracks the learner, it announces a mood with a confident percentage ("MOOD: TIRED · 92%"), writes a sentence for that mood and speaks it. While it reads, the screen shows only the camera: no question, no text, no explanation | the level 4 voice, lower and more controlled |
+| L0 User as Author | Light (300) | nothing | flat robotic synth, slow, a pause after every word (classic AAC) |
+| L1 User as Operator | Regular (400) | 3 next letters | still synthetic, a little faster, shorter pauses |
+| L2 User as Collaborator | SemiBold (600) | 3 word completions | a clearer standard voice, normal pace, no pauses |
+| L3 User as Consultant | Bold (700) | after one letter the keyboard goes and 4 sentences that **begin with that letter** take its place | a natural voice, warm and polite |
+| L4 User as Approver | ExtraBold (800) | no suggestions; after one letter, writes a formal sentence and speaks it without asking | the most human voice on the computer, lower and self-assured |
+| L5 User as Observer | Black (900) | nothing: the camera turns on by itself, a face box tracks the learner, it picks a mood, writes a sentence for that mood and speaks it. While it reads, the main area shows only the camera | the level 4 voice, lower and more controlled |
 
-The learner's letters are always solid, and the AI's are always hollow outlines (or faded, in "grey" mode). The screen's colours follow the slider, but **every letter keeps the font of the level it was written at**, so a sentence shows how it was made. The authorship bar under the sentence shows the learner's share (solid) against the AI's (outlined), with no numbers.
+The learner's letters are always solid black, and the AI's are always black outlines (or faded, in "grey" mode). **Every letter keeps the weight of the level it was written at.** The authorship bar under the sentence shows the learner's share (solid) against the AI's (outlined), with no numbers. As the level rises the keys shrink and crowd together while the AI's suggestions and sentence grow.
 
 ## CONFIG
 
@@ -45,7 +45,8 @@ All the tunable values are in one `CONFIG` object at the top of the `<script>` b
 - `itemPasses`: how many times the highlight goes across an open row before going back to rows (1 = one pass, so a wrong row costs little).
 
 **Levels** (`levels`, one entry per level, 0 to 4)
-- `name`: the label under the slider.
+- `name`, `short`: the labels on the augmentation bar ("User as Author", "L0"). `short` is also what the conversation record shows under each answer.
+- `weight`: the Geist weight letters are written in at that level (300 to 900).
 - `font`, `fontScale`: the font letters are written in at that level, and a size tweak so all the fonts look about the same size.
 - `background`, `lines`, `uiText`: the page, borders and UI text at that level.
 - `learner`: colour of the learner's solid letters (off-white at level 4 so they show on navy).
@@ -57,7 +58,7 @@ All the tunable values are in one `CONFIG` object at the top of the `<script>` b
 - `voice.wordPause`: silence (ms) after every word. 450 at level 0, 180 at level 1, 0 (fluent) from level 2 up.
 - `voiceLang`: only voices with this accent are used (`en-US`, American). If the computer has none, any English voice is used.
 - `voice.notSameAs`: a level whose voice to avoid, so level 4 doesn't sound the same as level 3.
-- `showLevelNames`: show the level names under the Augmentation slider (`false` = no labels).
+- `learnerName`: how the learner is named in the conversation record ("Learner").
 - `startLevel`: the level when the page first opens.
 
 **Look**
