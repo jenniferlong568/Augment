@@ -1,0 +1,54 @@
+/* Shared look for the Essay and Visual research pages: black and white, Geist. */
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --muted: #6b6b6b;
+  --line: #d9d9d9;
+  --soft: #efefef;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 300;
+}
+a { color: inherit; }
+
+/* ---------- Site navigation: 1 Essay · 2 Visual research · 3 Build ---------- */
+.site-nav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 16px 40px;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px; letter-spacing: 0.02em;
+}
+.site-nav .site-name { font-weight: 600; text-decoration: none; }
+.site-nav ol { display: flex; gap: 28px; list-style: none; }
+.site-nav ol a { text-decoration: none; color: var(--muted); }
+.site-nav ol a span { margin-right: 6px; }
+.site-nav ol a:hover { color: var(--ink); }
+.site-nav ol a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+
+/* ---------- "Next" link at the bottom of a page ---------- */
+.next {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  margin: 72px auto 0; padding: 28px 40px 48px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.next a { text-decoration: none; }
+.next a.forward { font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; }
+.next a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.next .back { color: var(--muted); }
+
+/* Placeholder text that still needs replacing */
+.placeholder { color: var(--muted); background: var(--soft); border-radius: 4px; padding: 0 4px; }
+
+@media (max-width: 640px) {
+  .site-nav { padding: 12px 16px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .site-nav ol { gap: 16px; flex-wrap: wrap; }
+  .next { padding: 24px 16px 40px; }
+}

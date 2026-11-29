@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual research · Augmented Keyboard Interaction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  .intro { padding: 56px 40px 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .intro h1 { font-size: clamp(32px, 4.4vw, 56px); font-weight: 700; line-height: 1.05; }
+  .intro p { max-width: 520px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+
+  /* The frame: laid out at a fixed width (like a Figma frame), scaled to the window */
+  .frame-wrap { padding: 0 40px; }
+  .frame-box { position: relative; width: 100%; overflow: hidden; }
+  .frame { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+  .item { position: absolute; margin: 0; }
+  .item .pic { width: 100%; height: 100%; background: var(--soft); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .item .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .item .pic .ph { color: #a5a5a5; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 12px; overflow-wrap: anywhere; }
+  .item figcaption { margin-top: 8px; font-size: 13px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item figcaption a { color: var(--muted); text-decoration: none; }
+  .item figcaption a:hover { color: var(--ink); text-decoration: underline; }
+
+  .arrange-link { display: block; text-align: right; padding: 0 40px 24px; font-size: 12px; color: #c4c4c4; text-decoration: none; }
+  .arrange-link:hover { color: var(--muted); }
+
+  /* ---------- Arrange mode ---------- */
+  body.arranging .frame { background-image: linear-gradient(#f3f3f3 1px, transparent 1px), linear-gradient(90deg, #f3f3f3 1px, transparent 1px);
+    background-size: 40px 40px; outline: 1px dashed #bbb; }
+  body.arranging .item { cursor: move; touch-action: none; }
+  body.arranging .item figcaption a { pointer-events: none; }
+  body.arranging .item.sel { outline: 2px solid #000; outline-offset: 3px; }
+  .handle { display: none; position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; background: #fff; border: 2px solid #000; cursor: nwse-resize; touch-action: none; }
+  body.arranging .item.sel .handle { display: block; }
+  .size-tag { display: none; position: absolute; left: 0; top: -26px; font-size: 12px; background: #000; color: #fff; padding: 2px 6px; white-space: nowrap; }
+  body.arranging .item.sel .size-tag { display: block; }
+  .toolbar { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 30;
+    background: #fff; border: 1px solid #000; border-radius: 10px; padding: 10px 12px; gap: 8px; align-items: center; flex-wrap: wrap;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15); font-size: 13px; max-width: calc(100vw - 32px); }
+  body.arranging .toolbar { display: flex; }
+  .toolbar button, .toolbar label.btn { font: inherit; border: 1px solid #000; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  .toolbar button.primary { background: #000; color: #fff; }
+  .toolbar .sep { width: 1px; align-self: stretch; background: var(--line); }
+  .toolbar input[type=url] { font: inherit; width: 260px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; }
+  .toolbar .sel-only { display: none; gap: 8px; align-items: center; }
+  .toolbar.has-sel .sel-only { display: flex; }
+  .toolbar .note { color: var(--muted); }
+  .banner { display: none; margin: 0 40px 16px; padding: 10px 14px; background: var(--soft); border-radius: 6px; font-size: 14px; }
+  body.arranging .banner.show { display: block; }
+  .banner button { font: inherit; margin-left: 8px; text-decoration: underline; border: 0; background: none; cursor: pointer; }
+  .drop-hint { display: none; }
+  body.arranging .drop-hint { display: block; padding: 0 40px 12px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 640px) { .intro, .frame-wrap { padding-left: 16px; padding-right: 16px; } .arrange-link { padding-right: 16px; } }
+</style>
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="site-name" href="index.html">Augmented Keyboard Interaction</a>
+    <ol>
+      <li><a href="index.html"><span>1</span>Essay</a></li>
+      <li><a href="research.html" aria-current="page"><span>2</span>Visual research</a></li>
+      <li><a href="build.html"><span>3</span>Build</a></li>
+    </ol>
+  </nav>
+
+  <header class="intro">
+    <h1>Visual research</h1>
+    <!-- EDIT: a line about what you collected -->
+    <p><span class="placeholder">One or two lines about what this research collects and why.</span></p>
+  </header>
+
+  <div class="banner" id="banner">You're seeing your unsaved draft from this browser.<button id="discardDraft">Discard it and go back to the saved layout</button></div>
+  <p class="drop-hint">Arrange mode: drag to move, drag the corner square to resize (hold Shift to change the shape), arrow keys nudge, Delete removes. Drop image files anywhere on the frame to add them.</p>
+
+  <div class="frame-wrap"><div class="frame-box" id="frameBox"><div class="frame" id="frame"></div></div></div>
+
+  <div class="next">
+    <a class="back" href="index.html">← Essay</a>
+    <a class="forward" href="build.html">Next: Try the build →</a>
+  </div>
+  <a class="arrange-link" href="research.html?arrange">Arrange</a>
+
+  <!-- Arrange mode toolbar -->
+  <div class="toolbar" id="toolbar">
+    <label class="btn">Add images<input type="file" id="addFiles" accept="image/*" multiple hidden></label>
+    <button id="addPh">Add placeholder</button>
+    <button id="taller">Frame taller</button>
+    <button id="shorter">Frame shorter</button>
+    <span class="sep"></span>
+    <span class="sel-only">
+      <input type="url" id="urlInput" placeholder="Source URL shown under the image">
+      <label class="btn">Replace image<input type="file" id="replaceFile" accept="image/*" hidden></label>
+      <button id="delItem">Delete</button>
+      <span class="sep"></span>
+    </span>
+    <button class="primary" id="save">Save layout.js</button>
+    <button id="exit">Done</button>
+  </div>
+
+<script src="research/layout.js"></script>
+<script>
+// ---------------------------------------------------------------
+// Visual research: images placed at exact positions on a frame,
+// each with its source link underneath. The positions come from
+// research/layout.js. Open research.html?arrange to move them.
+// ---------------------------------------------------------------
+const SAVED = window.RESEARCH_LAYOUT || { width: 1440, height: 1200, items: [] };
+const DRAFT_KEY = "visual-research-draft";
+const arranging = new URLSearchParams(location.search).has("arrange");
+const frame = document.getElementById("frame");
+const frameBox = document.getElementById("frameBox");
+const toolbar = document.getElementById("toolbar");
+const urlInput = document.getElementById("urlInput");
+const previews = {};      // image path -> local preview (for files added in this session)
+let layout = JSON.parse(JSON.stringify(SAVED));
+let selected = null;
+let scale = 1;
+
+if (arranging) {
+  document.body.classList.add("arranging");
+  try {
+    const draft = localStorage.getItem(DRAFT_KEY);
+    if (draft) { layout = JSON.parse(draft); document.getElementById("banner").classList.add("show"); }
+  } catch (e) {}
+}
+
+// "https://www.example.com/a/b" -> "example.com/a/b"
+const shortUrl = u => (u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+function render() {
+  frame.style.width = layout.width + "px";
+  frame.style.height = layout.height + "px";
+  frame.innerHTML = "";
+  for (const it of layout.items) {
+    const fig = document.createElement("figure");
+    fig.className = "item" + (it.id === selected ? " sel" : "");
+    fig.dataset.id = it.id;
+    fig.style.left = it.x + "px";
+    fig.style.top = it.y + "px";
+    fig.style.width = it.w + "px";
+    const pic = document.createElement("div");
+    pic.className = "pic";
+    pic.style.height = it.h + "px";
+    if (it.src) {
+      const img = document.createElement("img");
+      img.src = previews[it.src] || it.src;
+      img.alt = "";
+      img.draggable = false;
+      img.onerror = () => { pic.innerHTML = `<div class="ph">Missing file<br>${it.src}</div>`; };
+      pic.appendChild(img);
+    } else {
+      pic.innerHTML = `<div class="ph">Image</div>`;
+    }
+    fig.appendChild(pic);
+    const cap = document.createElement("figcaption");
+    if (it.url) {
+      const a = document.createElement("a");
+      a.href = it.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = shortUrl(it.url);
+      cap.appendChild(a);
+    }
+    fig.appendChild(cap);
+    if (arranging) {
+      const tag = document.createElement("div");
+      tag.className = "size-tag";
+      tag.textContent = `x ${Math.round(it.x)}  y ${Math.round(it.y)}  ·  ${Math.round(it.w)} × ${Math.round(it.h)}`;
+      fig.appendChild(tag);
+      const h = document.createElement("div");
+      h.className = "handle";
+      fig.appendChild(h);
+    }
+    frame.appendChild(fig);
+  }
+  fit();
+  syncToolbar();
+}
+
+// Scale the frame to the window width, like zooming a Figma frame to fit.
+function fit() {
+  scale = frameBox.clientWidth / layout.width;
+  frame.style.transform = `scale(${scale})`;
+  frameBox.style.height = (layout.height * scale + 40 * scale) + "px";   // room for the last captions
+}
+window.addEventListener("resize", fit);
+
+// ---------- Arrange mode ----------
+const find = id => layout.items.find(i => i.id === id);
+function changed() {
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(layout)); } catch (e) {}
+  render();
+}
+function syncToolbar() {
+  toolbar.classList.toggle("has-sel", !!selected);
+  const it = selected && find(selected);
+  if (it && document.activeElement !== urlInput) urlInput.value = it.url || "";
+}
+const snap = (v, free) => free ? Math.round(v) : Math.round(v / 10) * 10;
+
+if (arranging) {
+  let drag = null;
+  frame.addEventListener("pointerdown", e => {
+    const fig = e.target.closest(".item");
+    if (!fig) { selected = null; render(); return; }
+    const it = find(fig.dataset.id);
+    selected = it.id;
+    const resizing = e.target.classList.contains("handle");
+    drag = { it, resizing, sx: e.clientX, sy: e.clientY, x: it.x, y: it.y, w: it.w, h: it.h, ratio: it.w / it.h };
+    render();
+    e.preventDefault();
+  });
+  window.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const dx = (e.clientX - drag.sx) / scale, dy = (e.clientY - drag.sy) / scale;
+    const it = drag.it;
+    if (drag.resizing) {
+      it.w = Math.max(40, snap(drag.w + dx, e.shiftKey));
+      it.h = e.shiftKey ? Math.max(40, snap(drag.h + dy, true)) : Math.max(40, Math.round(it.w / drag.ratio));
+    } else {
+      it.x = snap(drag.x + dx, e.shiftKey);
+      it.y = snap(drag.y + dy, e.shiftKey);
+    }
+    // Grow the frame if something is dragged past the bottom
+    layout.height = Math.max(layout.height, it.y + it.h + 80);
+    render();
+  });
+  window.addEventListener("pointerup", () => { if (drag) { drag = null; changed(); } });
+
+  document.addEventListener("keydown", e => {
+    if (!selected || document.activeElement === urlInput) return;
+    const it = find(selected);
+    const step = e.shiftKey ? 10 : 1;
+    const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (moves[e.key]) { it.x += moves[e.key][0]; it.y += moves[e.key][1]; e.preventDefault(); changed(); }
+    if (e.key === "Delete" || e.key === "Backspace") { layout.items = layout.items.filter(i => i !== it); selected = null; e.preventDefault(); changed(); }
+    if (e.key === "Escape") { selected = null; render(); }
+  });
+
+  // Add image files: they're shown straight away; their path is research/images/<file name>.
+  function addFiles(files, at) {
+    let n = 0;
+    for (const f of files) {
+      if (!f.type.startsWith("image/")) continue;
+      const src = "research/images/" + f.name;
+      previews[src] = URL.createObjectURL(f);
+      const id = "i" + Date.now().toString(36) + (n++);
+      const item = { id, src, url: "", x: snap((at ? at.x : 80) + n * 30), y: snap((at ? at.y : 80) + n * 30), w: 400, h: 300 };
+      layout.items.push(item);
+      selected = id;
+      const probe = new Image();
+      probe.onload = () => { item.h = Math.round(item.w * probe.naturalHeight / probe.naturalWidth); layout.height = Math.max(layout.height, item.y + item.h + 80); changed(); };
+      probe.src = previews[src];
+    }
+    changed();
+  }
+  document.getElementById("addFiles").addEventListener("change", e => { addFiles(e.target.files); e.target.value = ""; });
+  document.getElementById("replaceFile").addEventListener("change", e => {
+    const f = e.target.files[0]; const it = selected && find(selected);
+    if (!f || !it) return;
+    it.src = "research/images/" + f.name;
+    previews[it.src] = URL.createObjectURL(f);
+    e.target.value = "";
+    changed();
+  });
+  frameBox.addEventListener("dragover", e => e.preventDefault());
+  frameBox.addEventListener("drop", e => {
+    e.preventDefault();
+    const r = frame.getBoundingClientRect();
+    addFiles(e.dataTransfer.files, { x: (e.clientX - r.left) / scale, y: (e.clientY - r.top) / scale });
+  });
+  document.getElementById("addPh").addEventListener("click", () => {
+    const id = "p" + Date.now().toString(36);
+    layout.items.push({ id, src: "", url: "", x: 80, y: 80, w: 360, h: 260 });
+    selected = id; changed();
+  });
+  document.getElementById("taller").addEventListener("click", () => { layout.height += 200; changed(); });
+  document.getElementById("shorter").addEventListener("click", () => {
+    const lowest = Math.max(0, ...layout.items.map(i => i.y + i.h + 60));
+    layout.height = Math.max(lowest, layout.height - 200); changed();
+  });
+  urlInput.addEventListener("input", () => { const it = selected && find(selected); if (it) { it.url = urlInput.value.trim(); changed(); } });
+  document.getElementById("delItem").addEventListener("click", () => { layout.items = layout.items.filter(i => i.id !== selected); selected = null; changed(); });
+  document.getElementById("discardDraft").addEventListener("click", () => {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    layout = JSON.parse(JSON.stringify(SAVED)); selected = null;
+    document.getElementById("banner").classList.remove("show"); render();
+  });
+  document.getElementById("exit").addEventListener("click", () => { location.href = "research.html"; });
+
+  // Save: download a new layout.js to replace research/layout.js
+  document.getElementById("save").addEventListener("click", () => {
+    const text = "// The Visual research layout, saved from research.html?arrange.\n" +
+      "// Replace research/layout.js with this file. Images go in research/images/.\n" +
+      "window.RESEARCH_LAYOUT = " + JSON.stringify(layout, null, 2) + ";\n";
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+    a.download = "layout.js";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+}
+
+render();
+</script>
+</body>
+</html>

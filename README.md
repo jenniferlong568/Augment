@@ -2,10 +2,28 @@
 
 An interactive piece about the verb *augment*. The viewer first chooses a level of augmentation on the bar at the top (from **L0 User as Author** to **L5 User as Observer**), then answers a teacher's question (the level can be switched at any time) with a single switch (the spacebar). A scripted "AI" offers to finish their words and sentences. Every letter remembers who wrote it: the learner's letters are solid, and the AI's letters are hollow outlines. The page is black and white at every level and set in Geist, and the type gets heavier with each level, so a sentence shows how much was augmented. The voice moves from robotic to human. A conversation record on the left shows every question and answer as chat bubbles (teacher on the left, learner on the right), with the level(s) used under each answer.
 
+## The site: three pages, in order
+
+| Page | File | What it is |
+|---|---|---|
+| 1 Essay | `index.html` | The landing page. Paste the essay into it (the spots to edit are marked `EDIT`). Ends with "Next: Visual research". |
+| 2 Visual research | `research.html` | Images placed at exact positions on a frame, like a Figma frame scaled to the window, each with its source link underneath. The layout lives in `research/layout.js`, the images in `research/images/`. |
+| 3 Build | `build.html` | The interactive piece itself (everything below). A small "← Visual research" link sits in the bottom bar. |
+
+`site.css` holds the shared look of pages 1 and 2 (black and white, Geist, the "1 Essay · 2 Visual research · 3 Build" navigation).
+
+### Arranging the visual research
+
+1. Open `research.html?arrange` (or click the faint "Arrange" link at the bottom of the research page).
+2. **Add images** (or drop image files onto the frame). Select an image to type its **source URL**, replace it, or delete it.
+3. Drag to move (snaps to 10 px; hold Shift for free moves). Drag the black corner square to resize (keeps the shape; hold Shift to change it). Arrow keys nudge; Delete removes. "Frame taller / shorter" changes the page length.
+4. Your arrangement is kept as a draft in that browser while you work.
+5. Click **Save layout.js**. It downloads a new `layout.js`: replace `research/layout.js` with it, and put the image files in `research/images/` with the same file names. Then everyone sees exactly that arrangement.
+
 ## How to run it
 
-- **Easiest:** double-click `index.html`. It opens in your browser and works offline (it falls back to system fonts if the web fonts can't load).
-- **Online:** https://jenniferlong568.github.io/Speaking/ (once GitHub Pages is switched on).
+- **Easiest:** double-click `index.html` to start at the essay, or `build.html` to go straight to the piece. Works offline (falls back to system fonts if the web fonts can't load).
+- **Online:** https://jenniferlong568.github.io/Speaking/ (the essay), then Visual research, then the build.
 - **If the camera won't start** (some browsers block cameras on files opened directly): in Terminal, `cd` into this folder, run `python3 -m http.server`, then open http://localhost:8000.
 - Chrome is the most reliable for the voice and the camera. For a presentation, press F11 (Windows) or Ctrl+Cmd+F (Mac) to go full screen.
 
@@ -38,7 +56,7 @@ The learner's letters are always solid black, and the AI's are always black outl
 
 ## CONFIG
 
-All the tunable values are in one `CONFIG` object at the top of the `<script>` block in `index.html`. Save the file and reload the browser to see a change.
+All the tunable values are in one `CONFIG` object at the top of the `<script>` block in `build.html`. Save the file and reload the browser to see a change.
 
 **Switch scanning**
 - `scanSpeed`: how long (ms) the highlight stays on each row or key. Higher is slower and easier.
