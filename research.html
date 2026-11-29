@@ -105,7 +105,8 @@
     <button id="exit">Done</button>
   </div>
 
-<script src="research/layout.js"></script>
+<!-- Load layout.js fresh each visit, so a new layout shows up straight away -->
+<script>document.write('<script src="research/layout.js?t=' + Date.now() + '"><\/script>');</script>
 <script>
 // ---------------------------------------------------------------
 // Visual research: images placed at exact positions on a frame,
