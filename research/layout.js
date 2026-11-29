@@ -21,9 +21,7 @@ window.RESEARCH_LAYOUT = {
       "x": 350,
       "y": 0,
       "w": 740,
-      "h": 47,
-      "caption": "url",
-      "captionAlign": "center"
+      "h": 47
     },
     {
       "id": "header-band",
