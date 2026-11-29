@@ -19,6 +19,7 @@
   .frame { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
   .item { position: absolute; margin: 0; }
   .item .pic { width: 100%; height: 100%; background: var(--soft); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .item.bare .pic { background: none; }
   .item .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .item .pic .ph { color: #a5a5a5; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 12px; overflow-wrap: anywhere; }
   .item .txt { white-space: pre-line; line-height: 1.2; color: var(--ink); }
@@ -57,6 +58,8 @@
     background-size: 40px 40px; outline: 1px dashed #bbb; }
   body.arranging .item { cursor: move; touch-action: none; }
   body.arranging .item figcaption a { pointer-events: none; }
+  body.arranging [contenteditable="true"] { outline: 1px dashed #999; outline-offset: 4px; cursor: text; }
+  body.arranging .item .txt[contenteditable="true"] { outline: 2px solid #000; background: #fff; }
   body.arranging .item.sel { outline: 2px solid #000; outline-offset: 3px; }
   .handle { display: none; position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; background: #fff; border: 2px solid #000; cursor: nwse-resize; touch-action: none; }
   body.arranging .item.sel .handle { display: block; }
@@ -92,13 +95,13 @@
   </nav>
 
   <header class="intro">
-    <h1>Visual research</h1>
-    <!-- EDIT: a line about what you collected -->
-    <p><span class="placeholder">One or two lines about what this research collects and why.</span></p>
+    <!-- The title and intro come from research/layout.js; click them in arrange mode to edit -->
+    <h1 id="pageTitle">Visual research</h1>
+    <p id="pageIntro"><span class="placeholder">One or two lines about what this research collects and why.</span></p>
   </header>
 
   <div class="banner" id="banner">You're seeing your unsaved draft from this browser.<button id="discardDraft">Discard it and go back to the saved layout</button></div>
-  <p class="drop-hint">Arrange mode: drag to move, drag the corner square to resize (hold Shift to change the shape), arrow keys nudge, Delete removes. Drop image files anywhere on the frame to add them.</p>
+  <p class="drop-hint">Arrange mode: click the title or intro to edit it; double-click any label (or select it and press Edit text) to change its words. Drag to move, drag the corner square to resize (hold Shift to change the shape), arrow keys nudge, Delete removes. Drop image files anywhere on the frame to add them.</p>
 
   <div class="frame-wrap"><div class="frame-box" id="frameBox"><div class="frame" id="frame"></div></div></div>
 
@@ -114,12 +117,14 @@
   <div class="toolbar" id="toolbar">
     <label class="btn">Add images<input type="file" id="addFiles" accept="image/*" multiple hidden></label>
     <button id="addPh">Add placeholder</button>
+    <button id="addText">Add text</button>
     <button id="taller">Frame taller</button>
     <button id="shorter">Frame shorter</button>
     <span class="sep"></span>
     <span class="sel-only">
       <input type="url" id="urlInput" placeholder="Source URL shown under the image">
       <label class="btn">Replace image<input type="file" id="replaceFile" accept="image/*" hidden></label>
+      <button id="editText" class="text-only">Edit text</button>
       <button id="delItem">Delete</button>
       <span class="sep"></span>
     </span>
@@ -158,14 +163,28 @@ if (arranging) {
 // "https://www.example.com/a/b" -> "example.com/a/b"
 const shortUrl = u => (u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
+// Page title and intro, kept in layout.js so they can be edited in arrange mode
+function renderIntro() {
+  const t = document.getElementById("pageTitle"), p = document.getElementById("pageIntro");
+  if (layout.title != null && document.activeElement !== t) t.textContent = layout.title;
+  if (layout.intro != null && document.activeElement !== p) {
+    p.innerHTML = "";
+    const isPlaceholder = /^One or two lines about/.test(layout.intro);
+    if (isPlaceholder && !arranging) { const sp = document.createElement("span"); sp.className = "placeholder"; sp.textContent = layout.intro; p.appendChild(sp); }
+    else p.textContent = layout.intro;
+  }
+}
+
 function render() {
+  renderIntro();
   frame.style.width = layout.width + "px";
   frame.style.height = layout.height + "px";
   frame.innerHTML = "";
   for (const it of layout.items) {
     const fig = document.createElement("figure");
-    const isPhoto = !it.type;
-    fig.className = "item" + (isPhoto ? " photo" : "") + (it.id === selected ? " sel" : "");
+    const isPhoto = !it.type && !!it.url;            // photos with a source zoom on hover
+    const isBare = !it.type && it.src && !it.url;     // drawings: no grey box behind them
+    fig.className = "item" + (isPhoto ? " photo" : "") + (isBare ? " bare" : "") + (it.id === selected ? " sel" : "");
     fig.dataset.id = it.id;
     fig.style.left = it.x + "px";
     fig.style.top = it.y + "px";
@@ -263,24 +282,59 @@ function changed() {
 function syncToolbar() {
   toolbar.classList.toggle("has-sel", !!selected);
   const it = selected && find(selected);
+  document.getElementById("editText").style.display = it && it.type === "text" ? "" : "none";
   if (it && document.activeElement !== urlInput) urlInput.value = it.url || "";
 }
 const snap = (v, free) => free ? Math.round(v) : Math.round(v / 10) * 10;
 
 if (arranging) {
   let drag = null;
+  // ---- Editing words ----
+  let editing = null;
+  function editText(id) {
+    const it = find(id); if (!it || it.type !== "text") return;
+    const el = frame.querySelector(`[data-id="${CSS.escape(id)}"] .txt`); if (!el) return;
+    editing = id;
+    el.contentEditable = "true";
+    el.focus();
+    const r = document.createRange(); r.selectNodeContents(el);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    el.addEventListener("blur", () => {
+      it.text = el.innerText.replace(/\n$/, "");
+      editing = null; changed();
+    }, { once: true });
+    el.addEventListener("keydown", e => { if (e.key === "Escape") el.blur(); e.stopPropagation(); });
+  }
+  frame.addEventListener("dblclick", () => { if (selected) editText(selected); });
+  document.getElementById("editText").addEventListener("click", () => selected && editText(selected));
+  document.getElementById("addText").addEventListener("click", () => {
+    const id = "t" + Date.now().toString(36);
+    layout.items.push({ id, type: "text", text: "New text", size: 17, weight: 400, x: 80, y: 80, w: 220, h: 24, url: "" });
+    selected = id; changed(); setTimeout(() => editText(id), 0);
+  });
+  for (const [elId, key] of [["pageTitle", "title"], ["pageIntro", "intro"]]) {
+    const el = document.getElementById(elId);
+    el.contentEditable = "true";
+    el.addEventListener("input", () => { layout[key] = el.innerText.trim(); try { localStorage.setItem(DRAFT_KEY, JSON.stringify(layout)); } catch (e) {} });
+    el.addEventListener("keydown", e => { if (e.key === "Enter" && elId === "pageTitle") { e.preventDefault(); el.blur(); } e.stopPropagation(); });
+  }
+
   frame.addEventListener("pointerdown", e => {
+    if (e.target.closest('[contenteditable="true"]')) return;   // clicking inside text being edited
+    if (editing && document.activeElement && document.activeElement.isContentEditable) document.activeElement.blur();
     const fig = e.target.closest(".item");
     if (!fig) { selected = null; render(); return; }
     const it = find(fig.dataset.id);
     selected = it.id;
     const resizing = e.target.classList.contains("handle");
-    drag = { it, resizing, sx: e.clientX, sy: e.clientY, x: it.x, y: it.y, w: it.w, h: it.h, ratio: it.w / it.h };
-    render();
+    drag = { it, resizing, moved: false, sx: e.clientX, sy: e.clientY, x: it.x, y: it.y, w: it.w, h: it.h, ratio: it.w / it.h };
+    markSelected();   // no rebuild here, so a double-click still lands on the same element
     e.preventDefault();
   });
   window.addEventListener("pointermove", e => {
     if (!drag) return;
+    if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 3) return;
+    drag.moved = true;
     const dx = (e.clientX - drag.sx) / scale, dy = (e.clientY - drag.sy) / scale;
     const it = drag.it;
     if (drag.resizing) {
@@ -295,10 +349,14 @@ if (arranging) {
     layout.height = Math.max(layout.height, it.y + it.h + 80);
     render();
   });
-  window.addEventListener("pointerup", () => { if (drag) { drag = null; changed(); } });
+  window.addEventListener("pointerup", () => { if (drag) { const moved = drag.moved; drag = null; if (moved) changed(); } });
+  function markSelected() {
+    for (const f of frame.querySelectorAll(".item")) f.classList.toggle("sel", f.dataset.id === selected);
+    syncToolbar();
+  }
 
   document.addEventListener("keydown", e => {
-    if (!selected || document.activeElement === urlInput) return;
+    if (!selected || document.activeElement === urlInput || editing || document.activeElement.isContentEditable) return;
     const it = find(selected);
     const step = e.shiftKey ? 10 : 1;
     const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
