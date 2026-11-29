@@ -11,7 +11,7 @@ window.RESEARCH_LAYOUT = {
   "height": 1372,
   "captions": "number",
   "title": "Visual research",
-  "intro": "One or two lines about what this research collects and why.",
+  "intro": "Visual research about the increasing levels of augmentation",
   "items": [
     {
       "id": "img-01",
