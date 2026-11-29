@@ -35,10 +35,19 @@
   /* Images grow a little when you point at them */
   .item.photo { transition: transform 0.3s ease; transform-origin: center center; }
   .item.photo .pic { transition: box-shadow 0.3s ease; }
-  body:not(.arranging) .item.photo:hover { transform: scale(1.08); z-index: 10; }
+  body:not(.arranging) .item.photo:hover { transform: scale(1.04); z-index: 10; cursor: zoom-in; }
   body:not(.arranging) .item.photo:hover .pic { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); }
   body:not(.arranging) .item.photo:hover figcaption.num .src { opacity: 1; }
   body:not(.arranging) .item.photo:hover figcaption.num a { color: var(--ink); }
+
+  /* Large preview while pointing at an image */
+  .zoom { position: fixed; z-index: 40; pointer-events: none; opacity: 0; transform: scale(0.96); transition: opacity 0.18s ease, transform 0.18s ease;
+    background: #fff; padding: 10px 10px 8px; border-radius: 6px; box-shadow: 0 18px 60px rgba(0,0,0,0.28); }
+  .zoom.show { opacity: 1; transform: none; }
+  .zoom img { display: block; width: 100%; height: auto; }
+  .zoom .cap { margin-top: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .zoom .cap b { color: var(--ink); font-weight: 500; margin-right: 8px; }
+  .zoom.tap { pointer-events: auto; cursor: zoom-out; }
 
   /* Sources key under the frame */
   .sources { margin: 48px 40px 0; padding-top: 24px; border-top: 1px solid var(--line); }
@@ -455,6 +464,70 @@ if (arranging) {
     a.download = "layout.js";
     document.body.appendChild(a); a.click(); a.remove();
   });
+}
+
+// ---------- Large preview on hover (tap on touch screens) ----------
+if (!arranging) {
+  const zoom = document.createElement("div");
+  zoom.className = "zoom";
+  zoom.innerHTML = '<img alt=""><div class="cap"></div>';
+  document.body.appendChild(zoom);
+  const zImg = zoom.querySelector("img"), zCap = zoom.querySelector(".cap");
+  let current = null;
+
+  function show(fig, tapped) {
+    const it = layout.items.find(i => i.id === fig.dataset.id);
+    const src = fig.querySelector(".pic img");
+    if (!it || !src || !src.naturalWidth) return;
+    current = fig;
+    const nw = src.naturalWidth, nh = src.naturalHeight;
+    const vw = innerWidth, vh = innerHeight, M = 16;
+    // As big as fits: up to 62% of the width (90% on phones) and 82% of the height, at most 2x the file's own size
+    const maxW = Math.min(vw * (vw < 700 ? 0.92 : 0.62), nw * 2), maxH = Math.min(vh * 0.82 - 40, nh * 2);
+    const s = Math.min(maxW / nw, maxH / nh);
+    const w = Math.round(nw * s), h = Math.round(nh * s);
+    zImg.src = src.src;
+    zImg.style.width = w + "px"; zImg.style.height = h + "px";
+    zCap.innerHTML = "";
+    if (it.n) { const b = document.createElement("b"); b.textContent = String(it.n).padStart(2, "0"); zCap.appendChild(b); }
+    zCap.appendChild(document.createTextNode(shortUrl(it.url)));
+    zCap.style.maxWidth = w + "px";
+    const boxW = w + 20, boxH = h + 40;
+    const r = fig.querySelector(".pic").getBoundingClientRect();
+    let x;
+    if (vw < 700 || tapped) x = (vw - boxW) / 2;                       // phones: centred
+    else if (r.left + r.width / 2 < vw / 2) x = r.right + 24;           // image on the left: show it to the right
+    else x = r.left - 24 - boxW;                                        // image on the right: show it to the left
+    let y = r.top + r.height / 2 - boxH / 2;
+    x = Math.max(M, Math.min(x, vw - boxW - M));
+    y = Math.max(M, Math.min(y, vh - boxH - M));
+    zoom.style.left = x + "px"; zoom.style.top = y + "px";
+    zoom.classList.toggle("tap", !!tapped);
+    zoom.classList.add("show");
+  }
+  function hide() { current = null; zoom.classList.remove("show", "tap"); }
+
+  const canHover = matchMedia("(hover: hover)").matches;
+  frame.addEventListener("pointerover", e => {
+    if (!canHover || e.pointerType === "touch") return;
+    const fig = e.target.closest(".item.photo");
+    if (fig && fig !== current && !e.target.closest("figcaption")) show(fig);
+  });
+  frame.addEventListener("pointerout", e => {
+    const fig = e.target.closest(".item.photo");
+    if (fig && !fig.contains(e.relatedTarget) && !zoom.classList.contains("tap")) hide();
+  });
+  // Touch: tap an image to see it large, tap again to close
+  frame.addEventListener("click", e => {
+    const fig = e.target.closest(".item.photo");
+    if (!fig || e.target.closest("figcaption")) return;
+    if (canHover) return;
+    e.preventDefault();
+    show(fig, true);
+  });
+  zoom.addEventListener("click", hide);
+  addEventListener("scroll", () => { if (!zoom.classList.contains("tap")) hide(); }, { passive: true });
+  addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
 }
 
 render();
