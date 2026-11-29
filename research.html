@@ -198,6 +198,7 @@ function render() {
       pic.style.height = "auto";
       pic.style.fontSize = (it.size || 16) + "px";
       pic.style.fontWeight = it.weight || 400;
+      if (it.style) pic.style.fontStyle = it.style;
       pic.style.textAlign = it.align || "left";
       if (it.color) pic.style.color = it.color;
       pic.textContent = it.text || "";
@@ -220,13 +221,14 @@ function render() {
     if (it.url) {
       const a = document.createElement("a");
       a.href = it.url; a.target = "_blank"; a.rel = "noopener";
-      if (layout.captions === "number" && it.n) {
+      if (it.captionAlign) cap.style.textAlign = it.captionAlign;
+      if (layout.captions === "number" && it.n && it.caption !== "url") {
         // Tiny figure number; the short link fades in on hover and is listed under Sources
         cap.className = "num";
         a.innerHTML = `${figNum(it.n)}<span class="src"></span>`;
         a.querySelector(".src").textContent = shortUrl(it.url).split("/")[0];
       } else {
-        a.textContent = shortUrl(it.url);
+        a.textContent = (it.caption === "url" ? it.url : shortUrl(it.url));
       }
       cap.appendChild(a);
     }
