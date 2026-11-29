@@ -1,20 +1,252 @@
-// The Visual research layout: where each image sits on the page.
-// Made by the Arrange mode on research.html (open research.html?arrange,
-// move and resize the images, then click "Save layout.js" and replace this file).
+// The Visual research layout: where each item sits on the page.
+// Made to match the Figma layout; adjust it in research.html?arrange,
+// then click "Save layout.js" and replace this file.
 // Coordinates are in pixels on a frame `width` wide, like a Figma frame.
-// src: the image file (put images in research/images/). Empty = grey placeholder.
-// url: the source link shown under the image.
+// Items: images (src in research/images/, url = source link under it; empty src = grey placeholder),
+// text (type "text": labels and type samples) and swatches (type "swatches": the colour strip).
 window.RESEARCH_LAYOUT = {
   "width": 1440,
-  "height": 1500,
+  "height": 1462,
   "items": [
-    { "id": "p1", "src": "", "url": "https://example.com/source-1", "x": 80,  "y": 80,  "w": 520, "h": 360 },
-    { "id": "p2", "src": "", "url": "https://example.com/source-2", "x": 660, "y": 80,  "w": 320, "h": 420 },
-    { "id": "p3", "src": "", "url": "https://example.com/source-3", "x": 1040, "y": 160, "w": 320, "h": 240 },
-    { "id": "p4", "src": "", "url": "https://example.com/source-4", "x": 80,  "y": 540, "w": 360, "h": 480 },
-    { "id": "p5", "src": "", "url": "https://example.com/source-5", "x": 500, "y": 600, "w": 560, "h": 380 },
-    { "id": "p6", "src": "", "url": "https://example.com/source-6", "x": 1120, "y": 520, "w": 240, "h": 320 },
-    { "id": "p7", "src": "", "url": "https://example.com/source-7", "x": 220, "y": 1100, "w": 440, "h": 300 },
-    { "id": "p8", "src": "", "url": "https://example.com/source-8", "x": 760, "y": 1080, "w": 600, "h": 320 }
+    {
+      "id": "chart",
+      "src": "",
+      "url": "https://knightcolumbia.org/research/levels-of-autonomy-for-ai-agents",
+      "x": 549,
+      "y": 31,
+      "w": 370,
+      "h": 126
+    },
+    {
+      "id": "col-author",
+      "type": "text",
+      "text": "Author",
+      "size": 17,
+      "weight": 400,
+      "align": "center",
+      "x": 242,
+      "y": 261,
+      "w": 180,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "col-operator",
+      "type": "text",
+      "text": "Operator",
+      "size": 17,
+      "weight": 400,
+      "align": "center",
+      "x": 415,
+      "y": 261,
+      "w": 180,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "col-collaborator",
+      "type": "text",
+      "text": "Collaborator",
+      "size": 17,
+      "weight": 400,
+      "align": "center",
+      "x": 601,
+      "y": 261,
+      "w": 180,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "col-consultant",
+      "type": "text",
+      "text": "Consultant",
+      "size": 17,
+      "weight": 400,
+      "align": "center",
+      "x": 765,
+      "y": 261,
+      "w": 180,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "col-approver",
+      "type": "text",
+      "text": "Approver",
+      "size": 17,
+      "weight": 400,
+      "align": "center",
+      "x": 934,
+      "y": 261,
+      "w": 180,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "col-observer",
+      "type": "text",
+      "text": "Observer",
+      "size": 17,
+      "weight": 400,
+      "align": "center",
+      "x": 1104,
+      "y": 261,
+      "w": 180,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "row-physical",
+      "type": "text",
+      "text": "Physical",
+      "size": 17,
+      "weight": 400,
+      "x": 75,
+      "y": 327,
+      "w": 220,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "row-assumptions",
+      "type": "text",
+      "text": "Assumptions and control",
+      "size": 17,
+      "weight": 400,
+      "x": 75,
+      "y": 721,
+      "w": 220,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "row-color",
+      "type": "text",
+      "text": "Color",
+      "size": 17,
+      "weight": 400,
+      "x": 75,
+      "y": 954,
+      "w": 220,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "row-typography",
+      "type": "text",
+      "text": "Typography",
+      "size": 17,
+      "weight": 400,
+      "x": 75,
+      "y": 1067,
+      "w": 220,
+      "h": 24,
+      "url": ""
+    },
+    {
+      "id": "row-line",
+      "type": "text",
+      "text": "Line\nConsider precision versus freedom on keyboard.",
+      "size": 17,
+      "weight": 400,
+      "x": 75,
+      "y": 1244,
+      "w": 220,
+      "h": 70,
+      "url": ""
+    },
+    {
+      "id": "color-strip",
+      "type": "swatches",
+      "colors": [
+        "#e6e6e6",
+        "#d4d4d4",
+        "#bdbdbd",
+        "#a6a6a6",
+        "#8f8f8f",
+        "#737373",
+        "#575757",
+        "#3b3b3b",
+        "#1f1f1f",
+        "#000000"
+      ],
+      "x": 354,
+      "y": 944,
+      "w": 1010,
+      "h": 42,
+      "url": ""
+    },
+    {
+      "id": "type-l0",
+      "type": "text",
+      "text": "L0:\naugmentation",
+      "size": 22,
+      "weight": 200,
+      "x": 310,
+      "y": 1061,
+      "w": 190,
+      "h": 56,
+      "url": ""
+    },
+    {
+      "id": "type-l1",
+      "type": "text",
+      "text": "L1:\naugmentation",
+      "size": 22,
+      "weight": 300,
+      "x": 492,
+      "y": 1061,
+      "w": 190,
+      "h": 56,
+      "url": ""
+    },
+    {
+      "id": "type-l2",
+      "type": "text",
+      "text": "L2:\naugmentation",
+      "size": 22,
+      "weight": 500,
+      "x": 640,
+      "y": 1061,
+      "w": 190,
+      "h": 56,
+      "url": ""
+    },
+    {
+      "id": "type-l3",
+      "type": "text",
+      "text": "L3:\naugmentation",
+      "size": 22,
+      "weight": 700,
+      "x": 829,
+      "y": 1061,
+      "w": 190,
+      "h": 56,
+      "url": ""
+    },
+    {
+      "id": "type-l4",
+      "type": "text",
+      "text": "L4:\naugmentation",
+      "size": 22,
+      "weight": 800,
+      "x": 1008,
+      "y": 1061,
+      "w": 190,
+      "h": 56,
+      "url": ""
+    },
+    {
+      "id": "type-l5",
+      "type": "text",
+      "text": "L5:\naugmentation",
+      "size": 22,
+      "weight": 900,
+      "x": 1190,
+      "y": 1061,
+      "w": 190,
+      "h": 56,
+      "url": ""
+    }
   ]
 };
