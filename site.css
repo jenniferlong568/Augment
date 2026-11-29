@@ -16,21 +16,23 @@ body {
 }
 a { color: inherit; }
 
-/* ---------- Site navigation: 1 Essay · 2 Visual research · 3 Build ---------- */
+/* ---------- Site navigation: Essay → Visual research → Build ---------- */
 .site-nav {
   position: sticky; top: 0; z-index: 20;
   display: flex; justify-content: space-between; align-items: center; gap: 24px;
-  padding: 16px 40px;
+  padding: 11px 40px;
   background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
-  font-size: 14px; letter-spacing: 0.02em;
+  font-size: 13px; letter-spacing: 0.02em;
 }
-.site-nav .site-name { font-weight: 600; text-decoration: none; }
-.site-nav ol { display: flex; gap: 28px; list-style: none; }
-.site-nav ol a { text-decoration: none; color: var(--muted); }
-.site-nav ol a span { margin-right: 6px; }
+.site-nav .site-name { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.site-nav ol { display: flex; align-items: center; list-style: none; }
+.site-nav li { display: flex; align-items: center; }
+.site-nav li + li::before { content: "→"; color: #b5b5b5; margin: 0 14px; }
+.site-nav ol a { text-decoration: none; color: var(--muted); padding: 3px 0; border-bottom: 1.5px solid transparent; transition: color 0.15s; }
 .site-nav ol a:hover { color: var(--ink); }
-.site-nav ol a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+.site-nav ol a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
 
 /* ---------- "Next" link at the bottom of a page ---------- */
 .next {
@@ -48,7 +50,7 @@ a { color: inherit; }
 .placeholder { color: var(--muted); background: var(--soft); border-radius: 4px; padding: 0 4px; }
 
 @media (max-width: 640px) {
-  .site-nav { padding: 12px 16px; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .site-nav ol { gap: 16px; flex-wrap: wrap; }
+  .site-nav { padding: 10px 16px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .site-nav li + li::before { margin: 0 9px; }
   .next { padding: 24px 16px 40px; }
 }

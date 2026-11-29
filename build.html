@@ -446,7 +446,7 @@ body.gaze-active .board { visibility: hidden; }
 
 /* ---------- 4. Control bar ---------- */
 /* ---------- Augmentation bar (top) ---------- */
-.levelbar { display: flex; align-items: center; gap: 32px; padding: 14px 40px 12px; border-bottom: 1px solid var(--line); }
+.levelbar { display: flex; align-items: center; gap: 32px; padding: 10px 40px 8px; border-bottom: 1px solid var(--line); }
 .lb-label { text-transform: uppercase; letter-spacing: 0.12em; font-size: clamp(12px, 1.4vh, 15px); }
 .nodes { flex: 1; position: relative; display: flex; }
 .nodes::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 10px; height: 1px; background: #000; }
@@ -486,7 +486,7 @@ body.choosing .choose-prompt { display: flex; }
 body.choosing .board, body.choosing .gaze { visibility: hidden; }
 
 .controls {
-  height: 72px;
+  height: 56px;               /* kept slim to leave room for the site bar on top */
   border-top: 1px solid var(--line);
   padding: 0 40px;
   display: flex;
@@ -567,11 +567,30 @@ body.choosing .board, body.choosing .gaze { visibility: hidden; }
 .voice-check td { padding: 4px 6px; border-top: 1px solid #eee; vertical-align: middle; }
 .voice-check button { font: inherit; padding: 2px 10px; cursor: pointer; }
 .voice-check .vc-note { color: #666; font-size: 13px; }
+
+/* ---------- Site navigation: Essay → Visual research → Build (same look as site.css, slimmer) ---------- */
+.site-nav { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 6px 40px;
+  border-bottom: 1px solid var(--line); line-height: 16px; font-family: "Geist", system-ui, sans-serif; font-weight: 300; font-size: 12px; letter-spacing: 0.02em; color: #000; }
+.site-nav .site-name { font-weight: 600; text-decoration: none; color: #000; white-space: nowrap; }
+.site-nav ol { display: flex; align-items: center; list-style: none; }
+.site-nav li { display: flex; align-items: center; }
+.site-nav li + li::before { content: "→"; color: #b5b5b5; margin: 0 12px; }
+.site-nav ol a { text-decoration: none; color: #6b6b6b; padding: 2px 0; border-bottom: 1.5px solid transparent; }
+.site-nav ol a:hover { color: #000; }
+.site-nav ol a[aria-current="page"] { color: #000; font-weight: 600; border-bottom-color: #000; }
 </style>
 </head>
 
 <body class="render-hollow">
 <div class="voice-check" id="voiceCheck" hidden></div>
+  <nav class="site-nav" aria-label="Site">
+    <a class="site-name" href="index.html">Augmented Keyboard Interaction</a>
+    <ol>
+      <li><a href="index.html">Essay</a></li>
+      <li><a href="research.html">Visual research</a></li>
+      <li><a href="build.html" aria-current="page">Build</a></li>
+    </ol>
+  </nav>
   <!-- Augmentation bar: the level is chosen here before the keyboard appears -->
   <nav class="levelbar" id="levelbar">
     <div class="lb-label">Augmentation</div>
@@ -631,7 +650,6 @@ body.choosing .board, body.choosing .gaze { visibility: hidden; }
 
   <div class="controls" id="controls">
     <div class="mid-controls">
-      <a class="site-back" href="research.html" title="Visual research">← Visual research</a>
       <button class="reset-btn" id="btnReset" title="Start over at this level (R)">Reset</button>
       <button class="cam-start" id="camStart">Use camera instead of switch</button>
     </div>
