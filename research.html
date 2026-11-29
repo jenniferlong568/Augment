@@ -194,7 +194,7 @@ function render() {
   frame.innerHTML = "";
   for (const it of layout.items) {
     const fig = document.createElement("figure");
-    const isPhoto = !it.type && !!it.url;            // photos with a source zoom on hover
+    const isPhoto = !it.type && !!it.url && it.zoom !== false;   // photos with a source zoom on hover ("zoom": false turns it off)
     const isBare = !it.type && it.src && !it.url;     // drawings: no grey box behind them
     fig.className = "item" + (isPhoto ? " photo" : "") + (isBare ? " bare" : "") + (it.id === selected ? " sel" : "");
     fig.dataset.id = it.id;

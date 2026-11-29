@@ -21,7 +21,8 @@ window.RESEARCH_LAYOUT = {
       "x": 350,
       "y": 0,
       "w": 740,
-      "h": 47
+      "h": 47,
+      "zoom": false
     },
     {
       "id": "header-band",
