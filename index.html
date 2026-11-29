@@ -18,6 +18,26 @@
   .essay .body p + p { margin-top: 1.1em; }
   .essay .body h2 { margin: 2.2em 0 0.6em; font-size: 1.15em; font-weight: 700; }
   .essay .body blockquote { margin: 1.6em 0; padding-left: 20px; border-left: 2px solid var(--ink); font-weight: 500; }
+  .essay .body h3 { margin: 1.8em 0 0.4em; font-size: 1em; font-weight: 700; }
+  .essay .body ul, .essay .body ol { margin: 1em 0 1em 1.3em; }
+  .essay .body a { text-underline-offset: 3px; }
+  .edit-link { display: block; text-align: right; padding: 0 40px 24px; font-size: 12px; color: #c4c4c4; text-decoration: none; }
+  .edit-link:hover { color: var(--muted); }
+
+  /* ---------- Edit mode (index.html?edit) ---------- */
+  body.editing [data-edit] { outline: 1px dashed #bbb; outline-offset: 8px; border-radius: 2px; }
+  body.editing [data-edit]:focus { outline: 2px solid #000; }
+  body.editing .placeholder { background: none; }
+  .edit-help { display: none; max-width: 680px; margin: 24px auto 0; padding: 12px 16px; background: var(--soft); border-radius: 8px; font-size: 14px; line-height: 1.5; }
+  body.editing .edit-help { display: block; }
+  .edit-bar { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+    gap: 6px; align-items: center; flex-wrap: wrap; justify-content: center; padding: 8px 10px; background: #fff; border: 1px solid #000; border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15); font-size: 13px; max-width: calc(100vw - 24px); }
+  body.editing .edit-bar { display: flex; }
+  .edit-bar button { font: inherit; border: 1px solid #000; background: #fff; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+  .edit-bar button.primary { background: #000; color: #fff; }
+  .edit-bar .sep { width: 1px; align-self: stretch; background: var(--line); }
+  body.editing { padding-bottom: 90px; }
 </style>
 </head>
 <body>
@@ -32,25 +52,160 @@
 
   <article class="essay">
     <p class="kicker">Essay · Augment</p>
-    <!-- EDIT: the essay's title -->
-    <h1>Whose Words?</h1>
-    <!-- EDIT: one or two lines that set up the essay -->
-    <p class="subtitle"><span class="placeholder">Subtitle: one sentence on what the essay asks.</span></p>
-    <!-- EDIT: your name, class and date -->
-    <p class="byline"><span class="placeholder">Name · Course · Date</span></p>
+    <!-- Edit these on the page: open index.html?edit, type, then press Publish.
+         The parts between the E: markers are what Publish replaces. -->
+    <h1 data-edit="title"><!-- E:title -->Whose Words?<!-- /E:title --></h1>
+    <p class="subtitle" data-edit="subtitle"><!-- E:subtitle --><span class="placeholder">Subtitle: one sentence on what the essay asks.</span><!-- /E:subtitle --></p>
+    <p class="byline" data-edit="byline"><!-- E:byline --><span class="placeholder">Name · Course · Date</span><!-- /E:byline --></p>
 
-    <!-- EDIT: the essay. Each paragraph goes in its own <p>…</p>. -->
-    <div class="body">
-      <p><span class="placeholder">Your essay goes here. Paste each paragraph in its own &lt;p&gt; tag.</span></p>
+    <div class="body" data-edit="body"><!-- E:body -->
+      <p><span class="placeholder">Your essay goes here. Open the page with Edit (bottom right) and paste it in.</span></p>
       <p><span class="placeholder">Second paragraph.</span></p>
       <h2><span class="placeholder">Optional section heading</span></h2>
       <p><span class="placeholder">Third paragraph.</span></p>
-    </div>
+    <!-- /E:body --></div>
   </article>
 
   <div class="next" style="max-width: 760px;">
     <span class="back">1 of 3</span>
     <a class="forward" href="research.html">Next: Visual research →</a>
   </div>
+  <a class="edit-link" href="index.html?edit">Edit</a>
+
+  <div class="edit-bar" id="editBar">
+    <button data-block="p" title="Make this a normal paragraph">Paragraph</button>
+    <button data-block="h2" title="Make this a section heading">Heading</button>
+    <button data-block="blockquote" title="Make this a quote">Quote</button>
+    <span class="sep"></span>
+    <button data-cmd="italic" title="Italic (Ctrl/Cmd+I)"><i>I</i></button>
+    <button data-cmd="bold" title="Bold (Ctrl/Cmd+B)"><b>B</b></button>
+    <button id="linkBtn" title="Turn the selected words into a link">Link</button>
+    <span class="sep"></span>
+    <button class="primary" id="publishBtn">Publish</button>
+    <button id="doneBtn">Done</button>
+  </div>
+
+<script src="publish.js"></script>
+<script>
+// ---------- Edit mode: index.html?edit ----------
+(() => {
+  const editing = new URLSearchParams(location.search).has("edit");
+  if (!editing) return;
+  const DRAFT = "essay-draft";
+  const parts = [...document.querySelectorAll("[data-edit]")];
+  document.body.classList.add("editing");
+
+  const help = document.createElement("div");
+  help.className = "edit-help";
+  help.innerHTML = "<b>Editing.</b> Click any text and type, or paste your essay into the body (blank lines become new paragraphs). " +
+    "Use the bar at the bottom for headings, quotes, italics and links. Your edits are kept in this browser until you press <b>Publish</b>, " +
+    "which puts them live (give it a minute or two).";
+  document.querySelector(".essay").before(help);
+
+  // Restore an unpublished draft from this browser
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT) || "null");
+    if (d) for (const el of parts) if (d[el.dataset.edit] != null) el.innerHTML = d[el.dataset.edit];
+  } catch (e) {}
+
+  for (const el of parts) {
+    el.contentEditable = "true";
+    el.spellcheck = true;
+    // Clicking a grey placeholder clears it, ready for your words
+    el.addEventListener("focus", () => {
+      const ph = el.querySelector(".placeholder");
+      if (ph && el.dataset.edit !== "body") {
+        el.textContent = "";
+        const r = document.createRange(); r.selectNodeContents(el); r.collapse(true);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+    });
+    el.addEventListener("input", saveDraft);
+    // Single-line parts: Enter moves on instead of adding a line
+    if (el.dataset.edit !== "body") el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
+    el.addEventListener("paste", e => {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData("text/plain");
+      if (el.dataset.edit !== "body") { document.execCommand("insertText", false, text.replace(/\s*\n\s*/g, " ")); return; }
+      // In the body, clear the placeholder paragraphs on the first paste
+      if (el.querySelector(".placeholder") && el.textContent.trim().length < 200 && [...el.querySelectorAll("p,h2")].every(p => p.querySelector(".placeholder"))) el.innerHTML = "<p><br></p>";
+      const paras = text.replace(/\r/g, "").split(/\n\s*\n|\n/).map(s => s.trim()).filter(Boolean);
+      const html = paras.map(p => "<p>" + p.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</p>").join("");
+      document.execCommand("insertHTML", false, html);
+    });
+  }
+  document.execCommand("defaultParagraphSeparator", false, "p");
+
+  // Formatting buttons (mousedown keeps the text selection)
+  const bar = document.getElementById("editBar");
+  bar.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
+  for (const b of bar.querySelectorAll("[data-block]")) b.addEventListener("click", () => { document.execCommand("formatBlock", false, b.dataset.block); saveDraft(); });
+  for (const b of bar.querySelectorAll("[data-cmd]")) b.addEventListener("click", () => { document.execCommand(b.dataset.cmd); saveDraft(); });
+  document.getElementById("linkBtn").addEventListener("click", () => {
+    if (getSelection().isCollapsed) { alert("Select the words to link first."); return; }
+    const url = prompt("Link to (https://…)");
+    if (url) { document.execCommand("createLink", false, url.trim()); saveDraft(); }
+  });
+  document.getElementById("doneBtn").addEventListener("click", () => { location.href = "index.html"; });
+
+  function saveDraft() {
+    const d = {}; for (const el of parts) d[el.dataset.edit] = el.innerHTML;
+    try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {}
+  }
+
+  // Keep only simple, tidy HTML: paragraphs, headings, quotes, lists, italics, bold, links
+  const ALLOWED = { P: 1, H2: 1, H3: 1, BLOCKQUOTE: 1, UL: 1, OL: 1, LI: 1, EM: 1, I: 1, STRONG: 1, B: 1, A: 1, BR: 1 };
+  function clean(node, inline) {
+    let out = "";
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) { out += n.textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\u00a0/g, " "); continue; }
+      if (n.nodeType !== 1) continue;
+      let tag = n.tagName;
+      if (tag === "SPAN" && n.classList.contains("placeholder")) { out += `<span class="placeholder">${clean(n, true)}</span>`; continue; }
+      if (tag === "DIV") tag = inline ? null : "P";
+      if (!tag || !ALLOWED[tag] || (inline && /^(P|H2|H3|BLOCKQUOTE|UL|OL|LI)$/.test(tag))) { out += clean(n, inline); continue; }
+      const t = tag.toLowerCase();
+      if (t === "br") { out += "<br>"; continue; }
+      const inner = clean(n, !/^(blockquote|ul|ol)$/.test(t));   // inside a quote or list, blocks are allowed
+      if (!inner.replace(/<br>/g, "").trim() && t !== "li") continue;   // drop empty blocks
+      if (t === "a") { const href = n.getAttribute("href") || ""; out += /^(https?:|mailto:|#|[\w.\/-]+\.html)/.test(href) ? `<a href="${href.replace(/"/g, "&quot;")}">${inner}</a>` : inner; continue; }
+      out += `<${t}>${inner}</${t}>`;
+      if (!inline && /^(p|h2|h3|blockquote|ul|ol)$/.test(t)) out += "\n      ";
+    }
+    return out;
+  }
+  // Wrap loose text in the body into paragraphs
+  function cleanBody(el) {
+    const tmp = document.createElement("div");
+    let p = null;
+    for (const n of [...el.childNodes]) {
+      const block = n.nodeType === 1 && /^(P|H2|H3|BLOCKQUOTE|UL|OL|DIV)$/.test(n.tagName);
+      if (block) { p = null; tmp.appendChild(n.cloneNode(true)); }
+      else { if (!p) { p = document.createElement("p"); tmp.appendChild(p); } p.appendChild(n.cloneNode(true)); }
+    }
+    return "\n      " + clean(tmp, false).trim() + "\n    ";
+  }
+
+  document.getElementById("publishBtn").addEventListener("click", async () => {
+    if (Publish.isLocal()) { Publish.status("Publishing works on the live site (github.io), not on a file opened from your computer.", "error"); return; }
+    try {
+      Publish.status("Publishing…");
+      const file = await Publish.read("index.html");
+      if (!file) throw new Error("Couldn't find index.html in the repository.");
+      let html = file.text;
+      for (const el of parts) {
+        const name = el.dataset.edit;
+        const value = name === "body" ? cleanBody(el) : clean(el, true).trim();
+        const re = new RegExp(`(<!-- E:${name} -->)[\\s\\S]*?(<!-- /E:${name} -->)`);
+        if (!re.test(html)) throw new Error(`The page is missing its ${name} marker, so nothing was published.`);
+        html = html.replace(re, (m, a, b) => a + value + b);
+      }
+      await Publish.write("index.html", html, "Essay: edited on the page");
+      try { localStorage.removeItem(DRAFT); } catch (e) {}
+      Publish.status("Published. The live page updates in a minute or two.", "done");
+    } catch (err) { Publish.status(err.message, "error"); }
+  });
+})();
+</script>
 </body>
 </html>
