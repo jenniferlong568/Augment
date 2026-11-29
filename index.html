@@ -64,6 +64,9 @@ body {
 }
 
 /* 1. Question */
+.submit-hint { margin-top: 6px; font-size: clamp(12px, 1.5vh, 16px); letter-spacing: 0.02em; color: var(--ui-text); }
+.submit-hint b { color: #000; letter-spacing: 0.08em; }
+body.takeover .submit-hint, body.sent .submit-hint, body.level-5 .submit-hint { visibility: hidden; }
 .question {
   padding-top: 8px;
   font-family: var(--font-level);
@@ -581,7 +584,10 @@ body.choosing .board, body.choosing .gaze { visibility: hidden; }
   </aside>
   <main class="main">
   <header class="top">
-    <p class="question js-question">What do you want to do after school today?</p>
+    <div>
+      <p class="question js-question">What do you want to do after school today?</p>
+      <p class="submit-hint">Select <b>SPEAK</b> to submit your answer.</p>
+    </div>
     <div class="top-right">
       <div class="counter" id="counter">Selections: 0 · Time: 00:00</div>
       <!-- Camera indicator: visible whenever the camera is running -->
@@ -641,7 +647,7 @@ body.choosing .board, body.choosing .gaze { visibility: hidden; }
       <li>Choose how much the AI helps on the <b>augmentation bar</b> at the top (← → keys or click). You can change it at any time.</li>
       <li>A highlight moves down the rows of the keyboard. Press <kbd>space</kbd> to open the row you want.</li>
       <li>The highlight then moves across that row. Press <kbd>space</kbd> again to choose the letter or word.</li>
-      <li>When your answer is ready, choose <b>SPEAK</b>.</li>
+      <li>When your answer is ready, select <b>SPEAK</b> to submit it.</li>
     </ol>
     <p class="hint">Press space to begin</p>
   </div>
