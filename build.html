@@ -749,6 +749,7 @@ const CONFIG = {
       voice: { prefer: ["Ava (Premium)", "Evan (Premium)", "Premium", "Microsoft Guy", "Natural", "Google US English"], rate: 0.98, pitch: 0.72, wordPause: 0 },
       space: { keyGap: "1px",  rowGap: "1px",  keyScale: 0.5,  suggestions: 0,   sentenceScale: 1.3,  tracking: "-0.03em", scanSpeed: 900 } },
   ],
+  speechOn: false,        // true = read answers aloud; false = SPEAK just submits the answer, silently
   voiceLang: "en-US",     // only voices with this accent are used (en-US = American)
   learnerName: "Learner",   // how the learner is named in the conversation record
   startLevel: 0,          // level the slider is on when the page first opens (Reset and Try again keep the current level)
@@ -1318,6 +1319,7 @@ function speak(text, onDone, levelOverride) {
   let done = false;
   const finish = () => { if (!done && myId === speechId) { done = true; if (onDone) onDone(); } };
   if (!("speechSynthesis" in window) || !text.trim()) { done = true; if (onDone) onDone(); return; }
+  if (!CONFIG.speechOn) { setTimeout(finish, 500); return; }   // speech turned off: carry on after a short beat
   if (!voices.length) loadVoices();
   const wasBusy = speechSynthesis.speaking || speechSynthesis.pending;
   speechSynthesis.cancel();
