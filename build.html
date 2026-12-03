@@ -632,6 +632,8 @@ kbd.big { display: inline-block; font-size: 0.95em; letter-spacing: 0.08em; padd
 .choose-prompt .cp-2 { margin-top: 28px; display: flex; align-items: center; justify-content: center; gap: 16px; }
 .choose-prompt .cp-2 kbd.big { animation: press 1.8s ease-in-out infinite; }
 .intro-line kbd { font-size: 0.9em; }
+/* Level 2: the word suggestions get more room and bigger type */
+body.level-2 .board-row.predictions .key { font-size: clamp(18px, 3.6vh, 40px); }
 </style>
 </head>
 
@@ -814,7 +816,7 @@ const CONFIG = {
       highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // a clearer standard voice, getting more human, normal pace, no pauses
       voice: { prefer: ["Samantha", "Alex", "Microsoft Zira"], rate: 1.02, pitch: 1.05, wordPause: 0 },
-      space: { keyGap: "7px",  rowGap: "5px",  keyScale: 0.9,  suggestions: 1.8, sentenceScale: 1.1,  tracking: "0.025em", scanSpeed: 1150 } },
+      space: { keyGap: "7px",  rowGap: "5px",  keyScale: 0.9,  suggestions: 2.6, sentenceScale: 0.85,  tracking: "0.025em", scanSpeed: 1150 } },
     { name: "User as Consultant", about: "After your first letter, the AI offers whole sentences to pick from.", short: "L3",
       font: '"Geist", system-ui, sans-serif', weight: 700, fontScale: 1,
       background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
