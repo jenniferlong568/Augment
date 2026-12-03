@@ -2,7 +2,7 @@
 // The site is served by GitHub Pages from this repository, so a publish goes live
 // about a minute later. The GitHub token is kept only in this browser (localStorage).
 window.Publish = (() => {
-  const REPO = "jenniferlong568/Speaking";
+  const REPO = "jenniferlong568/Augment";
   const BRANCH = "main";
   const KEY = "github-publish-token";
   const API = `https://api.github.com/repos/${REPO}/contents/`;
@@ -14,7 +14,7 @@ window.Publish = (() => {
     t = (prompt(
       "Paste your GitHub token to publish.\n\n" +
       "Make one at github.com → Settings → Developer settings → Fine-grained tokens: " +
-      "only the Speaking repository, with Contents set to Read and write.\n\n" +
+      "only the Augment repository, with Contents set to Read and write.\n\n" +
       "It's kept only in this browser.") || "").trim();
     if (t) { try { localStorage.setItem(KEY, t); } catch (e) {} }
     return t;
@@ -35,7 +35,7 @@ window.Publish = (() => {
     if (!t) throw new Error("No token, so nothing was published.");
     const r = await fetch(API + path.split("/").map(encodeURIComponent).join("/") + (opts.method ? "" : `?ref=${BRANCH}&t=${Date.now()}`),
       { ...opts, headers: { ...headers(t), ...(opts.headers || {}) } });
-    if (r.status === 401 || r.status === 403) { forget(); throw new Error("GitHub didn't accept the token. Check it can write to the Speaking repository, then try again."); }
+    if (r.status === 401 || r.status === 403) { forget(); throw new Error("GitHub didn't accept the token. Check it can write to the Augment repository, then try again."); }
     if (r.status === 404 && !opts.method) return null;
     if (!r.ok) throw new Error("GitHub said: " + r.status + " " + (await r.text()).slice(0, 200));
     return r.json();

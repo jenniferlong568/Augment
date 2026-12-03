@@ -23,7 +23,7 @@ An interactive piece about the verb *augment*. The viewer first chooses a level 
 ## How to run it
 
 - **Easiest:** double-click `index.html` to start at the essay, or `build.html` to go straight to the piece. Works offline (falls back to system fonts if the web fonts can't load).
-- **Online:** https://jenniferlong568.github.io/Speaking/ (the essay), then Visual research, then the build.
+- **Online:** https://jenniferlong568.github.io/Augment/ (the essay), then Visual research, then the build.
 - **If the camera won't start** (some browsers block cameras on files opened directly): in Terminal, `cd` into this folder, run `python3 -m http.server`, then open http://localhost:8000.
 - Chrome is the most reliable for the voice and the camera. For a presentation, press F11 (Windows) or Ctrl+Cmd+F (Mac) to go full screen.
 
@@ -35,11 +35,12 @@ An interactive piece about the verb *augment*. The viewer first chooses a level 
 | ← ↓ / → ↑ | Move along the augmentation bar, at any time while choosing or writing (clicking a node works too). Not while the system is writing or speaking for the learner. |
 | R | Reset: start over at the same level and question (same as the Reset button). |
 | V | Voice check: shows which voice each level found on this computer, with a Test button for each. Press V again to close. |
-| Mouse | The level nodes, Reset, the hollow/grey toggle, the camera button, and Try again / Export on the end screen. |
+| Mouse | The level nodes, How it works, Reset, the camera button, and Try again on the end screen. |
+| I | Open or close **How it works** (space or Esc closes it too). The scanner pauses while it's open. |
 
 ## The flow
 
-Intro (with how-to-use-the-spacebar steps) → **choose the level** on the bar at the top → space → the keyboard appears → write an answer → **SPEAK** (or L3–L5 speak for you) → end screen with the sentence, the authorship bar, time and selections → the answer is added to the conversation record with its level ("L2", or "L0 → L3" if the level was switched mid-answer) → **Export** saves a PNG → **Try again** asks the next question and goes back to choosing the level; **Reset** starts the same question again at the same level.
+Intro (with how-to-use-the-spacebar steps) → **choose the level** on the bar at the top → space → the keyboard appears → write an answer → **SUBMIT** (its own black row at the bottom; L3–L5 answer for you) → end screen with the sentence, the authorship bar, time and selections → the answer is added to the conversation record with its level ("L2", or "L0 → L3" if the level was switched mid-answer) → **Try again** asks the next question and goes back to choosing the level; **Reset** starts the same question again at the same level.
 
 ## The six levels
 
@@ -49,10 +50,10 @@ Intro (with how-to-use-the-spacebar steps) → **choose the level** on the bar a
 | L1 User as Operator | Light (300) | 3 next letters | still synthetic, a little faster, shorter pauses |
 | L2 User as Collaborator | Medium (500) | 3 word completions | a clearer standard voice, normal pace, no pauses |
 | L3 User as Consultant | Bold (700) | after one letter the keyboard goes and 4 sentences that **begin with that letter** take its place | a natural voice, warm and polite |
-| L4 User as Approver | ExtraBold (800) | no suggestions; after one letter, writes a formal sentence and speaks it without asking | the most human voice on the computer, lower and self-assured |
+| L4 User as Approver | ExtraBold (800) | no suggestions; after one letter, writes a formal sentence, then asks **YES / NO** (scanned, one press). NO makes it write a different one; YES sends it | the most human voice on the computer, lower and self-assured |
 | L5 User as Observer | Black (900) | nothing: the camera turns on by itself, a face box tracks the learner, it picks a mood, writes a sentence for that mood and speaks it. While it reads, the main area shows only the camera | the level 4 voice, lower and more controlled |
 
-The learner's letters are always solid black, and the AI's are always black outlines (or faded, in "grey" mode). **Every letter keeps the weight of the level it was written at.** The authorship bar under the sentence shows the learner's share (solid) against the AI's (outlined), with no numbers. As the level rises the keys shrink and crowd together while the AI's suggestions and sentence grow.
+The learner's letters are always solid black, and the AI's are always black outlines (there's no grey mode any more). **Every letter keeps the weight of the level it was written at.** The authorship bar under the sentence shows the learner's share (solid) against the AI's (outlined), with no numbers. As the level rises the keys shrink and crowd together while the AI's suggestions and sentence grow.
 
 ## CONFIG
 
@@ -82,22 +83,21 @@ All the tunable values are in one `CONFIG` object at the top of the `<script>` b
 **Look**
 - `aiStrokeWidth`: thickness of the hollow letters' outline.
 - `sentenceSize`: size of the sentence being written. It scales with the screen, and very long sentences shrink to fit.
-- `aiLetters`: whether AI letters start `"hollow"` or `"grey"`.
 - `themeFade`: how long the colours take to change between levels.
 
 **Words on screen**
-- `question`, `introTitle`, `introLine`, `sentLine` ("Sent to teacher."): change any text here and it updates everywhere, including the PNG export.
+- `question`, `introTitle`, `introLine`, `sentLine` ("Sent to teacher."): change any text here and it updates everywhere.
 
 **Letter board**
-- `boardLayout`: one list per row. `SPACE`, `DELETE` and `SPEAK` are commands; anything else is typed as itself. The prediction row is added above automatically.
+- `boardLayout`: one list per row. `SPACE`, `DELETE`, `ERASE ALL` and `SUBMIT` are commands; anything else is typed as itself. A row with only one key (like SUBMIT, or a level 3 sentence) is chosen with a single press. The prediction row is added above automatically.
 
 **What the AI offers**
 - `lettersAtLevel1`, `wordsAtLevel2`, `sentencesAtLevel3`: how many suggestions each level shows.
-- `autocorrectFromLevel`: from this level up (2), a misspelled word is corrected as soon as it can't be the start of any known word ("wnat" → "want" while typing), and again when the learner finishes it (SPACE, SPEAK, or when the AI takes over). Letters they got right stay solid; letters the AI changed or added turn hollow.
+- `autocorrectFromLevel`: from this level up (2), misspelled words are corrected only when the learner presses SUBMIT, never while they type (at levels 3+ the learner's unused words vanish instead). Letters they got right stay solid; letters the AI changed or added turn hollow.
 - `sentencesAfterLetter`, `level3Sentences`: at level 3, after the first letter the keyboard is replaced by this many sentences. They come from `level3Sentences`, plain everyday answers grouped by first letter, so every sentence starts with the learner's letter ("p" → "Play outside with my friends.", with the "p" solid).
 - `letterFrequency`: the letter order level 1 falls back on when the phrases have no guess.
 
-**Level 4: "Speaks for you"**
+**Level 4: "User as Approver"**
 - `takeoverAfterLetters`: how many letters the learner picks before the system takes over (1).
 - `autoSentences`: the formal sentences the system writes for them. If the learner's letter starts a word, the sentence beginning with that letter is used and continues from it ("p" becomes "perhaps I might…"). Otherwise `default` is added after what they wrote.
 - `faceRead` (level 5): `readTime` (how long it "reads"), `verdictPause`, `fallbackMood` (used with no camera, no face, or no internet for the face model), and `moods`: one sentence per mood. The mood is picked from a few face measurements (smile, eyes, brows) and the percentage is made up on purpose: the overreach is the point. The camera stops as soon as the reading ends. Nothing is recorded or sent.
@@ -132,3 +132,10 @@ The voices come from the computer, so they sound different on each machine. Test
 ## Privacy
 
 The camera only starts when you click the button. Face tracking runs inside the browser. No video, images or text are recorded or sent anywhere.
+
+## Round 5 (unattended use)
+
+- `instructions`: the steps shown on the intro screen and in **How it works**.
+- `approveScanSpeed`: how long the highlight rests on YES and on NO at level 4.
+- Level 2 word suggestions are never empty: they finish the word from this question's answers, then offer the closest words (which replace a misspelled start), then the next word of an answer.
+- The hint under the question always says what pressing space will do right now.
