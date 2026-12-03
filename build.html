@@ -710,7 +710,7 @@ body.level-2 .board-row.predictions .key { font-size: clamp(18px, 3.6vh, 40px); 
     <div class="choose-prompt" id="choosePrompt">
       <div>
         <p class="cp-1">1. Choose how much the AI helps: click a level above, or use the <kbd>←</kbd> <kbd>→</kbd> keys.</p>
-        <p class="cp-2"><kbd class="big">space</kbd> 2. Press the space bar to start writing.</p>
+        <p class="cp-2">2. <kbd class="big">space</kbd> Press the space bar to start writing.</p>
       </div>
     </div>
   </div>
@@ -1928,8 +1928,11 @@ function renderHint() {
     const item = scan.mode === "items" ? row[scan.item] : row[0];
     const what = one && item ? (item.type === "submit" ? "<b>submit your answer</b>" :
       item.type === "erase" ? "erase everything" : item.type === "pick-sentence" ? "choose this sentence" : "choose it") : "open this row";
-    html = `Press <kbd>space</kbd> to ${what}.` + (item && item.type === "submit" ? "" : ` &nbsp;When you're done, choose <b>SUBMIT</b>.`);
+    html = `Press <kbd>space</kbd> to ${what}.`;
   }
+  // Always the same reminder, on every row (SUBMIT's too), whenever the keyboard is up
+  if (!approval.active && session.screen === "compose" && !session.takeover)
+    html = (html || "Press <kbd>space</kbd> to open this row.") + ` &nbsp;When you're done, choose <b>SUBMIT</b>.`;
   el.innerHTML = html;
 }
 
