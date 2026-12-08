@@ -795,6 +795,7 @@ kbd.big { box-shadow: 0 3px 0 var(--ui-ink); }
 .node:not(.on):hover .bar { outline: 2px solid rgba(58,58,58,0.35); outline-offset: 2px; }
 
 /* Start screen: who it's for */
+.intro-gaze { margin-top: 10px; font-size: clamp(14px, 1.8vh, 17px); color: var(--ui-ink); text-align: center; }
 .intro-who { margin: 26px auto 0; max-width: 620px; font-size: clamp(16px, 2.1vh, 21px); line-height: 1.5; color: var(--ui-ink); text-align: center; }
 /* The sentence box keeps one height at every level, so the lines below it don't jump when the level changes */
 .strip { min-height: calc(var(--sentence-base, 40px) * 1.3 * 1.25 + 28px) !important; }
@@ -922,6 +923,7 @@ body.level-2 .board-row.predictions .key { font-size: clamp(19px, 4vh, 46px); }
     <div class="intro-title">Augment: Keyboard Interaction</div>
     <p class="intro-who">A keyboard for non-speaking students who write with a single switch or with eye-gaze, as they do in special education classrooms. Here, your space bar is the switch.</p>
     <p class="intro-line">Answer the question using only the <kbd>space</kbd> bar.</p>
+    <p class="intro-gaze">You may also use eye gaze by selecting “Use camera instead of switch” at the bottom.</p>
     <p class="press-space"><kbd class="big">space</kbd> Press the space bar to start</p>
   </div>
 
