@@ -17,9 +17,9 @@ window.RESEARCH_LAYOUT = {
       "id": "img-01",
       "n": 1,
       "url": "https://knightcolumbia.org/research/levels-of-autonomy-for-ai-agents",
-      "x": 250,
+      "x": 260,
       "y": 20,
-      "w": 1150,
+      "w": 1140,
       "h": 56,
       "zoom": false,
       "type": "scale",
@@ -54,19 +54,6 @@ window.RESEARCH_LAYOUT = {
       "url": "",
       "color": "#6b6b6b",
       "style": "italic"
-    },
-    {
-      "id": "header-band",
-      "type": "swatches",
-      "colors": [
-        "#ececec"
-      ],
-      "x": 250,
-      "y": 82,
-      "w": 1150,
-      "h": 50,
-      "url": "",
-      "stickY": 62
     },
     {
       "id": "col-author",
