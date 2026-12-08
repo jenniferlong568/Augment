@@ -230,7 +230,7 @@ function render() {
       if (it.color) pic.style.color = it.color;
       pic.textContent = it.text || "";
     } else if (it.type === "scale") {
-      // The autonomy scale, drawn in code: user involvement (Geist, light grey) gives way to agent autonomy (Geist Mono, dark blue, hollow)
+      // The autonomy scale, drawn in code: user involvement (Geist, light grey) gives way to agent autonomy (Geist Mono, on dark blue)
       pic.className = "pic scale bare-pic";
       pic.style.background = "none";
       const W = it.w, H = it.h, g = 2;
@@ -242,7 +242,7 @@ function render() {
           <line x1="0" y1="${H}" x2="${W}" y2="0" stroke="#fff" stroke-width="${g}"/>
         </g>
         <text x="14" y="${H * 0.42}" font-family="Geist, system-ui, sans-serif" font-size="${it.size || 18}" font-weight="400" fill="#555">${it.left || "User involvement"}</text>
-        <text x="${W - 14}" y="${H * 0.8}" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace" font-size="${it.size || 18}" font-weight="500" fill="none" stroke="#fff" stroke-width="0.9" paint-order="stroke">${it.right || "Agent autonomy"}</text>
+        <text x="${W - 14}" y="${H * 0.8}" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace" font-size="${it.size || 18}" font-weight="500" fill="#fff">${it.right || "Agent autonomy"}</text>
       </svg>`;
     } else if (it.type === "swatches") {
       // A strip of colour blocks, light to dark

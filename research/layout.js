@@ -661,18 +661,6 @@ window.RESEARCH_LAYOUT = {
       "url": ""
     },
     {
-      "id": "type-ai-band",
-      "type": "swatches",
-      "colors": [
-        "#000000"
-      ],
-      "x": 250,
-      "y": 1039,
-      "w": 1150,
-      "h": 56,
-      "url": ""
-    },
-    {
       "id": "type-ai-label",
       "type": "text",
       "text": "AI-augmented · Geist Mono",
@@ -683,7 +671,8 @@ window.RESEARCH_LAYOUT = {
       "y": 1017,
       "w": 400,
       "h": 16,
-      "url": ""
+      "url": "",
+      "color": "#1d55ad"
     },
     {
       "id": "type-mono-l0",
@@ -692,10 +681,10 @@ window.RESEARCH_LAYOUT = {
       "size": 20,
       "weight": 100,
       "font": "\"Geist Mono\", ui-monospace, monospace",
-      "color": "#ffffff",
+      "color": "#1d55ad",
       "align": "left",
       "x": 260,
-      "y": 1053,
+      "y": 1041,
       "w": 180,
       "h": 28,
       "url": ""
@@ -707,10 +696,10 @@ window.RESEARCH_LAYOUT = {
       "size": 20,
       "weight": 300,
       "font": "\"Geist Mono\", ui-monospace, monospace",
-      "color": "#ffffff",
+      "color": "#1d55ad",
       "align": "left",
       "x": 450,
-      "y": 1053,
+      "y": 1041,
       "w": 180,
       "h": 28,
       "url": ""
@@ -722,10 +711,10 @@ window.RESEARCH_LAYOUT = {
       "size": 20,
       "weight": 500,
       "font": "\"Geist Mono\", ui-monospace, monospace",
-      "color": "#ffffff",
+      "color": "#1d55ad",
       "align": "left",
       "x": 640,
-      "y": 1053,
+      "y": 1041,
       "w": 180,
       "h": 28,
       "url": ""
@@ -737,10 +726,10 @@ window.RESEARCH_LAYOUT = {
       "size": 20,
       "weight": 700,
       "font": "\"Geist Mono\", ui-monospace, monospace",
-      "color": "#ffffff",
+      "color": "#1d55ad",
       "align": "left",
       "x": 830,
-      "y": 1053,
+      "y": 1041,
       "w": 180,
       "h": 28,
       "url": ""
@@ -752,10 +741,10 @@ window.RESEARCH_LAYOUT = {
       "size": 20,
       "weight": 800,
       "font": "\"Geist Mono\", ui-monospace, monospace",
-      "color": "#ffffff",
+      "color": "#1d55ad",
       "align": "left",
       "x": 1020,
-      "y": 1053,
+      "y": 1041,
       "w": 180,
       "h": 28,
       "url": ""
@@ -767,10 +756,10 @@ window.RESEARCH_LAYOUT = {
       "size": 20,
       "weight": 900,
       "font": "\"Geist Mono\", ui-monospace, monospace",
-      "color": "#ffffff",
+      "color": "#1d55ad",
       "align": "left",
       "x": 1210,
-      "y": 1053,
+      "y": 1041,
       "w": 180,
       "h": 28,
       "url": ""

@@ -672,7 +672,7 @@ body.level-2 .board-row.predictions .key { font-size: clamp(18px, 3.6vh, 40px); 
 .submit-hint { font-size: var(--fs-body); }
 .controls, .counter, .top-right, .legend { font-size: var(--fs-body); }
 
-/* AI-written text is set in Geist Mono (and stays hollow) */
+/* AI-written text is set in Geist Mono (blue: see below) */
 .ch.ai[class*="lv"], .ch.ai { font-family: "Geist Mono", ui-monospace, monospace; }
 .board-row.predictions .key, .key.pick-sentence, .lg-ai { font-family: "Geist Mono", ui-monospace, monospace; }
 
@@ -684,6 +684,16 @@ body.level-2 .board-row.predictions .key { font-size: clamp(18px, 3.6vh, 40px); 
 .levelbar { flex-direction: row; align-items: center; gap: 0; padding: 10px 0; }
 .levelbar .lb-label { width: clamp(260px, 25vw, 420px); flex: none; padding: 0 24px; box-sizing: border-box; }
 .levelbar .nodes { flex: 1; margin: 0 40px; min-width: 0; }
+
+/* AI-augmented text, everywhere: solid blue Geist Mono (no longer hollow) */
+:root { --ai-blue: #1d55ad; }
+.ch.ai, .ch.ai[class*="lv"], .log .said .ch.ai {
+  color: var(--ai-blue) !important; -webkit-text-stroke: 0 !important; text-decoration: none; text-shadow: none;
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+.lg-ai { color: var(--ai-blue); -webkit-text-stroke: 0; }
+.auth-ai { background: var(--ai-blue); box-shadow: none; }
+.board-row.predictions .key, .key.pick-sentence { color: var(--ai-blue); }
 
 /* Level 2: the word suggestions get plenty of room */
 body.level-2 .board-row.predictions .key { font-size: clamp(19px, 4vh, 46px); }
@@ -786,7 +796,7 @@ body.level-2 .board-row.predictions .key { font-size: clamp(19px, 4vh, 46px); }
       <ol class="intro-steps js-steps"></ol>
       <h3>Levels of AI help</h3>
       <ul class="info-levels" id="infoLevels"></ul>
-      <p class="info-key"><span class="lg-learner">Aa</span> solid letters are yours &nbsp;·&nbsp; <span class="lg-ai">Aa</span> hollow letters are the AI's</p>
+      <p class="info-key"><span class="lg-learner">Aa</span> solid letters are yours &nbsp;·&nbsp; <span class="lg-ai">Aa</span> blue letters are the AI's</p>
       <p class="press-space"><kbd class="big">space</kbd> Press the space bar to close</p>
     </div>
   </div>
