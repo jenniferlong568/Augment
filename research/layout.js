@@ -968,114 +968,6 @@ window.RESEARCH_LAYOUT = {
       "url": ""
     },
     {
-      "id": "evo-texture-0",
-      "src": "research/images/evo-texture-0.png",
-      "url": "",
-      "x": 260,
-      "y": 1743,
-      "w": 147,
-      "h": 100
-    },
-    {
-      "id": "evo-texture-1",
-      "src": "research/images/evo-texture-1.png",
-      "url": "",
-      "x": 450,
-      "y": 1743,
-      "w": 109,
-      "h": 100
-    },
-    {
-      "id": "evo-texture-2",
-      "src": "research/images/evo-texture-2.png",
-      "url": "",
-      "x": 640,
-      "y": 1743,
-      "w": 100,
-      "h": 100
-    },
-    {
-      "id": "evo-texture-3",
-      "src": "research/images/evo-texture-3.png",
-      "url": "",
-      "x": 830,
-      "y": 1743,
-      "w": 101,
-      "h": 100
-    },
-    {
-      "id": "evo-texture-4",
-      "src": "research/images/evo-texture-4.png",
-      "url": "",
-      "x": 1020,
-      "y": 1743,
-      "w": 101,
-      "h": 100
-    },
-    {
-      "id": "evo-texture-5",
-      "src": "research/images/evo-texture-5.png",
-      "url": "",
-      "x": 1210,
-      "y": 1743,
-      "w": 90,
-      "h": 100
-    },
-    {
-      "id": "evo-type-0",
-      "src": "research/images/evo-type-0.png",
-      "url": "",
-      "x": 260,
-      "y": 2001,
-      "w": 86,
-      "h": 58
-    },
-    {
-      "id": "evo-type-1",
-      "src": "research/images/evo-type-1.png",
-      "url": "",
-      "x": 450,
-      "y": 2001,
-      "w": 115,
-      "h": 58
-    },
-    {
-      "id": "evo-type-2",
-      "src": "research/images/evo-type-2.png",
-      "url": "",
-      "x": 640,
-      "y": 2006,
-      "w": 67,
-      "h": 48
-    },
-    {
-      "id": "evo-type-3",
-      "src": "research/images/evo-type-3.png",
-      "url": "",
-      "x": 830,
-      "y": 2003,
-      "w": 93,
-      "h": 54
-    },
-    {
-      "id": "evo-type-4",
-      "src": "research/images/evo-type-4.png",
-      "url": "",
-      "x": 1020,
-      "y": 2005,
-      "w": 93,
-      "h": 51
-    },
-    {
-      "id": "evo-type-5",
-      "src": "research/images/evo-type-5.png",
-      "url": "",
-      "x": 1210,
-      "y": 2001,
-      "w": 115,
-      "h": 58
-    },
-    {
       "id": "evo-heading",
       "type": "text",
       "text": "Evolution of Visual Studies",
@@ -1169,6 +1061,150 @@ window.RESEARCH_LAYOUT = {
       "y": 1971,
       "color": "#6b6b6b",
       "style": "italic"
+    },
+    {
+      "id": "evo-tex-1",
+      "n": 26,
+      "src": "research/images/tex-1.jpg",
+      "url": "https://everytexture.com/everytexture-com-stock-misc-texture-00036/",
+      "x": 260,
+      "y": 1739,
+      "w": 170,
+      "h": 110
+    },
+    {
+      "id": "evo-font-1",
+      "type": "text",
+      "text": "augment",
+      "size": 28,
+      "weight": 400,
+      "font": "\"Waiting for the Sunrise\", cursive",
+      "align": "left",
+      "x": 260,
+      "y": 1967,
+      "w": 180,
+      "h": 36,
+      "url": ""
+    },
+    {
+      "id": "evo-tex-2",
+      "n": 27,
+      "src": "research/images/tex-2.jpg",
+      "url": "https://everytexture.com/everytexture-com-stock-paper-texture-00105/",
+      "x": 450,
+      "y": 1739,
+      "w": 170,
+      "h": 110
+    },
+    {
+      "id": "evo-font-2",
+      "type": "text",
+      "text": "augment",
+      "size": 28,
+      "weight": 400,
+      "font": "\"Lemonada\", cursive",
+      "align": "left",
+      "x": 450,
+      "y": 1967,
+      "w": 180,
+      "h": 36,
+      "url": ""
+    },
+    {
+      "id": "evo-tex-3",
+      "n": 28,
+      "src": "research/images/tex-3.jpg",
+      "url": "https://everytexture.com/everytexture-com-stock-plastic-texture-00023/",
+      "x": 640,
+      "y": 1739,
+      "w": 170,
+      "h": 110
+    },
+    {
+      "id": "evo-font-3",
+      "type": "text",
+      "text": "augment",
+      "size": 28,
+      "weight": 400,
+      "font": "\"Times New Roman\", Times, serif",
+      "align": "left",
+      "x": 640,
+      "y": 1967,
+      "w": 180,
+      "h": 36,
+      "url": ""
+    },
+    {
+      "id": "evo-tex-4",
+      "n": 29,
+      "src": "research/images/tex-4.jpg",
+      "url": "https://everytexture.com/everytexture-com-stock-digital-texture-00069/",
+      "x": 830,
+      "y": 1739,
+      "w": 170,
+      "h": 110
+    },
+    {
+      "id": "evo-font-4",
+      "type": "text",
+      "text": "augment",
+      "size": 28,
+      "weight": 400,
+      "font": "\"Inclusive Sans\", sans-serif",
+      "align": "left",
+      "x": 830,
+      "y": 1967,
+      "w": 180,
+      "h": 36,
+      "url": ""
+    },
+    {
+      "id": "evo-tex-5",
+      "n": 30,
+      "src": "research/images/tex-5.jpg",
+      "url": "https://everytexture.com/everytexture-com-stock-metal-texture-00139/",
+      "x": 1020,
+      "y": 1739,
+      "w": 170,
+      "h": 110
+    },
+    {
+      "id": "evo-font-5",
+      "type": "text",
+      "text": "augment",
+      "size": 28,
+      "weight": 400,
+      "font": "\"Kameron\", serif",
+      "align": "left",
+      "x": 1020,
+      "y": 1967,
+      "w": 180,
+      "h": 36,
+      "url": ""
+    },
+    {
+      "id": "evo-tex-6",
+      "n": 31,
+      "src": "research/images/tex-6.jpg",
+      "url": "https://img.magnific.com/free-vector/blue-3d-particles-background-design_1017-15410.jpg",
+      "x": 1210,
+      "y": 1739,
+      "w": 170,
+      "h": 110
+    },
+    {
+      "id": "evo-font-6",
+      "type": "text",
+      "text": "augment",
+      "size": 28,
+      "weight": 400,
+      "font": "\"Fira Code\", monospace",
+      "align": "left",
+      "x": 1210,
+      "y": 1967,
+      "w": 180,
+      "h": 36,
+      "url": ""
     }
   ],
   "stickHeight": 112
