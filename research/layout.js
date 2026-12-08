@@ -1084,7 +1084,9 @@ window.RESEARCH_LAYOUT = {
       "y": 1957,
       "w": 180,
       "h": 36,
-      "url": ""
+      "url": "https://fonts.google.com/specimen/Waiting+for+the+Sunrise",
+      "n": 31,
+      "sourcePrefix": "Type font: Waiting for the Sunrise ·"
     },
     {
       "id": "evo-tex-2",
@@ -1108,7 +1110,9 @@ window.RESEARCH_LAYOUT = {
       "y": 1957,
       "w": 180,
       "h": 36,
-      "url": ""
+      "url": "https://fonts.google.com/specimen/Lemonada",
+      "n": 32,
+      "sourcePrefix": "Type font: Lemonada ·"
     },
     {
       "id": "evo-tex-3",
@@ -1132,7 +1136,9 @@ window.RESEARCH_LAYOUT = {
       "y": 1957,
       "w": 180,
       "h": 36,
-      "url": ""
+      "url": "https://www.monotype.com/fonts/times-new-roman",
+      "n": 33,
+      "sourcePrefix": "Type font: Times New Roman ·"
     },
     {
       "id": "evo-tex-4",
@@ -1156,7 +1162,9 @@ window.RESEARCH_LAYOUT = {
       "y": 1957,
       "w": 180,
       "h": 36,
-      "url": ""
+      "url": "https://fonts.google.com/specimen/Inclusive+Sans",
+      "n": 34,
+      "sourcePrefix": "Type font: Inclusive Sans ·"
     },
     {
       "id": "evo-tex-5",
@@ -1180,7 +1188,9 @@ window.RESEARCH_LAYOUT = {
       "y": 1957,
       "w": 180,
       "h": 36,
-      "url": ""
+      "url": "https://fonts.google.com/specimen/Kameron",
+      "n": 35,
+      "sourcePrefix": "Type font: Kameron ·"
     },
     {
       "id": "evo-tex-6",
@@ -1204,91 +1214,9 @@ window.RESEARCH_LAYOUT = {
       "y": 1957,
       "w": 180,
       "h": 36,
-      "url": ""
-    },
-    {
-      "id": "evo-font-label-1",
-      "type": "text",
-      "text": "Type Font: Waiting for the Sunrise",
-      "size": 11,
-      "weight": 400,
-      "align": "left",
-      "x": 260,
-      "y": 2001,
-      "w": 180,
-      "h": 14,
-      "url": "",
-      "color": "#6b6b6b"
-    },
-    {
-      "id": "evo-font-label-2",
-      "type": "text",
-      "text": "Type Font: Lemonada",
-      "size": 11,
-      "weight": 400,
-      "align": "left",
-      "x": 450,
-      "y": 2001,
-      "w": 180,
-      "h": 14,
-      "url": "",
-      "color": "#6b6b6b"
-    },
-    {
-      "id": "evo-font-label-3",
-      "type": "text",
-      "text": "Type Font: Times New Roman",
-      "size": 11,
-      "weight": 400,
-      "align": "left",
-      "x": 640,
-      "y": 2001,
-      "w": 180,
-      "h": 14,
-      "url": "",
-      "color": "#6b6b6b"
-    },
-    {
-      "id": "evo-font-label-4",
-      "type": "text",
-      "text": "Type Font: Inclusive Sans",
-      "size": 11,
-      "weight": 400,
-      "align": "left",
-      "x": 830,
-      "y": 2001,
-      "w": 180,
-      "h": 14,
-      "url": "",
-      "color": "#6b6b6b"
-    },
-    {
-      "id": "evo-font-label-5",
-      "type": "text",
-      "text": "Type Font: Kameron",
-      "size": 11,
-      "weight": 400,
-      "align": "left",
-      "x": 1020,
-      "y": 2001,
-      "w": 180,
-      "h": 14,
-      "url": "",
-      "color": "#6b6b6b"
-    },
-    {
-      "id": "evo-font-label-6",
-      "type": "text",
-      "text": "Type Font: Fira Code",
-      "size": 11,
-      "weight": 400,
-      "align": "left",
-      "x": 1210,
-      "y": 2001,
-      "w": 180,
-      "h": 14,
-      "url": "",
-      "color": "#6b6b6b"
+      "url": "https://fonts.google.com/specimen/Fira+Code",
+      "n": 36,
+      "sourcePrefix": "Type font: Fira Code ·"
     }
   ],
   "stickHeight": 112
