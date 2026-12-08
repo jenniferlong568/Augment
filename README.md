@@ -1,4 +1,4 @@
-# Augmented: Keyboard Interaction
+# Augment: Keyboard Interaction
 
 An interactive piece about the verb *augment*. The viewer first chooses a level of augmentation on the bar at the top (from **L0 User as Author** to **L5 User as Observer**), then answers a teacher's question (the level can be switched at any time) with a single switch (the spacebar). A scripted "AI" offers to finish their words and sentences. Every letter remembers who wrote it: the learner's letters are solid, and the AI's letters are hollow outlines. The page is black and white at every level and set in Geist, and the type gets heavier with each level, so a sentence shows how much was augmented. The voice moves from robotic to human. A conversation record on the left shows every question and answer as chat bubbles (teacher on the left, learner on the right), with the level(s) used under each answer.
 
