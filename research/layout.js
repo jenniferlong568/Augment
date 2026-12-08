@@ -8,7 +8,7 @@
 //           "url" shows the short link under each image instead.
 window.RESEARCH_LAYOUT = {
   "width": 1440,
-  "height": 1631,
+  "height": 1671,
   "captions": "number",
   "title": "Visual research",
   "intro": "Visual research about the increasing levels of augmentation.",
@@ -18,7 +18,7 @@ window.RESEARCH_LAYOUT = {
       "n": 1,
       "url": "https://knightcolumbia.org/research/levels-of-autonomy-for-ai-agents",
       "x": 250,
-      "y": 26,
+      "y": 47,
       "w": 1150,
       "h": 56,
       "zoom": false,
@@ -41,7 +41,7 @@ window.RESEARCH_LAYOUT = {
     {
       "id": "row-scale-note",
       "type": "text",
-      "text": "This scale helps users think about the question: what level of augmentation, from author to observer, allows us to be more free, but to maintain our identities? The scale aligns with the visual research below.",
+      "text": "This scale helps users think about the question: What level of augmentation, from author to observer, allows us to be more free but to maintain our identities?\n\nUse this scale to think about increasing levels of augmentation and how it aligns with visual research below.",
       "size": 12,
       "weight": 400,
       "align": "left",
@@ -60,7 +60,7 @@ window.RESEARCH_LAYOUT = {
         "#ececec"
       ],
       "x": 250,
-      "y": 150,
+      "y": 190,
       "w": 1150,
       "h": 50,
       "url": "",
@@ -74,7 +74,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 260,
-      "y": 166,
+      "y": 206,
       "w": 180,
       "h": 19,
       "url": "",
@@ -88,7 +88,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 450,
-      "y": 166,
+      "y": 206,
       "w": 180,
       "h": 19,
       "url": "",
@@ -102,7 +102,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 640,
-      "y": 166,
+      "y": 206,
       "w": 180,
       "h": 19,
       "url": "",
@@ -116,7 +116,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 830,
-      "y": 166,
+      "y": 206,
       "w": 180,
       "h": 19,
       "url": "",
@@ -130,7 +130,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 1020,
-      "y": 166,
+      "y": 206,
       "w": 180,
       "h": 19,
       "url": "",
@@ -144,7 +144,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 1210,
-      "y": 166,
+      "y": 206,
       "w": 180,
       "h": 19,
       "url": "",
@@ -158,7 +158,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 303,
+      "y": 336,
       "w": 180,
       "h": 19,
       "url": ""
@@ -166,12 +166,12 @@ window.RESEARCH_LAYOUT = {
     {
       "id": "row-physical-note",
       "type": "text",
-      "text": "The physical tools, from whiteboards to keyboards, to technology implanted in the brain, taken to augment communication.",
+      "text": "Think about the physical demands tools require of us. From whiteboards, to pencils, to keyboards, to technology implanted in the brain.",
       "size": 12,
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 331,
+      "y": 364,
       "w": 190,
       "h": 80,
       "url": "",
@@ -184,7 +184,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/23.jpg",
       "url": "https://cehs.unl.edu/tlte/elementary-education-and-special-education-k-6/",
       "x": 260,
-      "y": 297,
+      "y": 337,
       "w": 140,
       "h": 78
     },
@@ -194,7 +194,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/04.jpg",
       "url": "https://www.simplyspecialed.com/using-switches-in-special-ed/",
       "x": 450,
-      "y": 244,
+      "y": 284,
       "w": 85,
       "h": 75
     },
@@ -204,7 +204,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/03.jpg",
       "url": "https://www.simplyspecialed.com/using-switches-in-special-ed/",
       "x": 490,
-      "y": 316,
+      "y": 356,
       "w": 148,
       "h": 111
     },
@@ -214,7 +214,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/05.jpg",
       "url": "https://www.pinterest.com/pin/849069336012537583/",
       "x": 661,
-      "y": 249,
+      "y": 289,
       "w": 131,
       "h": 54
     },
@@ -224,7 +224,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/25.jpg",
       "url": "https://www.youtube.com/watch?v=J4cj6r2QrHM",
       "x": 640,
-      "y": 355,
+      "y": 395,
       "w": 120,
       "h": 67
     },
@@ -234,7 +234,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/24.jpg",
       "url": "https://www.setbc.org/resources/eye-gaze-technology/",
       "x": 830,
-      "y": 292,
+      "y": 332,
       "w": 120,
       "h": 88
     },
@@ -244,7 +244,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/06.jpg",
       "url": "https://3divi.ai/news/tpost/what-is-face-recognition-how-it-works",
       "x": 1020,
-      "y": 327,
+      "y": 367,
       "w": 105,
       "h": 78
     },
@@ -254,7 +254,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/02.jpg",
       "url": "https://www.pinterest.com/pin/891290582491149466/",
       "x": 1090,
-      "y": 267,
+      "y": 307,
       "w": 116,
       "h": 77
     },
@@ -265,7 +265,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 484,
+      "y": 524,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -278,7 +278,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 574,
+      "y": 628,
       "w": 180,
       "h": 38,
       "url": ""
@@ -286,12 +286,12 @@ window.RESEARCH_LAYOUT = {
     {
       "id": "row-assumptions-note",
       "type": "text",
-      "text": "Tools with assumptions they make about our abilities (the ability to hold a pencil) and how much control they allow for our expression.",
+      "text": "Tools make assumptions about our abilities and how much control we want in our expression.",
       "size": 12,
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 620,
+      "y": 674,
       "w": 190,
       "h": 80,
       "url": "",
@@ -304,7 +304,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/11.jpg",
       "url": "https://www.pinterest.com/pin/467037423873368136/",
       "x": 260,
-      "y": 566,
+      "y": 606,
       "w": 54,
       "h": 58
     },
@@ -314,7 +314,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/12.jpg",
       "url": "https://hub.jhu.edu/2021/07/07/handwriting-more-effectively-teaches-reading-skills-brenda-rapp/",
       "x": 271,
-      "y": 628,
+      "y": 668,
       "w": 59,
       "h": 39
     },
@@ -324,7 +324,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/13.jpg",
       "url": "https://www.pinterest.com/pin/1050746156802105249/",
       "x": 329,
-      "y": 623,
+      "y": 663,
       "w": 67,
       "h": 55
     },
@@ -334,7 +334,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/14.jpg",
       "url": "https://libroediting.com/2014/10/15/how-to-use-spell-check-in-word-2007-2010/",
       "x": 450,
-      "y": 565,
+      "y": 605,
       "w": 111,
       "h": 115
     },
@@ -344,7 +344,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/08.jpg",
       "url": "https://support.apple.com/guide/iphone/use-predictive-text-iphd4ea90231/ios",
       "x": 640,
-      "y": 564,
+      "y": 604,
       "w": 102,
       "h": 125
     },
@@ -354,7 +354,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/07.jpg",
       "url": "https://support.apple.com/en-us/104995",
       "x": 709,
-      "y": 544,
+      "y": 584,
       "w": 83,
       "h": 101
     },
@@ -364,7 +364,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/09.jpg",
       "url": "https://digiwonk.gadgethacks.com/how-to/type-faster-emails-with-predictive-text-for-gmail-chrome-0156004/",
       "x": 714,
-      "y": 661,
+      "y": 701,
       "w": 85,
       "h": 39
     },
@@ -374,7 +374,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/10.jpg",
       "url": "https://www.theguardian.com/technology/2018/may/09/gmail-smart-compose-google-will-now-autocomplete-whole-emails",
       "x": 830,
-      "y": 528,
+      "y": 568,
       "w": 89,
       "h": 54
     },
@@ -384,7 +384,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/15.jpg",
       "url": "https://workspaceupdates.googleblog.com/2019/04/gmail-smart-compose-personalization.html",
       "x": 855,
-      "y": 589,
+      "y": 629,
       "w": 109,
       "h": 57
     },
@@ -394,7 +394,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/16.gif",
       "url": "https://www.pinterest.com/pin/25262447889795847/",
       "x": 846,
-      "y": 672,
+      "y": 712,
       "w": 67,
       "h": 45
     },
@@ -404,7 +404,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/18.jpg",
       "url": "https://9to5google.com/2026/05/07/gmail-ai-inbox-android-ios/",
       "x": 1049,
-      "y": 554,
+      "y": 594,
       "w": 83,
       "h": 47
     },
@@ -414,7 +414,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/17.jpg",
       "url": "https://www.grammarly.com/blog/product/transform-whole-sentences-clarity-suggestions/",
       "x": 1020,
-      "y": 636,
+      "y": 676,
       "w": 92,
       "h": 47
     },
@@ -424,7 +424,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/21.jpg",
       "url": "https://www.autoresponder.ai/",
       "x": 1135,
-      "y": 577,
+      "y": 617,
       "w": 66,
       "h": 113
     },
@@ -434,7 +434,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/19.jpg",
       "url": "https://spectrum.ieee.org/elon-musk-neuralink-advance-brains-ai",
       "x": 1210,
-      "y": 570,
+      "y": 610,
       "w": 85,
       "h": 63
     },
@@ -444,7 +444,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/20.jpg",
       "url": "https://investingnews.com/invest-neuralink-stock/",
       "x": 1234,
-      "y": 622,
+      "y": 662,
       "w": 78,
       "h": 52
     },
@@ -455,7 +455,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 773,
+      "y": 813,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -468,7 +468,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 817,
+      "y": 857,
       "w": 180,
       "h": 19,
       "url": ""
@@ -481,7 +481,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 845,
+      "y": 885,
       "w": 190,
       "h": 80,
       "url": "",
@@ -495,7 +495,7 @@ window.RESEARCH_LAYOUT = {
         "#e4eefb"
       ],
       "x": 260,
-      "y": 847,
+      "y": 887,
       "w": 180,
       "h": 40,
       "url": ""
@@ -507,7 +507,7 @@ window.RESEARCH_LAYOUT = {
         "#c6dbf6"
       ],
       "x": 450,
-      "y": 847,
+      "y": 887,
       "w": 180,
       "h": 40,
       "url": ""
@@ -519,7 +519,7 @@ window.RESEARCH_LAYOUT = {
         "#9fc2ef"
       ],
       "x": 640,
-      "y": 847,
+      "y": 887,
       "w": 180,
       "h": 40,
       "url": ""
@@ -531,7 +531,7 @@ window.RESEARCH_LAYOUT = {
         "#6fa1e3"
       ],
       "x": 830,
-      "y": 847,
+      "y": 887,
       "w": 180,
       "h": 40,
       "url": ""
@@ -543,7 +543,7 @@ window.RESEARCH_LAYOUT = {
         "#3f7bd2"
       ],
       "x": 1020,
-      "y": 847,
+      "y": 887,
       "w": 180,
       "h": 40,
       "url": ""
@@ -555,7 +555,7 @@ window.RESEARCH_LAYOUT = {
         "#1d55ad"
       ],
       "x": 1210,
-      "y": 847,
+      "y": 887,
       "w": 180,
       "h": 40,
       "url": ""
@@ -567,7 +567,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 963,
+      "y": 1003,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -580,7 +580,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 1007,
+      "y": 1047,
       "w": 180,
       "h": 19,
       "url": ""
@@ -593,7 +593,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "color": "#6b6b6b",
       "x": 40,
-      "y": 1033,
+      "y": 1073,
       "w": 190,
       "h": 230,
       "url": "",
@@ -607,7 +607,7 @@ window.RESEARCH_LAYOUT = {
       "size": 12,
       "weight": 600,
       "x": 260,
-      "y": 1073,
+      "y": 1113,
       "w": 400,
       "h": 16,
       "url": ""
@@ -621,7 +621,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 260,
-      "y": 1095,
+      "y": 1135,
       "w": 180,
       "h": 28,
       "url": ""
@@ -635,7 +635,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 450,
-      "y": 1095,
+      "y": 1135,
       "w": 180,
       "h": 28,
       "url": ""
@@ -649,7 +649,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 640,
-      "y": 1095,
+      "y": 1135,
       "w": 180,
       "h": 28,
       "url": ""
@@ -663,7 +663,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 830,
-      "y": 1095,
+      "y": 1135,
       "w": 180,
       "h": 28,
       "url": ""
@@ -677,7 +677,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 1020,
-      "y": 1095,
+      "y": 1135,
       "w": 180,
       "h": 28,
       "url": ""
@@ -691,7 +691,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 1210,
-      "y": 1095,
+      "y": 1135,
       "w": 180,
       "h": 28,
       "url": ""
@@ -704,7 +704,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 600,
       "font": "\"Geist Mono\", ui-monospace, monospace",
       "x": 260,
-      "y": 1149,
+      "y": 1189,
       "w": 400,
       "h": 16,
       "url": "",
@@ -720,7 +720,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 260,
-      "y": 1173,
+      "y": 1213,
       "w": 180,
       "h": 28,
       "url": ""
@@ -735,7 +735,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 450,
-      "y": 1173,
+      "y": 1213,
       "w": 180,
       "h": 28,
       "url": ""
@@ -750,7 +750,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 640,
-      "y": 1173,
+      "y": 1213,
       "w": 180,
       "h": 28,
       "url": ""
@@ -765,7 +765,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 830,
-      "y": 1173,
+      "y": 1213,
       "w": 180,
       "h": 28,
       "url": ""
@@ -780,7 +780,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 1020,
-      "y": 1173,
+      "y": 1213,
       "w": 180,
       "h": 28,
       "url": ""
@@ -795,7 +795,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 1210,
-      "y": 1173,
+      "y": 1213,
       "w": 180,
       "h": 28,
       "url": ""
@@ -807,7 +807,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 1323,
+      "y": 1363,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -820,7 +820,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 1452,
+      "y": 1492,
       "w": 180,
       "h": 19,
       "url": ""
@@ -833,7 +833,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 1478,
+      "y": 1518,
       "w": 190,
       "h": 30,
       "url": "",
@@ -845,7 +845,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l0.png",
       "url": "",
       "x": 260,
-      "y": 1367,
+      "y": 1407,
       "w": 15,
       "h": 100
     },
@@ -854,7 +854,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l1.png",
       "url": "",
       "x": 450,
-      "y": 1367,
+      "y": 1407,
       "w": 19,
       "h": 100
     },
@@ -863,7 +863,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l2.png",
       "url": "",
       "x": 640,
-      "y": 1367,
+      "y": 1407,
       "w": 1,
       "h": 100
     },
@@ -872,7 +872,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l3.png",
       "url": "",
       "x": 830,
-      "y": 1367,
+      "y": 1407,
       "w": 12,
       "h": 100
     },
@@ -881,7 +881,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l4.png",
       "url": "",
       "x": 1020,
-      "y": 1367,
+      "y": 1407,
       "w": 12,
       "h": 100
     },
@@ -890,7 +890,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l5.png",
       "url": "",
       "x": 1210,
-      "y": 1374,
+      "y": 1414,
       "w": 79,
       "h": 86
     },
@@ -899,7 +899,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l0.png",
       "url": "",
       "x": 260,
-      "y": 1507,
+      "y": 1547,
       "w": 82,
       "h": 84
     },
@@ -908,7 +908,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l1.png",
       "url": "",
       "x": 450,
-      "y": 1507,
+      "y": 1547,
       "w": 76,
       "h": 84
     },
@@ -917,7 +917,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l2.png",
       "url": "",
       "x": 640,
-      "y": 1507,
+      "y": 1547,
       "w": 80,
       "h": 84
     },
@@ -926,7 +926,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l3.png",
       "url": "",
       "x": 830,
-      "y": 1507,
+      "y": 1547,
       "w": 81,
       "h": 84
     },
@@ -935,7 +935,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l4.png",
       "url": "",
       "x": 1020,
-      "y": 1507,
+      "y": 1547,
       "w": 81,
       "h": 84
     },
@@ -944,7 +944,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l5.png",
       "url": "",
       "x": 1210,
-      "y": 1507,
+      "y": 1547,
       "w": 84,
       "h": 84
     }
