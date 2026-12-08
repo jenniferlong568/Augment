@@ -790,6 +790,16 @@ kbd.big { box-shadow: 0 3px 0 var(--ui-ink); }
 .response-title { margin-top: 16px !important; line-height: 16px; }
 @media (max-height: 820px) { .log { padding-top: 10px !important; } .response-title { margin-top: 10px !important; } }
 
+/* The scale looks clickable: pointer, and a faint outline on hover */
+.node { cursor: pointer; }
+.node:not(.on):hover .bar { outline: 2px solid rgba(58,58,58,0.35); outline-offset: 2px; }
+
+/* Start screen: who it's for */
+.intro-who { margin: 26px auto 0; max-width: 620px; font-size: clamp(16px, 2.1vh, 21px); line-height: 1.5; color: var(--ui-ink); text-align: center; }
+/* The sentence box keeps one height at every level, so the lines below it don't jump when the level changes */
+.strip { min-height: calc(var(--sentence-base, 40px) * 1.3 * 1.25 + 28px) !important; }
+@media (max-height: 820px) { .strip { min-height: calc(var(--sentence-base, 40px) * 1.3 * 1.25 + 14px) !important; } }
+
 /* Intro title: plain solid Geist */
 .intro-title { font-family: "Geist", system-ui, sans-serif !important; color: var(--ui-ink) !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
 
@@ -806,8 +816,8 @@ body.level-2 .board-row.predictions .key { font-size: clamp(19px, 4vh, 46px); }
 <body class="render-hollow">
 <div class="voice-check" id="voiceCheck" hidden></div>
   <nav class="site-nav" aria-label="Site" id="siteNav">
-    <button class="nav-toggle" id="navToggle" tabindex="-1" aria-label="Show the header">Show header ▾</button>
-    <button class="nav-close" id="navClose" tabindex="-1" aria-label="Hide the header">Hide header ▴</button>
+    <button class="nav-toggle" id="navToggle" tabindex="-1" aria-label="Open the menu">Menu ▾</button>
+    <button class="nav-close" id="navClose" tabindex="-1" aria-label="Close the menu">Close menu ▴</button>
     <a class="site-name" href="index.html"><b>Augment: Keyboard Interaction</b> <span>Keyboard modeled based on switch keyboards and eye-gaze used by non-speaking students</span></a>
     <ol>
       <li><a href="index.html">Essay</a></li>
@@ -910,8 +920,8 @@ body.level-2 .board-row.predictions .key { font-size: clamp(19px, 4vh, 46px); }
   <!-- Intro screen -->
   <div class="screen show" id="introScreen">
     <div class="intro-title">Augment: Keyboard Interaction</div>
+    <p class="intro-who">A keyboard for non-speaking students who write with a single switch or with eye-gaze, as they do in special education classrooms. Here, your space bar is the switch.</p>
     <p class="intro-line">Answer the question using only the <kbd>space</kbd> bar.</p>
-    <ol class="intro-steps js-steps"></ol>
     <p class="press-space"><kbd class="big">space</kbd> Press the space bar to start</p>
   </div>
 
@@ -1303,6 +1313,7 @@ const CONFIG = {
   const root = document.documentElement.style;
   root.setProperty("--ai-stroke-w", CONFIG.aiStrokeWidth);
   root.setProperty("--sentence-size", `calc(${CONFIG.sentenceSize} * var(--sentence-scale, 1))`);
+  root.setProperty("--sentence-base", CONFIG.sentenceSize);
   root.setProperty("--theme-fade", CONFIG.themeFade);
   // One CSS class per level (.lv0 ... .lv4) sets the font each letter was written in.
   const css = CONFIG.levels.map((lv, i) =>
@@ -2954,6 +2965,7 @@ function chooseLevel() {
   scan.row = -1;
   renderScan();
   renderLog();
+  begin();   // no separate "choose a level" step any more: start writing straight away at the current level
 }
 
 // The conversation record (left): every question, every answer, the level used.

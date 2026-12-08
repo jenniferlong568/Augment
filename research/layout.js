@@ -8,7 +8,7 @@
 //           "url" shows the short link under each image instead.
 window.RESEARCH_LAYOUT = {
   "width": 1440,
-  "height": 1611,
+  "height": 1891,
   "captions": "number",
   "title": "Visual research",
   "intro": "",
@@ -954,6 +954,180 @@ window.RESEARCH_LAYOUT = {
       "y": 1487,
       "w": 84,
       "h": 84
+    },
+    {
+      "id": "row-evo-rule",
+      "type": "swatches",
+      "colors": [
+        "#d9d9d9"
+      ],
+      "x": 40,
+      "y": 1611,
+      "w": 1360,
+      "h": 1,
+      "url": ""
+    },
+    {
+      "id": "row-evo",
+      "type": "text",
+      "text": "Evolution:\nearlier studies",
+      "size": 15,
+      "weight": 500,
+      "align": "left",
+      "x": 40,
+      "y": 1655,
+      "w": 200,
+      "h": 38,
+      "url": ""
+    },
+    {
+      "id": "row-evo-note",
+      "type": "text",
+      "text": "From my Figma board, kept to show how my thinking evolved. I first gave each level a material and texture (chalkboard, pencil, marker, metal, acrylic, glass) and a typeface to match, from handwriting to mono. These narrowed into the final choice: Geist for human-selected words and Geist Mono for AI-augmented words.",
+      "size": 12,
+      "weight": 400,
+      "align": "left",
+      "x": 40,
+      "y": 1703,
+      "w": 190,
+      "h": 160,
+      "url": "",
+      "color": "#6b6b6b",
+      "style": "italic"
+    },
+    {
+      "id": "evo-texture-label",
+      "type": "text",
+      "text": "Texture",
+      "size": 12,
+      "weight": 600,
+      "align": "left",
+      "x": 260,
+      "y": 1655,
+      "w": 200,
+      "h": 16,
+      "url": ""
+    },
+    {
+      "id": "evo-texture-0",
+      "src": "research/images/evo-texture-0.png",
+      "url": "",
+      "x": 260,
+      "y": 1681,
+      "w": 147,
+      "h": 100
+    },
+    {
+      "id": "evo-texture-1",
+      "src": "research/images/evo-texture-1.png",
+      "url": "",
+      "x": 450,
+      "y": 1681,
+      "w": 109,
+      "h": 100
+    },
+    {
+      "id": "evo-texture-2",
+      "src": "research/images/evo-texture-2.png",
+      "url": "",
+      "x": 640,
+      "y": 1681,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "id": "evo-texture-3",
+      "src": "research/images/evo-texture-3.png",
+      "url": "",
+      "x": 830,
+      "y": 1681,
+      "w": 101,
+      "h": 100
+    },
+    {
+      "id": "evo-texture-4",
+      "src": "research/images/evo-texture-4.png",
+      "url": "",
+      "x": 1020,
+      "y": 1681,
+      "w": 101,
+      "h": 100
+    },
+    {
+      "id": "evo-texture-5",
+      "src": "research/images/evo-texture-5.png",
+      "url": "",
+      "x": 1210,
+      "y": 1681,
+      "w": 90,
+      "h": 100
+    },
+    {
+      "id": "evo-type-label",
+      "type": "text",
+      "text": "Typography: “Play” in a typeface for each level",
+      "size": 12,
+      "weight": 600,
+      "align": "left",
+      "x": 260,
+      "y": 1805,
+      "w": 500,
+      "h": 16,
+      "url": ""
+    },
+    {
+      "id": "evo-type-0",
+      "src": "research/images/evo-type-0.png",
+      "url": "",
+      "x": 260,
+      "y": 1831,
+      "w": 86,
+      "h": 58
+    },
+    {
+      "id": "evo-type-1",
+      "src": "research/images/evo-type-1.png",
+      "url": "",
+      "x": 450,
+      "y": 1831,
+      "w": 115,
+      "h": 58
+    },
+    {
+      "id": "evo-type-2",
+      "src": "research/images/evo-type-2.png",
+      "url": "",
+      "x": 640,
+      "y": 1831,
+      "w": 67,
+      "h": 48
+    },
+    {
+      "id": "evo-type-3",
+      "src": "research/images/evo-type-3.png",
+      "url": "",
+      "x": 830,
+      "y": 1831,
+      "w": 93,
+      "h": 54
+    },
+    {
+      "id": "evo-type-4",
+      "src": "research/images/evo-type-4.png",
+      "url": "",
+      "x": 1020,
+      "y": 1831,
+      "w": 93,
+      "h": 51
+    },
+    {
+      "id": "evo-type-5",
+      "src": "research/images/evo-type-5.png",
+      "url": "",
+      "x": 1210,
+      "y": 1831,
+      "w": 115,
+      "h": 58
     }
   ],
   "stickHeight": 112
