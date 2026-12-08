@@ -732,6 +732,14 @@ body:not(.nav-collapsed) .nav-close { display: block; }
 .node .bar { height: clamp(20px, 3vh, 34px) !important; }
 .node .lv-name { font-size: clamp(13px, 1.6vh, 16px) !important; }
 
+/* The keyboard letters, the question and the line under it use the grey of the chosen level
+   (light for User as Author, dark for User as Observer), like the labels on the scale */
+.board .key:not(.submit) { color: var(--level-grey, #000); }
+.board-row.predictions .key, .key.pick-sentence { color: var(--ai-blue); }
+.question, .submit-hint { color: var(--level-grey, #000) !important; transition: color 0.3s; }
+.submit-hint kbd { color: inherit; border-color: currentColor; }
+.submit-hint b { color: inherit; }
+
 /* Intro title: plain solid Geist */
 .intro-title { font-family: "Geist", system-ui, sans-serif !important; color: #000 !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
 
@@ -1267,6 +1275,7 @@ function applyTheme(level) {
   root.setProperty("--ui-text", lv.uiText);
   root.setProperty("--learner", lv.learner);
   root.setProperty("--ai-stroke", lv.ai);
+  root.setProperty("--level-grey", lv.grey);   // keyboard letters, question and instruction take the level's grey
   root.setProperty("--ai-glow", lv.glow);
   root.setProperty("--highlight", lv.highlight);
   root.setProperty("--highlight-2", lv.highlightItem);
