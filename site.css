@@ -26,7 +26,9 @@ a { color: inherit; }
   border-bottom: 1px solid var(--line);
   font-size: 13px; letter-spacing: 0.02em;
 }
-.site-nav .site-name { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.site-nav .site-name { text-decoration: none; display: flex; flex-direction: column; gap: 1px; }
+.site-nav .site-name b { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.site-nav .site-name span { font-size: 13px; color: var(--muted); line-height: 1.35; }
 .site-nav ol { display: flex; align-items: center; list-style: none; }
 .site-nav li { display: flex; align-items: center; }
 .site-nav li + li::before { content: "→"; color: #b5b5b5; margin: 0 14px; }
