@@ -6,7 +6,7 @@
 <title>Visual research · Augmented Keyboard Interaction</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
   .intro { padding: 56px 40px 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
@@ -211,6 +211,7 @@ function render() {
       pic.style.fontSize = (it.size || 16) + "px";
       pic.style.fontWeight = it.weight || 400;
       if (it.style) pic.style.fontStyle = it.style;
+      if (it.font) pic.style.fontFamily = it.font;
       pic.style.textAlign = it.align || "left";
       if (it.color) pic.style.color = it.color;
       pic.textContent = it.text || "";

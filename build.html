@@ -5,10 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build · Augmented Keyboard Interaction</title>
 
-<!-- One font per augmentation level, from handwritten to machine-made:
-     0 Waiting for the Sunrise, 1 Patrick Hand, 2 Atkinson Hyperlegible,
-     3 Inter, 4 Space Grotesk. If they can't load (offline), each level
-     falls back to a system font. -->
+<!-- Two fonts only: Geist for everything the human chose (getting heavier
+     with each level) and Geist Mono for everything the AI wrote. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
@@ -170,7 +168,7 @@ body.facereading .facescan .cam { max-height: 68vh; }
 .facescan .sweep { position: absolute; left: 0; right: 0; height: 2px; background: var(--ai-stroke); box-shadow: var(--ai-glow);
   animation: sweep 1.6s linear infinite; }
 @keyframes sweep { from { top: 0; } to { top: 100%; } }
-.facescan .readout { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: clamp(12px, 1.8vh, 20px); line-height: 1.7;
+.facescan .readout { font-family: "Geist Mono", ui-monospace, monospace; font-size: clamp(12px, 1.8vh, 20px); line-height: 1.7;
   color: var(--ui-text); min-width: 18em; white-space: pre; }
 .facescan .verdict { display: block; margin-top: 12px; font-size: clamp(22px, 4.2vh, 46px); color: var(--ai-stroke); text-shadow: var(--ai-glow); }
 
@@ -556,7 +554,7 @@ body.choosing .board, body.choosing .gaze { visibility: hidden; }
 .stops span.on { color: var(--ui-text); }
 /* Voice check (press V) */
 .voice-check { position: fixed; inset: auto 24px 90px auto; z-index: 50; background: #fff; color: #222;
-  border: 1px solid #bbb; border-radius: 10px; padding: 16px 18px; font: 15px/1.4 system-ui, sans-serif;
+  border: 1px solid #bbb; border-radius: 10px; padding: 16px 18px; font: 15px/1.4 "Geist", system-ui, sans-serif;
   box-shadow: 0 8px 30px rgba(0,0,0,.18); max-width: 520px; }
 .voice-check[hidden] { display: none; }
 .voice-check h3 { margin: 0 0 6px; font-size: 16px; }
@@ -612,7 +610,7 @@ kbd.big { display: inline-block; font-size: 0.95em; letter-spacing: 0.08em; padd
 .lg-learner, .lg-ai { font-weight: 700; font-size: 1.15em; color: #000; }
 .lg-ai { color: #fff; -webkit-text-stroke: 2px #000; paint-order: stroke fill; }
 .info-btn { font: inherit; color: #000; background: transparent; border: 1px solid #000; border-radius: 3px; padding: 4px 12px 4px 6px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
-.info-btn span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #000; color: #fff; font-size: 12px; font-weight: 700; font-style: italic; font-family: Georgia, serif; }
+.info-btn span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #000; color: #fff; font-size: 12px; font-weight: 700; font-family: "Geist", sans-serif; }
 .info { position: fixed; inset: 0; z-index: 70; background: rgba(255, 255, 255, 0.88); display: flex; align-items: center; justify-content: center; padding: 24px; }
 .info[hidden] { display: none; }
 .info-card { background: #fff; border: 1.5px solid #000; border-radius: 10px; max-width: 760px; width: 100%; max-height: calc(100vh - 48px); overflow: auto; padding: 32px 40px; color: #000; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
