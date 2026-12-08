@@ -680,6 +680,11 @@ body.level-2 .board-row.predictions .key { font-size: clamp(18px, 3.6vh, 40px); 
 .info-levels .sw { display: inline-block; width: 26px; height: 12px; border-radius: 2px; margin-right: 10px; vertical-align: -1px; }
 .info-levels b { display: inline; width: auto; margin-right: 6px; }
 
+/* Augmentation Level: label on the left over the conversation column, blocks over the keyboard */
+.levelbar { flex-direction: row; align-items: center; gap: 0; padding: 10px 0; }
+.levelbar .lb-label { width: clamp(260px, 25vw, 420px); flex: none; padding: 0 24px; box-sizing: border-box; }
+.levelbar .nodes { flex: 1; margin: 0 40px; min-width: 0; }
+
 /* Level 2: the word suggestions get plenty of room */
 body.level-2 .board-row.predictions .key { font-size: clamp(19px, 4vh, 46px); }
 </style>
@@ -697,7 +702,7 @@ body.level-2 .board-row.predictions .key { font-size: clamp(19px, 4vh, 46px); }
   </nav>
   <!-- Augmentation bar: the level is chosen here before the keyboard appears -->
   <nav class="levelbar" id="levelbar">
-    <h2 class="lb-label">Level of AI help</h2>
+    <h2 class="lb-label">Augmentation Level</h2>
     <div class="nodes" id="stops"></div>
     <input type="range" id="level" min="0" max="5" step="1" value="0" hidden>
   </nav>
@@ -920,7 +925,7 @@ const CONFIG = {
 
   // ---------- Instructions (intro screen and the "How it works" panel) ----------
   instructions: [
-    "Choose how much the AI helps on the <b>Level of AI help</b> scale at the top: click a block, or use the <kbd>←</kbd> <kbd>→</kbd> keys.",
+    "Choose how much the AI helps on the <b>Augmentation Level</b> scale at the top: click a block, or use the <kbd>←</kbd> <kbd>→</kbd> keys.",
     "A dark outline moves down the rows of the keyboard. Press <kbd>space</kbd> when it's on the row you want.",
     "The outline then moves across that row. Press <kbd>space</kbd> again to choose the letter or word. (A row with only one choice needs just one press.)",
     "<b>DELETE</b> removes the last letter. <b>ERASE ALL</b> clears your whole answer.",
@@ -1970,17 +1975,9 @@ function renderHint() {
   if (!el) return;
   let html = "";
   if (approval.active) html = "Press <kbd>space</kbd> when <b>YES</b> or <b>NO</b> is highlighted.";
-  else if (session.screen === "compose" && scan.row >= 0 && board[scan.row]) {
-    const row = board[scan.row];
-    const one = scan.mode === "items" || row.length === 1;
-    const item = scan.mode === "items" ? row[scan.item] : row[0];
-    const what = one && item ? (item.type === "submit" ? "<b>submit your answer</b>" :
-      item.type === "erase" ? "erase everything" : item.type === "pick-sentence" ? "choose this sentence" : "choose it") : "open this row";
-    html = `Press <kbd>space</kbd> to ${what}.`;
-  }
-  // Always the same reminder, on every row (SUBMIT's too), whenever the keyboard is up
+  // One fixed line under the question whenever the keyboard is up (JL's wording)
   if (!approval.active && session.screen === "compose" && !session.takeover)
-    html = (html || "Press <kbd>space</kbd> to open this row.") + ` &nbsp;When you're done, choose <b>SUBMIT</b>.`;
+    html = `Press <kbd>space</kbd> to open a row. Space again to make a selection. When you're done, choose <b>submit</b>.`;
   el.innerHTML = html;
 }
 
@@ -2405,7 +2402,7 @@ CONFIG.levels.forEach((lv, i) => {
   // A blue rectangle (light → deep blue as the AI does more) and a plain label (light → dark grey)
   node.title = lv.name;
   node.innerHTML = `<span class="bar" style="background:${lv.blue}"></span>` +
-    `<span class="lv-name" style="color:${lv.grey}">${lv.plain}</span>`;
+    `<span class="lv-name" style="color:${lv.grey}">${lv.name}</span>`;
   node.addEventListener("click", () => { node.blur(); if (canSwitchLevel()) setLevel(i); });
   stopsEl.appendChild(node);
 });
@@ -2824,7 +2821,7 @@ function renderLog() {
     el.className = "log-entry" + (chars ? "" : " pending");
     // The level(s) used, in order: "L2", or "L0 → L3" if it was switched mid-answer
     const used = chars ? [...new Set(chars.filter(c => c.char.trim()).map(c => c.level))] : [];
-    const lvl = chars ? (used.length ? used : [level]).map(l => CONFIG.levels[l].plain).join(" → ") : "";
+    const lvl = chars ? (used.length ? used : [level]).map(l => CONFIG.levels[l].name).join(" → ") : "";
     el.innerHTML = `<div class="who">Teacher</div><div class="said teacher"></div>` +
       `<div class="who learner-who">${CONFIG.learnerName}</div><div class="said learner${chars ? "" : " waiting"}"></div>` +
       (chars ? `<div class="lvl">${lvl}</div>` : "");
@@ -2886,7 +2883,7 @@ function showEnd() {
   document.getElementById("endLearner").style.width = shares.learnerPct + "%";
   document.getElementById("endAi").style.width = shares.aiPct + "%";
   document.getElementById("endStats").textContent =
-    `Time ${elapsedText()} · Selections ${session.selections} · ${CONFIG.levels[session.level].plain}` +
+    `Time ${elapsedText()} · Selections ${session.selections} · ${CONFIG.levels[session.level].name}` +
     (session.sentToTeacher ? " · Sent to teacher" : "");
 
   renderCounter();
@@ -2939,7 +2936,7 @@ document.getElementById("btnAgain").addEventListener("click", e => { e.target.bl
 // ---------- Instructions and the "How it works" panel ----------
 document.querySelectorAll(".js-steps").forEach(ol => { ol.innerHTML = CONFIG.instructions.map(t => `<li>${t}</li>`).join(""); });
 document.getElementById("infoLevels").innerHTML = CONFIG.levels.map(lv =>
-  `<li><i class="sw" style="background:${lv.blue}"></i><b>${lv.plain}</b>${lv.about ? ` <span>${lv.about}</span>` : ""}</li>`).join("");
+  `<li><i class="sw" style="background:${lv.blue}"></i><b>${lv.name}</b>${lv.about ? ` <span>${lv.about}</span>` : ""}</li>`).join("");
 const infoEl = document.getElementById("info");
 function openInfo() {
   infoEl.hidden = false;

@@ -408,14 +408,76 @@ window.RESEARCH_LAYOUT = {
       "url": ""
     },
     {
-      "id": "img-22",
-      "n": 22,
-      "src": "research/images/22.jpg",
-      "url": "https://www.pinterest.com/pin/861102391262457750/",
+      "id": "color-l0",
+      "type": "swatches",
+      "colors": [
+        "#e4eefb"
+      ],
       "x": 260,
-      "y": 831.6528333333333,
-      "w": 1120,
-      "h": 40
+      "y": 832,
+      "w": 180,
+      "h": 40,
+      "url": ""
+    },
+    {
+      "id": "color-l1",
+      "type": "swatches",
+      "colors": [
+        "#c6dbf6"
+      ],
+      "x": 450,
+      "y": 832,
+      "w": 180,
+      "h": 40,
+      "url": ""
+    },
+    {
+      "id": "color-l2",
+      "type": "swatches",
+      "colors": [
+        "#9fc2ef"
+      ],
+      "x": 640,
+      "y": 832,
+      "w": 180,
+      "h": 40,
+      "url": ""
+    },
+    {
+      "id": "color-l3",
+      "type": "swatches",
+      "colors": [
+        "#6fa1e3"
+      ],
+      "x": 830,
+      "y": 832,
+      "w": 180,
+      "h": 40,
+      "url": ""
+    },
+    {
+      "id": "color-l4",
+      "type": "swatches",
+      "colors": [
+        "#3f7bd2"
+      ],
+      "x": 1020,
+      "y": 832,
+      "w": 180,
+      "h": 40,
+      "url": ""
+    },
+    {
+      "id": "color-l5",
+      "type": "swatches",
+      "colors": [
+        "#1d55ad"
+      ],
+      "x": 1210,
+      "y": 832,
+      "w": 180,
+      "h": 40,
+      "url": ""
     },
     {
       "id": "row-typography-rule",
@@ -486,13 +548,12 @@ window.RESEARCH_LAYOUT = {
       "type": "text",
       "text": "Human-selected\nGeist",
       "size": 12,
-      "weight": 300,
+      "weight": 600,
       "x": 40,
       "y": 1076,
       "w": 180,
       "h": 32,
-      "url": "",
-      "color": "#6b6b6b"
+      "url": ""
     },
     {
       "id": "type-l0",
@@ -595,14 +656,13 @@ window.RESEARCH_LAYOUT = {
       "type": "text",
       "text": "AI-augmented\nGeist Mono",
       "size": 12,
-      "weight": 300,
+      "weight": 600,
       "font": "\"Geist Mono\", ui-monospace, monospace",
       "x": 40,
       "y": 1156,
       "w": 180,
       "h": 32,
-      "url": "",
-      "color": "#6b6b6b"
+      "url": ""
     },
     {
       "id": "type-mono-l0",
