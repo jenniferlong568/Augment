@@ -710,6 +710,9 @@ body.level-2 .board-row.predictions .key { font-size: clamp(18px, 3.6vh, 40px); 
 .site-nav li + li::before { content: "→"; color: #fff; font-weight: 600; margin: 0 10px; }
 .site-nav ol::before { content: "Path:"; color: rgba(255,255,255,0.85); font-size: 0.92em; margin-right: 10px; letter-spacing: 0.04em; }
 
+/* Top bar stays at the top; a black bar separates it from the interaction */
+.site-nav { border-bottom: 3px solid #000 !important; position: sticky; top: 0; z-index: 30; }
+
 /* Intro title: plain solid Geist */
 .intro-title { font-family: "Geist", system-ui, sans-serif !important; color: #000 !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
 

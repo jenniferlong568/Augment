@@ -64,6 +64,7 @@
   .sources ol { list-style: none; columns: 3 280px; column-gap: 40px; font-size: 12px; line-height: 1.5; }
   .sources li { break-inside: avoid; display: flex; gap: 10px; padding: 3px 0; }
   .sources li span { color: var(--ink); min-width: 18px; font-variant-numeric: tabular-nums; }
+  .sources li i { font-style: normal; color: var(--ink); }
   .sources a { color: var(--muted); text-decoration: none; overflow-wrap: anywhere; }
   .sources a:hover { color: var(--ink); text-decoration: underline; }
   .sources:empty { display: none; }
@@ -276,6 +277,7 @@ function render() {
       } else if (layout.captions === "number" && it.n && it.caption !== "url") {
         // Tiny figure number; the short link fades in on hover and is listed under Sources
         cap.className = "num";
+        if (it.captionGap) cap.style.marginTop = it.captionGap + "px";
         a.innerHTML = `${figNum(it.n)}<span class="src"></span>`;
         a.querySelector(".src").textContent = shortUrl(it.url).split("/")[0];
       } else {
@@ -318,7 +320,8 @@ function renderSources() {
   const ol = box.querySelector("ol");
   for (const it of list) {
     const li = document.createElement("li");
-    li.innerHTML = `<span>${figNum(it.n)}</span><a target="_blank" rel="noopener"></a>`;
+    li.innerHTML = `<span>${figNum(it.n)}</span><div>${it.sourcePrefix ? `<i></i> ` : ""}<a target="_blank" rel="noopener"></a></div>`;
+    if (it.sourcePrefix) li.querySelector("i").textContent = it.sourcePrefix;
     li.querySelector("a").href = it.url;
     li.querySelector("a").textContent = shortUrl(it.url);
     ol.appendChild(li);

@@ -24,9 +24,8 @@ window.RESEARCH_LAYOUT = {
       "zoom": false,
       "type": "scale",
       "stickY": 0,
-      "captionPrefix": "Adapted from:",
-      "caption": "url",
-      "captionGap": 62
+      "captionGap": 62,
+      "sourcePrefix": "Adapted from:"
     },
     {
       "id": "row-scale",
