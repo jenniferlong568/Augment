@@ -11,13 +11,18 @@
 <style>
   .intro { padding: 56px 40px 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
   .intro h1 { font-size: clamp(32px, 4.4vw, 56px); font-weight: 700; line-height: 1.05; }
-  .intro p { max-width: 520px; color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .intro p { white-space: pre-line; max-width: 560px; color: var(--muted); font-size: 16px; line-height: 1.5; }
 
   /* The frame: laid out at a fixed width (like a Figma frame), scaled to the window */
   .frame-wrap { padding: 0 40px; }
   .frame-box { position: relative; width: 100%; overflow: visible; }
   .frame { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
   .item { position: absolute; margin: 0; }
+  /* The scale and the column names stay at the top while you scroll */
+  .stick-wrap { position: sticky; z-index: 15; background: #fff; padding: 10px 40px 0; }
+  .stick-box { position: relative; width: 100%; }
+  .stick-wrap:empty, body.arranging .stick-wrap { display: none; }
+  .item .scale svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .item .pic { width: 100%; height: 100%; background: var(--soft); overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .item.bare .pic { background: none; }
   .item .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -112,6 +117,7 @@
   <div class="banner" id="banner">You're seeing your unsaved draft from this browser.<button id="discardDraft">Discard it and go back to the saved layout</button></div>
   <p class="drop-hint">Arrange mode: press Publish to put your changes live. Click the title or intro to edit it; double-click any label (or select it and press Edit text) to change its words. Drag to move, drag the corner square to resize (hold Shift to change the shape), arrow keys nudge, Delete removes. Drop image files anywhere on the frame to add them.</p>
 
+  <div class="stick-wrap" id="stickWrap"><div class="stick-box" id="stickBox"><div class="frame" id="stickFrame"></div></div></div>
   <div class="frame-wrap"><div class="frame-box" id="frameBox"><div class="frame" id="frame"></div></div></div>
 
   <section class="sources" id="sources"></section>
@@ -192,14 +198,22 @@ function render() {
   frame.style.width = layout.width + "px";
   frame.style.height = layout.height + "px";
   frame.innerHTML = "";
+  const stickFrame = document.getElementById("stickFrame");
+  stickFrame.innerHTML = "";
+  const stickH = arranging ? 0 : (layout.sticky || 0);   // items above this line stay at the top while scrolling
+  frame.style.height = (layout.height - stickH) + "px";
+  stickFrame.style.width = layout.width + "px";
+  stickFrame.style.height = stickH + "px";
   for (const it of layout.items) {
+    const stuck = it.y < stickH;
+    const top = stuck ? it.y : it.y - stickH;
     const fig = document.createElement("figure");
     const isPhoto = !it.type && !!it.url && it.zoom !== false;   // photos with a source zoom on hover ("zoom": false turns it off)
     const isBare = !it.type && it.src && !it.url;     // drawings: no grey box behind them
     fig.className = "item" + (isPhoto ? " photo" : "") + (isBare ? " bare" : "") + (it.id === selected ? " sel" : "");
     fig.dataset.id = it.id;
     fig.style.left = it.x + "px";
-    fig.style.top = it.y + "px";
+    fig.style.top = top + "px";
     fig.style.width = it.w + "px";
     const pic = document.createElement("div");
     pic.className = "pic";
@@ -215,6 +229,21 @@ function render() {
       pic.style.textAlign = it.align || "left";
       if (it.color) pic.style.color = it.color;
       pic.textContent = it.text || "";
+    } else if (it.type === "scale") {
+      // The autonomy scale, drawn in code: user involvement (Geist, light grey) gives way to agent autonomy (Geist Mono, dark blue, hollow)
+      pic.className = "pic scale bare-pic";
+      pic.style.background = "none";
+      const W = it.w, H = it.h, g = 2;
+      pic.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="User involvement to agent autonomy">
+        <defs><clipPath id="scaleClip"><rect width="${W}" height="${H}" rx="4"/></clipPath></defs>
+        <g clip-path="url(#scaleClip)">
+          <polygon points="0,0 ${W},0 0,${H}" fill="#e2e2e2"/>
+          <polygon points="${W},0 ${W},${H} 0,${H}" fill="#1d55ad"/>
+          <line x1="0" y1="${H}" x2="${W}" y2="0" stroke="#fff" stroke-width="${g}"/>
+        </g>
+        <text x="14" y="${H * 0.42}" font-family="Geist, system-ui, sans-serif" font-size="${it.size || 18}" font-weight="400" fill="#555">${it.left || "User involvement"}</text>
+        <text x="${W - 14}" y="${H * 0.8}" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace" font-size="${it.size || 18}" font-weight="500" fill="none" stroke="#fff" stroke-width="0.9" paint-order="stroke">${it.right || "Agent autonomy"}</text>
+      </svg>`;
     } else if (it.type === "swatches") {
       // A strip of colour blocks, light to dark
       pic.className = "pic swatches";
@@ -255,7 +284,7 @@ function render() {
       h.className = "handle";
       fig.appendChild(h);
     }
-    frame.appendChild(fig);
+    (stuck ? stickFrame : frame).appendChild(fig);
   }
   fit();
   syncToolbar();
@@ -284,7 +313,14 @@ function renderSources() {
 function fit() {
   scale = frameBox.clientWidth / layout.width;
   frame.style.transform = `scale(${scale})`;
-  frameBox.style.height = (layout.height * scale + 40 * scale) + "px";   // room for the last captions
+  const stickH = arranging ? 0 : (layout.sticky || 0);
+  frameBox.style.height = ((layout.height - stickH) * scale + 40 * scale) + "px";   // room for the last captions
+  const sf = document.getElementById("stickFrame"), sb = document.getElementById("stickBox"), sw = document.getElementById("stickWrap");
+  sf.style.transform = `scale(${scale})`;
+  sb.style.height = (stickH * scale) + "px";
+  const nav = document.querySelector(".site-nav");
+  sw.style.top = (nav ? nav.offsetHeight : 0) + "px";
+  sw.style.display = stickH ? "" : "none";
 }
 window.addEventListener("resize", fit);
 
