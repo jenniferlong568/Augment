@@ -445,14 +445,40 @@ window.RESEARCH_LAYOUT = {
     {
       "id": "type-note",
       "type": "text",
-      "text": "The Geist font, to represent human-selected text, and Geist Mono, to represent AI-augmented text, were selected for two reasons:\n\n•  Similarity in the types and letter formations: shows how the AI font type demonstrates a surface similarity with human language.\n•  Difference in spacing: in mono fonts, each letter takes up the same space. They are aligned and uniform, unlike Geist, where words take up different amounts of space.",
+      "text": "The Geist font, to represent human-selected text, and Geist Mono, to represent AI-augmented text, were selected for two reasons:",
       "size": 13,
       "weight": 400,
       "color": "#6b6b6b",
       "x": 260,
       "y": 972,
       "w": 1130,
-      "h": 80,
+      "h": 18,
+      "url": ""
+    },
+    {
+      "id": "type-note-b1",
+      "type": "text",
+      "text": "•   Similarity in the types and letter formations: shows how the AI font type demonstrates a surface similarity with human language.",
+      "size": 13,
+      "weight": 400,
+      "color": "#6b6b6b",
+      "x": 284,
+      "y": 1004,
+      "w": 1100,
+      "h": 18,
+      "url": ""
+    },
+    {
+      "id": "type-note-b2",
+      "type": "text",
+      "text": "•   Difference in spacing: in mono fonts, each letter takes up the same space. They are aligned and uniform, unlike Geist, where words take up different amounts of space.",
+      "size": 13,
+      "weight": 400,
+      "color": "#6b6b6b",
+      "x": 284,
+      "y": 1024,
+      "w": 1100,
+      "h": 18,
       "url": ""
     },
     {
@@ -460,12 +486,13 @@ window.RESEARCH_LAYOUT = {
       "type": "text",
       "text": "Human-selected\nGeist",
       "size": 12,
-      "weight": 500,
+      "weight": 300,
       "x": 40,
       "y": 1076,
       "w": 180,
       "h": 32,
-      "url": ""
+      "url": "",
+      "color": "#6b6b6b"
     },
     {
       "id": "type-l0",
@@ -568,13 +595,14 @@ window.RESEARCH_LAYOUT = {
       "type": "text",
       "text": "AI-augmented\nGeist Mono",
       "size": 12,
-      "weight": 500,
+      "weight": 300,
       "font": "\"Geist Mono\", ui-monospace, monospace",
       "x": 40,
       "y": 1156,
       "w": 180,
       "h": 32,
-      "url": ""
+      "url": "",
+      "color": "#6b6b6b"
     },
     {
       "id": "type-mono-l0",
