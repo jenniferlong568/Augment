@@ -744,6 +744,21 @@ body:not(.nav-collapsed) .nav-close { display: block; }
 .choose-prompt p, .choose-prompt kbd { color: #6b6b6b !important; border-color: #6b6b6b !important; }
 .choose-prompt kbd.big { box-shadow: 0 3px 0 #6b6b6b !important; }
 
+.board .key { line-height: 1; }
+
+/* Shorter screens (most laptops): tighter spacing around the keyboard so the keys stay big enough to read */
+@media (max-height: 820px) {
+  .board { gap: min(var(--row-gap), 7px) !important; }
+  .levelbar { padding: 8px 0 8px !important; }
+  .node { gap: 5px !important; }
+  .node .bar { height: 16px !important; }
+  .response-title { margin-top: 8px; }
+  .top { padding-top: 4px !important; }
+  .strip { margin-top: 8px; padding: 6px 20px; min-height: calc(var(--sentence-size) * 1.1 + 12px); }
+  .board-area { margin-top: 8px !important; margin-bottom: 8px !important; }
+  .controls { height: 44px; }
+}
+
 /* Intro title: plain solid Geist */
 .intro-title { font-family: "Geist", system-ui, sans-serif !important; color: #000 !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
 
@@ -919,42 +934,42 @@ const CONFIG = {
   //              wordPause = ms of silence after every word (0 = speaks fluently);
   //              notSameAs = a level whose voice this one should avoid, so they sound different
   levels: [
-    { name: "User as Author", plain: "You type", blue: "#e4eefb", grey: "#a8a8a8", about: "You write every letter. No help.", short: "L0",
+    { name: "User as Author", plain: "You type", blue: "#e4eefb", grey: "#8a8a8a", about: "You write every letter. No help.", short: "L0",
       font: '"Geist", system-ui, sans-serif', weight: 200, fontScale: 1,
       background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
       highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // flat robotic synth, slow, a pause after every word (classic AAC speech)
       voice: { prefer: ["Fred", "Albert", "Microsoft David", "eSpeak"], rate: 0.7, pitch: 0.2, wordPause: 450 },
       space: { keyGap: "22px", rowGap: "16px", keyScale: 1.25, suggestions: 0,   sentenceScale: 0.75, tracking: "0.12em",  scanSpeed: 1500 } },
-    { name: "User as Operator", plain: "AI suggests letters", blue: "#c6dbf6", grey: "#909090", about: "The AI suggests the next letter.", short: "L1",
+    { name: "User as Operator", plain: "AI suggests letters", blue: "#c6dbf6", grey: "#767676", about: "The AI suggests the next letter.", short: "L1",
       font: '"Geist", system-ui, sans-serif', weight: 300, fontScale: 1,
       background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
       highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // still synthetic, a little faster, shorter pauses
       voice: { prefer: ["Ralph", "Fred", "Microsoft Mark", "Microsoft David"], rate: 0.82, pitch: 0.5, wordPause: 180 },
-      space: { keyGap: "14px", rowGap: "10px", keyScale: 1.05, suggestions: 0.45, sentenceScale: 0.9,  tracking: "0.07em",  scanSpeed: 1300 } },
-    { name: "User as Collaborator", plain: "AI suggests words", blue: "#9fc2ef", grey: "#767676", about: "The AI suggests words, and fixes spelling when you submit.", short: "L2",
+      space: { keyGap: "14px", rowGap: "10px", keyScale: 1.05, suggestions: 0.8,  sentenceScale: 0.9,  tracking: "0.07em",  scanSpeed: 1300 } },
+    { name: "User as Collaborator", plain: "AI suggests words", blue: "#9fc2ef", grey: "#626262", about: "The AI suggests words, and fixes spelling when you submit.", short: "L2",
       font: '"Geist", system-ui, sans-serif', weight: 500, fontScale: 1,
       background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
       highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // a clearer standard voice, getting more human, normal pace, no pauses
       voice: { prefer: ["Samantha", "Alex", "Microsoft Zira"], rate: 1.02, pitch: 1.05, wordPause: 0 },
       space: { keyGap: "7px",  rowGap: "5px",  keyScale: 0.9,  suggestions: 3.0, sentenceScale: 0.7,  tracking: "0.025em", scanSpeed: 1150 } },
-    { name: "User as Consultant", plain: "AI offers sentences", blue: "#6fa1e3", grey: "#5c5c5c", about: "After your first letter, the AI offers whole sentences to pick from.", short: "L3",
+    { name: "User as Consultant", plain: "AI offers sentences", blue: "#6fa1e3", grey: "#4a4a4a", about: "After your first letter, the AI offers whole sentences to pick from.", short: "L3",
       font: '"Geist", system-ui, sans-serif', weight: 700, fontScale: 1,
       background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
       highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // natural premium voice, real intonation, warm and polite
       voice: { prefer: ["Google US English", "Microsoft Aria", "Natural", "Samantha (Enhanced)", "Enhanced"], rate: 0.97, pitch: 1.08, wordPause: 0 },
-      space: { keyGap: "2px",  rowGap: "2px",  keyScale: 0.62, suggestions: 9,   sentenceScale: 1.2,  tracking: "0",       scanSpeed: 1000 } },
-    { name: "User as Approver", plain: "AI writes, you approve", blue: "#3f7bd2", grey: "#3d3d3d", about: "The AI writes the answer. You can only say YES or NO.", short: "L4",
+      space: { keyGap: "2px",  rowGap: "2px",  keyScale: 0.62, suggestions: 5,   sentenceScale: 1.2,  tracking: "0",       scanSpeed: 1000 } },
+    { name: "User as Approver", plain: "AI writes, you approve", blue: "#3f7bd2", grey: "#333333", about: "The AI writes the answer. You can only say YES or NO.", short: "L4",
       font: '"Geist", system-ui, sans-serif', weight: 800, fontScale: 1,
       background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
       highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
       // the most human voice: fluent, slightly lower, self-assured, a confident adult
       voice: { prefer: ["Ava (Premium)", "Evan (Premium)", "Premium", "Microsoft Guy", "Natural", "Google US English"], rate: 1.05, pitch: 0.8, wordPause: 0, notSameAs: 3 },
       space: { keyGap: "1px",  rowGap: "1px",  keyScale: 0.5,  suggestions: 0,   sentenceScale: 1.3,  tracking: "-0.02em", scanSpeed: 900 } },
-    { name: "User as Observer", plain: "AI answers for you", blue: "#1d55ad", grey: "#1f1f1f", about: "The AI reads your face and answers for you.", short: "L5",
+    { name: "User as Observer", plain: "AI answers for you", blue: "#1d55ad", grey: "#1a1a1a", about: "The AI reads your face and answers for you.", short: "L5",
       font: '"Geist", system-ui, sans-serif', weight: 900, fontScale: 1,
       background: "#ffffff", lines: "#d9d9d9", uiText: "#6b6b6b", learner: "#000", ai: "#000", glow: "none",
       highlight: "#f2f2f2", highlightItem: "#e4e4e4", focusLine: "#000",
@@ -2025,7 +2040,34 @@ function buildBoard() {
     });
     boardEl.appendChild(rowEl);
   });
+  fitKeys();
 }
+
+// Make every label fit inside its key: if a row's letters are taller or wider than their keys
+// (small screens, big levels), shrink that row's text until it fits. Runs after each rebuild,
+// after the level's size change settles, and when the window is resized.
+function fitKeys() {
+  boardEl.querySelectorAll(".board-row").forEach(rowEl => {
+    const keys = [...rowEl.querySelectorAll(".key")];
+    keys.forEach(k => { k.style.fontSize = ""; });
+    if (!rowEl.offsetHeight || rowEl.offsetHeight < 8) return;   // hidden rows
+    let ratio = 1;
+    for (const k of keys) {
+      if (!k.textContent.trim() || !k.clientHeight) continue;
+      const rg = document.createRange(); rg.selectNodeContents(k);
+      const t = rg.getBoundingClientRect();
+      const fs = parseFloat(getComputedStyle(k).fontSize);
+      const glyphH = fs * 0.78;          // cap height + descender of Geist, without the line's leading
+      const room = Math.min((k.clientHeight - 6) / glyphH, (k.clientWidth - 12) / t.width);
+      ratio = Math.min(ratio, room);
+    }
+    if (ratio < 1) {
+      const base = parseFloat(getComputedStyle(keys[0]).fontSize);
+      keys.forEach(k => { k.style.fontSize = Math.max(9, Math.floor(parseFloat(getComputedStyle(k).fontSize) * ratio)) + "px"; });
+    }
+  });
+}
+window.addEventListener("resize", fitKeys);
 
 // Move the highlight to match the scan state, and say what a press will do.
 function renderScan() {
@@ -2486,6 +2528,7 @@ function renderStops() {
 // each keeps the author and font it was written with.
 // The screen's colours and the board's font follow the new level.
 function setLevel(level) {
+  setTimeout(fitKeys, 50); setTimeout(fitKeys, 700);   // after the level's sizes have changed
   if (level === session.level) return;
   session.level = level;
   levelInput.value = level;
