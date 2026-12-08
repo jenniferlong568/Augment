@@ -80,7 +80,8 @@ window.RESEARCH_LAYOUT = {
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 78
+      "stickY": 78,
+      "color": "#a8a8a8"
     },
     {
       "id": "col-operator",
@@ -94,7 +95,8 @@ window.RESEARCH_LAYOUT = {
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 78
+      "stickY": 78,
+      "color": "#909090"
     },
     {
       "id": "col-collaborator",
@@ -108,7 +110,8 @@ window.RESEARCH_LAYOUT = {
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 78
+      "stickY": 78,
+      "color": "#767676"
     },
     {
       "id": "col-consultant",
@@ -122,7 +125,8 @@ window.RESEARCH_LAYOUT = {
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 78
+      "stickY": 78,
+      "color": "#5c5c5c"
     },
     {
       "id": "col-approver",
@@ -136,7 +140,8 @@ window.RESEARCH_LAYOUT = {
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 78
+      "stickY": 78,
+      "color": "#3d3d3d"
     },
     {
       "id": "col-observer",
@@ -150,7 +155,20 @@ window.RESEARCH_LAYOUT = {
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 78
+      "stickY": 78,
+      "color": "#1f1f1f"
+    },
+    {
+      "id": "row-physical-rule",
+      "type": "swatches",
+      "colors": [
+        "#d9d9d9"
+      ],
+      "x": 40,
+      "y": 188,
+      "w": 1360,
+      "h": 1,
+      "url": ""
     },
     {
       "id": "row-physical",

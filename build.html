@@ -708,10 +708,26 @@ body.level-2 .board-row.predictions .key { font-size: clamp(18px, 3.6vh, 40px); 
 .site-nav ol a:hover { background: rgba(255,255,255,0.18); }
 .site-nav ol a[aria-current="page"] { background: #fff; color: #1d55ad; font-weight: 700; border-color: #fff; }
 .site-nav li + li::before { content: "→"; color: #fff; font-weight: 600; margin: 0 10px; }
-.site-nav ol::before { content: "Path:"; color: rgba(255,255,255,0.85); font-size: 0.92em; margin-right: 10px; letter-spacing: 0.04em; }
 
 /* Top bar stays at the top; a black bar separates it from the interaction */
 .site-nav { border-bottom: 3px solid #000 !important; position: sticky; top: 0; z-index: 30; }
+
+/* The top bar folds into a slim strip during the interaction; click it to open */
+.nav-toggle { order: 3; display: none; font: inherit; font-size: 12px; font-weight: 600; color: #fff; background: none; border: 0; cursor: pointer; padding: 0; letter-spacing: 0.04em; }
+body.nav-collapsed .site-nav { padding: 3px 40px; cursor: pointer; }
+body.nav-collapsed .site-nav .site-name b { font-size: 13px; }
+body.nav-collapsed .site-nav .site-name span, body.nav-collapsed .site-nav ol { display: none; }
+body.nav-collapsed .nav-toggle { display: block; }
+body:not(.nav-collapsed) .site-nav .nav-close { display: block; }
+.nav-close { display: none; position: absolute; right: 12px; top: 4px; font: inherit; font-size: 14px; line-height: 1; color: #fff; background: none; border: 0; cursor: pointer; padding: 2px 4px; }
+.site-nav { position: sticky; }
+
+/* Augmentation Scale: more room */
+.levelbar { padding: 16px 0 14px !important; }
+.levelbar .nodes { gap: 10px !important; }
+.node { gap: 8px !important; }
+.node .bar { height: clamp(20px, 3vh, 34px) !important; }
+.node .lv-name { font-size: clamp(13px, 1.6vh, 16px) !important; }
 
 /* Intro title: plain solid Geist */
 .intro-title { font-family: "Geist", system-ui, sans-serif !important; color: #000 !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
@@ -728,7 +744,9 @@ body.level-2 .board-row.predictions .key { font-size: clamp(19px, 4vh, 46px); }
 
 <body class="render-hollow">
 <div class="voice-check" id="voiceCheck" hidden></div>
-  <nav class="site-nav" aria-label="Site">
+  <nav class="site-nav" aria-label="Site" id="siteNav">
+    <button class="nav-toggle" id="navToggle" tabindex="-1" aria-label="Open the menu">Menu ▾</button>
+    <button class="nav-close" id="navClose" tabindex="-1" aria-label="Fold the menu away">▴</button>
     <a class="site-name" href="index.html"><b>Augmented: Keyboard Interaction</b> <span>Keyboard modeled based on switch keyboards and eye-gaze used by non-speaking students</span></a>
     <ol>
       <li><a href="index.html">Essay</a></li>
@@ -2993,6 +3011,22 @@ document.getElementById("btnReset").addEventListener("click", e => { e.target.bl
 /* =========================================================
    INPUT
    ========================================================= */
+
+// The top bar starts folded into a slim strip so it doesn't distract. Click the strip to open it,
+// ▴ to fold it again. The buttons never take focus, so the space bar stays with the keyboard.
+(function () {
+  const nav = document.getElementById("siteNav");
+  document.body.classList.add("nav-collapsed");
+  nav.addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
+  nav.addEventListener("click", e => {
+    if (document.body.classList.contains("nav-collapsed")) {
+      e.preventDefault();                       // first click only opens it (no accidental navigation)
+      document.body.classList.remove("nav-collapsed");
+    } else if (e.target.closest("#navClose")) {
+      document.body.classList.add("nav-collapsed");
+    }
+  });
+})();
 
 document.addEventListener("keydown", e => {
   // Arrow keys move the Augmentation slider (left/down = less, right/up = more).
