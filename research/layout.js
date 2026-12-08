@@ -983,7 +983,7 @@ window.RESEARCH_LAYOUT = {
     {
       "id": "evo-intro",
       "type": "text",
-      "text": "Below are features I considered or ones that evolved, although not found in the interaction.",
+      "text": "Considered elements that evolved or are not integrated in the final interaction design.",
       "size": 14,
       "weight": 400,
       "align": "left",
