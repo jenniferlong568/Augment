@@ -8,7 +8,7 @@
 //           "url" shows the short link under each image instead.
 window.RESEARCH_LAYOUT = {
   "width": 1440,
-  "height": 1524,
+  "height": 1568,
   "captions": "number",
   "title": "Visual research",
   "intro": "Visual research about the increasing levels of augmentation",
@@ -445,14 +445,14 @@ window.RESEARCH_LAYOUT = {
     {
       "id": "type-note",
       "type": "text",
-      "text": "One style, with a different thickness to show how much augmentation occurred. On the left is a font called Geist: in the build, it stands for the words the human selected. On the right is Geist Mono, which stands for augmented words, or words communicated with the help of AI.",
+      "text": "The Geist font, to represent human-selected text, and Geist Mono, to represent AI-augmented text, were selected for two reasons:\n\n•  Similarity in the types and letter formations: shows how the AI font type demonstrates a surface similarity with human language.\n•  Difference in spacing: in mono fonts, each letter takes up the same space. They are aligned and uniform, unlike Geist, where words take up different amounts of space.",
       "size": 13,
       "weight": 400,
       "color": "#6b6b6b",
       "x": 260,
       "y": 972,
       "w": 1130,
-      "h": 36,
+      "h": 80,
       "url": ""
     },
     {
@@ -462,7 +462,7 @@ window.RESEARCH_LAYOUT = {
       "size": 12,
       "weight": 500,
       "x": 40,
-      "y": 1032,
+      "y": 1076,
       "w": 180,
       "h": 32,
       "url": ""
@@ -476,7 +476,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 260,
-      "y": 1030,
+      "y": 1074,
       "w": 180,
       "h": 52,
       "url": ""
@@ -490,7 +490,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 450,
-      "y": 1030,
+      "y": 1074,
       "w": 180,
       "h": 52,
       "url": ""
@@ -504,7 +504,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 640,
-      "y": 1030,
+      "y": 1074,
       "w": 180,
       "h": 52,
       "url": ""
@@ -518,7 +518,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 830,
-      "y": 1030,
+      "y": 1074,
       "w": 180,
       "h": 52,
       "url": ""
@@ -532,7 +532,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 1020,
-      "y": 1030,
+      "y": 1074,
       "w": 180,
       "h": 52,
       "url": ""
@@ -546,7 +546,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 1210,
-      "y": 1030,
+      "y": 1074,
       "w": 180,
       "h": 52,
       "url": ""
@@ -558,7 +558,7 @@ window.RESEARCH_LAYOUT = {
         "#000000"
       ],
       "x": 250,
-      "y": 1098,
+      "y": 1142,
       "w": 1150,
       "h": 80,
       "url": ""
@@ -571,7 +571,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "font": "\"Geist Mono\", ui-monospace, monospace",
       "x": 40,
-      "y": 1112,
+      "y": 1156,
       "w": 180,
       "h": 32,
       "url": ""
@@ -586,7 +586,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#ffffff",
       "align": "left",
       "x": 260,
-      "y": 1112,
+      "y": 1156,
       "w": 180,
       "h": 52,
       "url": ""
@@ -601,7 +601,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#ffffff",
       "align": "left",
       "x": 450,
-      "y": 1112,
+      "y": 1156,
       "w": 180,
       "h": 52,
       "url": ""
@@ -616,7 +616,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#ffffff",
       "align": "left",
       "x": 640,
-      "y": 1112,
+      "y": 1156,
       "w": 180,
       "h": 52,
       "url": ""
@@ -631,7 +631,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#ffffff",
       "align": "left",
       "x": 830,
-      "y": 1112,
+      "y": 1156,
       "w": 180,
       "h": 52,
       "url": ""
@@ -646,7 +646,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#ffffff",
       "align": "left",
       "x": 1020,
-      "y": 1112,
+      "y": 1156,
       "w": 180,
       "h": 52,
       "url": ""
@@ -661,7 +661,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#ffffff",
       "align": "left",
       "x": 1210,
-      "y": 1112,
+      "y": 1156,
       "w": 180,
       "h": 52,
       "url": ""
@@ -673,7 +673,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 1216,
+      "y": 1260,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -686,7 +686,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 1260,
+      "y": 1304,
       "w": 180,
       "h": 19,
       "url": ""
@@ -699,7 +699,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 1286,
+      "y": 1330,
       "w": 180,
       "h": 30,
       "url": "",
@@ -711,7 +711,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l0.png",
       "url": "",
       "x": 260,
-      "y": 1260,
+      "y": 1304,
       "w": 15,
       "h": 100
     },
@@ -720,7 +720,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l1.png",
       "url": "",
       "x": 450,
-      "y": 1260,
+      "y": 1304,
       "w": 19,
       "h": 100
     },
@@ -729,7 +729,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l2.png",
       "url": "",
       "x": 640,
-      "y": 1260,
+      "y": 1304,
       "w": 1,
       "h": 100
     },
@@ -738,7 +738,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l3.png",
       "url": "",
       "x": 830,
-      "y": 1260,
+      "y": 1304,
       "w": 12,
       "h": 100
     },
@@ -747,7 +747,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l4.png",
       "url": "",
       "x": 1020,
-      "y": 1260,
+      "y": 1304,
       "w": 12,
       "h": 100
     },
@@ -756,7 +756,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l5.png",
       "url": "",
       "x": 1210,
-      "y": 1267,
+      "y": 1311,
       "w": 79,
       "h": 86
     },
@@ -765,7 +765,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l0.png",
       "url": "",
       "x": 260,
-      "y": 1400,
+      "y": 1444,
       "w": 82,
       "h": 84
     },
@@ -774,7 +774,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l1.png",
       "url": "",
       "x": 450,
-      "y": 1400,
+      "y": 1444,
       "w": 76,
       "h": 84
     },
@@ -783,7 +783,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l2.png",
       "url": "",
       "x": 640,
-      "y": 1400,
+      "y": 1444,
       "w": 80,
       "h": 84
     },
@@ -792,7 +792,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l3.png",
       "url": "",
       "x": 830,
-      "y": 1400,
+      "y": 1444,
       "w": 81,
       "h": 84
     },
@@ -801,7 +801,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l4.png",
       "url": "",
       "x": 1020,
-      "y": 1400,
+      "y": 1444,
       "w": 81,
       "h": 84
     },
@@ -810,7 +810,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l5.png",
       "url": "",
       "x": 1210,
-      "y": 1400,
+      "y": 1444,
       "w": 84,
       "h": 84
     }
