@@ -784,6 +784,12 @@ kbd { border-color: var(--ui-ink); color: var(--ui-ink); }
 kbd.big { box-shadow: 0 3px 0 var(--ui-ink); }
 .info-card { border-color: var(--ui-ink) !important; }
 
+/* Conversation and Response Window headings start on the same line */
+.log { padding-top: 16px !important; }
+.log-title { margin-top: 0 !important; line-height: 16px; }
+.response-title { margin-top: 16px !important; line-height: 16px; }
+@media (max-height: 820px) { .log { padding-top: 10px !important; } .response-title { margin-top: 10px !important; } }
+
 /* Intro title: plain solid Geist */
 .intro-title { font-family: "Geist", system-ui, sans-serif !important; color: var(--ui-ink) !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
 
