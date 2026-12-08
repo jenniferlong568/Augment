@@ -187,7 +187,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-23",
-      "n": 23,
+      "n": 2,
       "src": "research/images/23.jpg",
       "url": "https://cehs.unl.edu/tlte/elementary-education-and-special-education-k-6/",
       "x": 260,
@@ -197,7 +197,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-04",
-      "n": 4,
+      "n": 3,
       "src": "research/images/04.jpg",
       "url": "https://www.simplyspecialed.com/using-switches-in-special-ed/",
       "x": 450,
@@ -207,7 +207,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-03",
-      "n": 3,
+      "n": 4,
       "src": "research/images/03.jpg",
       "url": "https://www.simplyspecialed.com/using-switches-in-special-ed/",
       "x": 490,
@@ -227,7 +227,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-25",
-      "n": 25,
+      "n": 6,
       "src": "research/images/25.jpg",
       "url": "https://www.youtube.com/watch?v=J4cj6r2QrHM",
       "x": 640,
@@ -237,7 +237,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-24",
-      "n": 24,
+      "n": 7,
       "src": "research/images/24.jpg",
       "url": "https://www.setbc.org/resources/eye-gaze-technology/",
       "x": 830,
@@ -247,7 +247,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-06",
-      "n": 6,
+      "n": 9,
       "src": "research/images/06.jpg",
       "url": "https://3divi.ai/news/tpost/what-is-face-recognition-how-it-works",
       "x": 1020,
@@ -257,7 +257,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-02",
-      "n": 2,
+      "n": 8,
       "src": "research/images/02.jpg",
       "url": "https://www.pinterest.com/pin/891290582491149466/",
       "x": 1090,
@@ -307,7 +307,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-11",
-      "n": 11,
+      "n": 10,
       "src": "research/images/11.jpg",
       "url": "https://www.pinterest.com/pin/467037423873368136/",
       "x": 260,
@@ -327,7 +327,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-13",
-      "n": 13,
+      "n": 11,
       "src": "research/images/13.jpg",
       "url": "https://www.pinterest.com/pin/1050746156802105249/",
       "x": 329,
@@ -337,7 +337,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-14",
-      "n": 14,
+      "n": 13,
       "src": "research/images/14.jpg",
       "url": "https://libroediting.com/2014/10/15/how-to-use-spell-check-in-word-2007-2010/",
       "x": 450,
@@ -347,7 +347,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-08",
-      "n": 8,
+      "n": 15,
       "src": "research/images/08.jpg",
       "url": "https://support.apple.com/guide/iphone/use-predictive-text-iphd4ea90231/ios",
       "x": 640,
@@ -357,7 +357,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-07",
-      "n": 7,
+      "n": 14,
       "src": "research/images/07.jpg",
       "url": "https://support.apple.com/en-us/104995",
       "x": 709,
@@ -367,7 +367,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-09",
-      "n": 9,
+      "n": 16,
       "src": "research/images/09.jpg",
       "url": "https://digiwonk.gadgethacks.com/how-to/type-faster-emails-with-predictive-text-for-gmail-chrome-0156004/",
       "x": 714,
@@ -377,7 +377,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-10",
-      "n": 10,
+      "n": 17,
       "src": "research/images/10.jpg",
       "url": "https://www.theguardian.com/technology/2018/may/09/gmail-smart-compose-google-will-now-autocomplete-whole-emails",
       "x": 830,
@@ -387,7 +387,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-15",
-      "n": 15,
+      "n": 18,
       "src": "research/images/15.jpg",
       "url": "https://workspaceupdates.googleblog.com/2019/04/gmail-smart-compose-personalization.html",
       "x": 855,
@@ -397,7 +397,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-16",
-      "n": 16,
+      "n": 19,
       "src": "research/images/16.gif",
       "url": "https://www.pinterest.com/pin/25262447889795847/",
       "x": 846,
@@ -407,7 +407,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-18",
-      "n": 18,
+      "n": 20,
       "src": "research/images/18.jpg",
       "url": "https://9to5google.com/2026/05/07/gmail-ai-inbox-android-ios/",
       "x": 1049,
@@ -417,7 +417,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-17",
-      "n": 17,
+      "n": 22,
       "src": "research/images/17.jpg",
       "url": "https://www.grammarly.com/blog/product/transform-whole-sentences-clarity-suggestions/",
       "x": 1020,
@@ -437,7 +437,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-19",
-      "n": 19,
+      "n": 23,
       "src": "research/images/19.jpg",
       "url": "https://spectrum.ieee.org/elon-musk-neuralink-advance-brains-ai",
       "x": 1210,
@@ -447,7 +447,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "img-20",
-      "n": 20,
+      "n": 24,
       "src": "research/images/20.jpg",
       "url": "https://investingnews.com/invest-neuralink-stock/",
       "x": 1234,
@@ -1064,7 +1064,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "evo-tex-1",
-      "n": 26,
+      "n": 25,
       "src": "research/images/tex-1.jpg",
       "url": "https://everytexture.com/everytexture-com-stock-misc-texture-00036/",
       "x": 260,
@@ -1088,7 +1088,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "evo-tex-2",
-      "n": 27,
+      "n": 26,
       "src": "research/images/tex-2.jpg",
       "url": "https://everytexture.com/everytexture-com-stock-paper-texture-00105/",
       "x": 450,
@@ -1112,7 +1112,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "evo-tex-3",
-      "n": 28,
+      "n": 27,
       "src": "research/images/tex-3.jpg",
       "url": "https://everytexture.com/everytexture-com-stock-plastic-texture-00023/",
       "x": 640,
@@ -1136,7 +1136,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "evo-tex-4",
-      "n": 29,
+      "n": 28,
       "src": "research/images/tex-4.jpg",
       "url": "https://everytexture.com/everytexture-com-stock-digital-texture-00069/",
       "x": 830,
@@ -1160,7 +1160,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "evo-tex-5",
-      "n": 30,
+      "n": 29,
       "src": "research/images/tex-5.jpg",
       "url": "https://everytexture.com/everytexture-com-stock-metal-texture-00139/",
       "x": 1020,
@@ -1184,7 +1184,7 @@ window.RESEARCH_LAYOUT = {
     },
     {
       "id": "evo-tex-6",
-      "n": 31,
+      "n": 30,
       "src": "research/images/tex-6.jpg",
       "url": "https://img.magnific.com/free-vector/blue-3d-particles-background-design_1017-15410.jpg",
       "x": 1210,
