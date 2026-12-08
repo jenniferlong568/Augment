@@ -18,7 +18,7 @@ window.RESEARCH_LAYOUT = {
       "n": 1,
       "url": "https://knightcolumbia.org/research/levels-of-autonomy-for-ai-agents",
       "x": 250,
-      "y": 0,
+      "y": 26,
       "w": 1150,
       "h": 56,
       "zoom": false,
@@ -158,7 +158,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 244,
+      "y": 303,
       "w": 180,
       "h": 19,
       "url": ""
@@ -171,7 +171,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 272,
+      "y": 331,
       "w": 190,
       "h": 80,
       "url": "",
@@ -278,7 +278,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 528,
+      "y": 574,
       "w": 180,
       "h": 38,
       "url": ""
@@ -291,7 +291,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 574,
+      "y": 620,
       "w": 190,
       "h": 80,
       "url": "",
@@ -495,7 +495,7 @@ window.RESEARCH_LAYOUT = {
         "#e4eefb"
       ],
       "x": 260,
-      "y": 817,
+      "y": 847,
       "w": 180,
       "h": 40,
       "url": ""
@@ -507,7 +507,7 @@ window.RESEARCH_LAYOUT = {
         "#c6dbf6"
       ],
       "x": 450,
-      "y": 817,
+      "y": 847,
       "w": 180,
       "h": 40,
       "url": ""
@@ -519,7 +519,7 @@ window.RESEARCH_LAYOUT = {
         "#9fc2ef"
       ],
       "x": 640,
-      "y": 817,
+      "y": 847,
       "w": 180,
       "h": 40,
       "url": ""
@@ -531,7 +531,7 @@ window.RESEARCH_LAYOUT = {
         "#6fa1e3"
       ],
       "x": 830,
-      "y": 817,
+      "y": 847,
       "w": 180,
       "h": 40,
       "url": ""
@@ -543,7 +543,7 @@ window.RESEARCH_LAYOUT = {
         "#3f7bd2"
       ],
       "x": 1020,
-      "y": 817,
+      "y": 847,
       "w": 180,
       "h": 40,
       "url": ""
@@ -555,7 +555,7 @@ window.RESEARCH_LAYOUT = {
         "#1d55ad"
       ],
       "x": 1210,
-      "y": 817,
+      "y": 847,
       "w": 180,
       "h": 40,
       "url": ""
@@ -588,7 +588,7 @@ window.RESEARCH_LAYOUT = {
     {
       "id": "type-note",
       "type": "text",
-      "text": "The Geist font, to represent human-selected text, and Geist Mono, to represent AI-augmented text, were selected for two reasons:\n\n• Similarity in the types and letter formations: shows how the AI font type demonstrates a surface similarity with human language.\n\n• Difference in spacing: in mono fonts, each letter takes up the same space. They are aligned and uniform, unlike Geist, where words take up different amounts of space.",
+      "text": "The Geist font, to represent human-selected text, and Geist Mono, to represent AI-augmented text, were selected for two reasons:\n\n• Similarity in the types and letter formations: Show ways AI font type demonstrates a surface similarity with human language.\n\n• Difference in spacing: In mono fonts, each letter takes up the same space. They are aligned and uniform, unlike Geist, where words take up varying horizontal space.",
       "size": 12,
       "weight": 400,
       "color": "#6b6b6b",
@@ -607,7 +607,7 @@ window.RESEARCH_LAYOUT = {
       "size": 12,
       "weight": 600,
       "x": 260,
-      "y": 1007,
+      "y": 1073,
       "w": 400,
       "h": 16,
       "url": ""
@@ -621,7 +621,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 260,
-      "y": 1029,
+      "y": 1095,
       "w": 180,
       "h": 28,
       "url": ""
@@ -635,7 +635,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 450,
-      "y": 1029,
+      "y": 1095,
       "w": 180,
       "h": 28,
       "url": ""
@@ -649,7 +649,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 640,
-      "y": 1029,
+      "y": 1095,
       "w": 180,
       "h": 28,
       "url": ""
@@ -663,7 +663,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 830,
-      "y": 1029,
+      "y": 1095,
       "w": 180,
       "h": 28,
       "url": ""
@@ -677,7 +677,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 1020,
-      "y": 1029,
+      "y": 1095,
       "w": 180,
       "h": 28,
       "url": ""
@@ -691,7 +691,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 1210,
-      "y": 1029,
+      "y": 1095,
       "w": 180,
       "h": 28,
       "url": ""
@@ -704,7 +704,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 600,
       "font": "\"Geist Mono\", ui-monospace, monospace",
       "x": 260,
-      "y": 1083,
+      "y": 1149,
       "w": 400,
       "h": 16,
       "url": "",
@@ -720,7 +720,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 260,
-      "y": 1107,
+      "y": 1173,
       "w": 180,
       "h": 28,
       "url": ""
@@ -735,7 +735,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 450,
-      "y": 1107,
+      "y": 1173,
       "w": 180,
       "h": 28,
       "url": ""
@@ -750,7 +750,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 640,
-      "y": 1107,
+      "y": 1173,
       "w": 180,
       "h": 28,
       "url": ""
@@ -765,7 +765,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 830,
-      "y": 1107,
+      "y": 1173,
       "w": 180,
       "h": 28,
       "url": ""
@@ -780,7 +780,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 1020,
-      "y": 1107,
+      "y": 1173,
       "w": 180,
       "h": 28,
       "url": ""
@@ -795,7 +795,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 1210,
-      "y": 1107,
+      "y": 1173,
       "w": 180,
       "h": 28,
       "url": ""
@@ -820,7 +820,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 1367,
+      "y": 1452,
       "w": 180,
       "h": 19,
       "url": ""
@@ -833,7 +833,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 1393,
+      "y": 1478,
       "w": 190,
       "h": 30,
       "url": "",
