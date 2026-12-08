@@ -759,11 +759,22 @@ body:not(.nav-collapsed) .nav-close { display: block; }
   .controls { height: 44px; }
 }
 
+/* Only the learner's own words are pure black (in the answer and in their bubbles).
+   All other text is a very dark grey. */
+:root { --ui-ink: #3a3a3a; }
+body { color: var(--ui-ink); }
+.site-nav .site-name b, .pane-title, .lb-label, .log-title, .log .who, .log .lvl,
+.log .said.teacher, .approve-q, .approve .key:not(.chosen):not(.scan-item), .info-btn, .info-card, .info-card h2, .info-card b,
+.press-space, .intro-line, .intro-steps, .end-screen, .end-question, .status, .hint, .counter, .controls button,
+.voice-check, .camera, .facescan, .takeover-actions, .takeover-actions a { color: var(--ui-ink) !important; }
+.log .said.teacher { color: var(--ui-ink) !important; }
+.log .said.learner .ch.learner, .strip .ch.learner { color: #000 !important; }
+
 /* Intro title: plain solid Geist */
-.intro-title { font-family: "Geist", system-ui, sans-serif !important; color: #000 !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
+.intro-title { font-family: "Geist", system-ui, sans-serif !important; color: var(--ui-ink) !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
 
 /* The three areas, each clearly labelled */
-.pane-title { font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.12em !important; color: #000 !important; }
+.pane-title { font-size: 12px !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: 0.12em !important; color: var(--ui-ink) !important; }
 .pane-title::before { content: ""; display: inline-block; width: 8px; height: 8px; background: #1d55ad; margin-right: 8px; vertical-align: 1px; }
 .response-title { margin: 14px 40px 0; }
 
