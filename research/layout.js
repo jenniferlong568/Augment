@@ -8,7 +8,7 @@
 //           "url" shows the short link under each image instead.
 window.RESEARCH_LAYOUT = {
   "width": 1440,
-  "height": 1891,
+  "height": 2091,
   "captions": "number",
   "title": "Visual research",
   "intro": "",
@@ -968,52 +968,11 @@ window.RESEARCH_LAYOUT = {
       "url": ""
     },
     {
-      "id": "row-evo",
-      "type": "text",
-      "text": "Evolution:\nearlier studies",
-      "size": 15,
-      "weight": 500,
-      "align": "left",
-      "x": 40,
-      "y": 1655,
-      "w": 200,
-      "h": 38,
-      "url": ""
-    },
-    {
-      "id": "row-evo-note",
-      "type": "text",
-      "text": "From my Figma board, kept to show how my thinking evolved. I first gave each level a material and texture (chalkboard, pencil, marker, metal, acrylic, glass) and a typeface to match, from handwriting to mono. These narrowed into the final choice: Geist for human-selected words and Geist Mono for AI-augmented words.",
-      "size": 12,
-      "weight": 400,
-      "align": "left",
-      "x": 40,
-      "y": 1703,
-      "w": 190,
-      "h": 160,
-      "url": "",
-      "color": "#6b6b6b",
-      "style": "italic"
-    },
-    {
-      "id": "evo-texture-label",
-      "type": "text",
-      "text": "Texture",
-      "size": 12,
-      "weight": 600,
-      "align": "left",
-      "x": 260,
-      "y": 1655,
-      "w": 200,
-      "h": 16,
-      "url": ""
-    },
-    {
       "id": "evo-texture-0",
       "src": "research/images/evo-texture-0.png",
       "url": "",
       "x": 260,
-      "y": 1681,
+      "y": 1743,
       "w": 147,
       "h": 100
     },
@@ -1022,7 +981,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-texture-1.png",
       "url": "",
       "x": 450,
-      "y": 1681,
+      "y": 1743,
       "w": 109,
       "h": 100
     },
@@ -1031,7 +990,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-texture-2.png",
       "url": "",
       "x": 640,
-      "y": 1681,
+      "y": 1743,
       "w": 100,
       "h": 100
     },
@@ -1040,7 +999,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-texture-3.png",
       "url": "",
       "x": 830,
-      "y": 1681,
+      "y": 1743,
       "w": 101,
       "h": 100
     },
@@ -1049,7 +1008,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-texture-4.png",
       "url": "",
       "x": 1020,
-      "y": 1681,
+      "y": 1743,
       "w": 101,
       "h": 100
     },
@@ -1058,29 +1017,16 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-texture-5.png",
       "url": "",
       "x": 1210,
-      "y": 1681,
+      "y": 1743,
       "w": 90,
       "h": 100
-    },
-    {
-      "id": "evo-type-label",
-      "type": "text",
-      "text": "Typography: “Play” in a typeface for each level",
-      "size": 12,
-      "weight": 600,
-      "align": "left",
-      "x": 260,
-      "y": 1805,
-      "w": 500,
-      "h": 16,
-      "url": ""
     },
     {
       "id": "evo-type-0",
       "src": "research/images/evo-type-0.png",
       "url": "",
       "x": 260,
-      "y": 1831,
+      "y": 2001,
       "w": 86,
       "h": 58
     },
@@ -1089,7 +1035,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-type-1.png",
       "url": "",
       "x": 450,
-      "y": 1831,
+      "y": 2001,
       "w": 115,
       "h": 58
     },
@@ -1098,7 +1044,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-type-2.png",
       "url": "",
       "x": 640,
-      "y": 1831,
+      "y": 2006,
       "w": 67,
       "h": 48
     },
@@ -1107,7 +1053,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-type-3.png",
       "url": "",
       "x": 830,
-      "y": 1831,
+      "y": 2003,
       "w": 93,
       "h": 54
     },
@@ -1116,7 +1062,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-type-4.png",
       "url": "",
       "x": 1020,
-      "y": 1831,
+      "y": 2005,
       "w": 93,
       "h": 51
     },
@@ -1125,9 +1071,104 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/evo-type-5.png",
       "url": "",
       "x": 1210,
-      "y": 1831,
+      "y": 2001,
       "w": 115,
       "h": 58
+    },
+    {
+      "id": "evo-heading",
+      "type": "text",
+      "text": "Evolution of Visual Studies",
+      "size": 24,
+      "weight": 700,
+      "align": "left",
+      "x": 40,
+      "w": 800,
+      "h": 30,
+      "url": "",
+      "y": 1655
+    },
+    {
+      "id": "evo-intro",
+      "type": "text",
+      "text": "Below are features I considered or ones that evolved, although not found in the interaction.",
+      "size": 14,
+      "weight": 400,
+      "align": "left",
+      "x": 40,
+      "w": 900,
+      "h": 18,
+      "url": "",
+      "y": 1693,
+      "color": "#6b6b6b"
+    },
+    {
+      "id": "row-evo-texture",
+      "type": "text",
+      "text": "Texture",
+      "size": 15,
+      "weight": 500,
+      "align": "left",
+      "x": 40,
+      "w": 190,
+      "h": 19,
+      "url": "",
+      "y": 1761
+    },
+    {
+      "id": "row-evo-texture-note",
+      "type": "text",
+      "text": "Each augmentation level is associated with material and texture.",
+      "size": 12,
+      "weight": 400,
+      "align": "left",
+      "x": 40,
+      "w": 190,
+      "h": 80,
+      "url": "",
+      "y": 1787,
+      "color": "#6b6b6b",
+      "style": "italic"
+    },
+    {
+      "id": "row-evo-type-rule",
+      "type": "swatches",
+      "colors": [
+        "#d9d9d9"
+      ],
+      "x": 40,
+      "y": 1881,
+      "w": 1360,
+      "h": 1,
+      "url": ""
+    },
+    {
+      "id": "row-evo-type",
+      "type": "text",
+      "text": "Previous Typography\nStudies",
+      "size": 15,
+      "weight": 500,
+      "align": "left",
+      "x": 40,
+      "w": 190,
+      "h": 38,
+      "url": "",
+      "y": 1925
+    },
+    {
+      "id": "row-evo-type-note",
+      "type": "text",
+      "text": "The beginning ideas about what levels of augmentation look like on a keyboard. These forms related more to a variety of tools (ex., pencils) rather than to a keyboard.",
+      "size": 12,
+      "weight": 400,
+      "align": "left",
+      "x": 40,
+      "w": 190,
+      "h": 80,
+      "url": "",
+      "y": 1971,
+      "color": "#6b6b6b",
+      "style": "italic"
     }
   ],
   "stickHeight": 112
