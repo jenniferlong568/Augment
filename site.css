@@ -36,6 +36,21 @@ a { color: inherit; }
 .site-nav ol a:hover { color: var(--ink); }
 .site-nav ol a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
 
+/* ---------- Top bar: a gradient of the six level blues, light to deep ---------- */
+.site-nav {
+  background: linear-gradient(90deg, #e4eefb 0%, #c6dbf6 22%, #9fc2ef 42%, #6fa1e3 62%, #3f7bd2 80%, #1d55ad 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border-bottom: 0;
+}
+.site-nav .site-name b { color: #000; }
+.site-nav .site-name span { color: #2b3a52; }
+/* The flow, top right: white pills on the deep blue; the page you're on is filled */
+.site-nav ol a, .site-nav ol a:hover { color: #fff; font-weight: 500; border: 1.5px solid rgba(255,255,255,0.85); border-radius: 999px; padding: 5px 14px; transition: background 0.15s, color 0.15s; }
+.site-nav ol a:hover { background: rgba(255,255,255,0.18); }
+.site-nav ol a[aria-current="page"] { background: #fff; color: #1d55ad; font-weight: 700; border-color: #fff; }
+.site-nav li + li::before { content: "→"; color: #fff; font-weight: 600; margin: 0 10px; }
+.site-nav ol::before { content: "Path:"; color: rgba(255,255,255,0.85); font-size: 0.92em; margin-right: 10px; letter-spacing: 0.04em; }
+
 /* ---------- "Next" link at the bottom of a page ---------- */
 .next {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -53,6 +68,11 @@ a { color: inherit; }
 
 @media (max-width: 640px) {
   .site-nav { padding: 10px 16px; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .site-nav li + li::before { margin: 0 9px; }
+  .site-nav li + li::before { margin: 0 6px; }
+  .site-nav ol a, .site-nav ol a:hover { padding: 4px 10px; }
+  .site-nav ol::before { display: none; }
+  .site-nav ol a, .site-nav ol a:hover { color: #1d55ad; border-color: #1d55ad; background: rgba(255,255,255,0.6); }
+  .site-nav ol a[aria-current="page"] { background: #1d55ad; color: #fff; border-color: #1d55ad; }
+  .site-nav li + li::before { color: #1d55ad; }
   .next { padding: 24px 16px 40px; }
 }
