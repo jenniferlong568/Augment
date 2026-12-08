@@ -770,6 +770,20 @@ body { color: var(--ui-ink); }
 .log .said.teacher { color: var(--ui-ink) !important; }
 .log .said.learner .ch.learner, .strip .ch.learner { color: #000 !important; }
 
+/* Black shapes become the same very dark grey: SUBMIT, the scan highlight, the line under the top bar, chosen keys */
+.key.submit { background: var(--ui-ink) !important; border-color: var(--ui-ink) !important; }
+.board-row.scan-row { outline-color: var(--ui-ink) !important; }
+.board-row.scan-open { outline-color: var(--ui-ink) !important; }
+.key.scan-item, .approve .key.scan-item, .approve .key.chosen { background: var(--ui-ink) !important; border-color: var(--ui-ink) !important; color: #fff !important; }
+.site-nav { border-bottom-color: var(--ui-ink) !important; }
+.node.on .bar { outline-color: var(--ui-ink) !important; }
+.info-btn { border-color: var(--ui-ink) !important; }
+.info-btn span { background: var(--ui-ink) !important; }
+.approve .key { border-color: var(--ui-ink) !important; }
+kbd { border-color: var(--ui-ink); color: var(--ui-ink); }
+kbd.big { box-shadow: 0 3px 0 var(--ui-ink); }
+.info-card { border-color: var(--ui-ink) !important; }
+
 /* Intro title: plain solid Geist */
 .intro-title { font-family: "Geist", system-ui, sans-serif !important; color: var(--ui-ink) !important; -webkit-text-stroke: 0 !important; font-weight: 700; }
 
