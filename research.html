@@ -19,9 +19,12 @@
   .frame { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
   .item { position: absolute; margin: 0; }
   /* The scale and the column names stay at the top while you scroll */
-  .stick-wrap { position: sticky; z-index: 15; background: #fff; padding: 10px 40px 0; }
-  .stick-box { position: relative; width: 100%; }
-  .stick-wrap:empty, body.arranging .stick-wrap { display: none; }
+  /* Once the scale scrolls away, a copy of it (and the column names) stays pinned under the site title */
+  .stick-wrap { position: fixed; left: 0; right: 0; z-index: 15; background: #fff; padding: 10px 40px 8px; border-bottom: 1px solid var(--line);
+    opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+  .stick-wrap.show { opacity: 1; transform: none; pointer-events: auto; }
+  .stick-box { position: relative; width: 100%; overflow: hidden; }
+  body.arranging .stick-wrap { display: none; }
   .item .scale svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .item .pic { width: 100%; height: 100%; background: var(--soft); overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .item.bare .pic { background: none; }
@@ -200,13 +203,12 @@ function render() {
   frame.innerHTML = "";
   const stickFrame = document.getElementById("stickFrame");
   stickFrame.innerHTML = "";
-  const stickH = arranging ? 0 : (layout.sticky || 0);   // items above this line stay at the top while scrolling
-  frame.style.height = (layout.height - stickH) + "px";
+  // Items with a "stickY" also get a copy in the pinned strip, at that height
+  const stickH = layout.stickHeight || 0;
   stickFrame.style.width = layout.width + "px";
   stickFrame.style.height = stickH + "px";
   for (const it of layout.items) {
-    const stuck = it.y < stickH;
-    const top = stuck ? it.y : it.y - stickH;
+    const top = it.y;
     const fig = document.createElement("figure");
     const isPhoto = !it.type && !!it.url && it.zoom !== false;   // photos with a source zoom on hover ("zoom": false turns it off)
     const isBare = !it.type && it.src && !it.url;     // drawings: no grey box behind them
@@ -284,7 +286,14 @@ function render() {
       h.className = "handle";
       fig.appendChild(h);
     }
-    (stuck ? stickFrame : frame).appendChild(fig);
+    frame.appendChild(fig);
+    if (!arranging && it.stickY != null) {
+      const copy = fig.cloneNode(true);
+      copy.style.top = it.stickY + "px";
+      copy.classList.remove("photo");
+      const c = copy.querySelector("figcaption"); if (c) c.remove();
+      stickFrame.appendChild(copy);
+    }
   }
   fit();
   syncToolbar();
@@ -313,16 +322,27 @@ function renderSources() {
 function fit() {
   scale = frameBox.clientWidth / layout.width;
   frame.style.transform = `scale(${scale})`;
-  const stickH = arranging ? 0 : (layout.sticky || 0);
-  frameBox.style.height = ((layout.height - stickH) * scale + 40 * scale) + "px";   // room for the last captions
+  const stickH = layout.stickHeight || 0;
+  frameBox.style.height = (layout.height * scale + 40 * scale) + "px";   // room for the last captions
   const sf = document.getElementById("stickFrame"), sb = document.getElementById("stickBox"), sw = document.getElementById("stickWrap");
   sf.style.transform = `scale(${scale})`;
   sb.style.height = (stickH * scale) + "px";
   const nav = document.querySelector(".site-nav");
   sw.style.top = (nav ? nav.offsetHeight : 0) + "px";
   sw.style.display = stickH ? "" : "none";
+  pinCheck();
 }
 window.addEventListener("resize", fit);
+// Show the pinned strip once the column names have scrolled up under the site title
+function pinCheck() {
+  const sw = document.getElementById("stickWrap");
+  const last = layout.items.filter(i => i.stickY != null).sort((a, b) => (b.y + b.h) - (a.y + a.h))[0];
+  if (!last || arranging) { sw.classList.remove("show"); return; }
+  const nav = document.querySelector(".site-nav");
+  const bottom = frameBox.getBoundingClientRect().top + (last.y + last.h) * scale;
+  sw.classList.toggle("show", bottom < (nav ? nav.offsetHeight : 0));
+}
+window.addEventListener("scroll", pinCheck, { passive: true });
 
 // ---------- Arrange mode ----------
 const find = id => layout.items.find(i => i.id === id);
