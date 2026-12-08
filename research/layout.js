@@ -8,7 +8,7 @@
 //           "url" shows the short link under each image instead.
 window.RESEARCH_LAYOUT = {
   "width": 1440,
-  "height": 1671,
+  "height": 1611,
   "captions": "number",
   "title": "Visual research",
   "intro": "Visual research about the increasing levels of augmentation.",
@@ -18,12 +18,15 @@ window.RESEARCH_LAYOUT = {
       "n": 1,
       "url": "https://knightcolumbia.org/research/levels-of-autonomy-for-ai-agents",
       "x": 250,
-      "y": 47,
+      "y": 20,
       "w": 1150,
       "h": 56,
       "zoom": false,
       "type": "scale",
-      "stickY": 0
+      "stickY": 0,
+      "captionPrefix": "Adapted from:",
+      "caption": "url",
+      "captionGap": 62
     },
     {
       "id": "row-scale",
@@ -60,11 +63,11 @@ window.RESEARCH_LAYOUT = {
         "#ececec"
       ],
       "x": 250,
-      "y": 190,
+      "y": 82,
       "w": 1150,
       "h": 50,
       "url": "",
-      "stickY": 66
+      "stickY": 62
     },
     {
       "id": "col-author",
@@ -74,11 +77,11 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 260,
-      "y": 206,
+      "y": 98,
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 82
+      "stickY": 78
     },
     {
       "id": "col-operator",
@@ -88,11 +91,11 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 450,
-      "y": 206,
+      "y": 98,
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 82
+      "stickY": 78
     },
     {
       "id": "col-collaborator",
@@ -102,11 +105,11 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 640,
-      "y": 206,
+      "y": 98,
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 82
+      "stickY": 78
     },
     {
       "id": "col-consultant",
@@ -116,11 +119,11 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 830,
-      "y": 206,
+      "y": 98,
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 82
+      "stickY": 78
     },
     {
       "id": "col-approver",
@@ -130,11 +133,11 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 1020,
-      "y": 206,
+      "y": 98,
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 82
+      "stickY": 78
     },
     {
       "id": "col-observer",
@@ -144,11 +147,11 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 1210,
-      "y": 206,
+      "y": 98,
       "w": 180,
       "h": 19,
       "url": "",
-      "stickY": 82
+      "stickY": 78
     },
     {
       "id": "row-physical",
@@ -158,7 +161,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 336,
+      "y": 276,
       "w": 180,
       "h": 19,
       "url": ""
@@ -171,7 +174,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 364,
+      "y": 304,
       "w": 190,
       "h": 80,
       "url": "",
@@ -184,7 +187,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/23.jpg",
       "url": "https://cehs.unl.edu/tlte/elementary-education-and-special-education-k-6/",
       "x": 260,
-      "y": 337,
+      "y": 277,
       "w": 140,
       "h": 78
     },
@@ -194,7 +197,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/04.jpg",
       "url": "https://www.simplyspecialed.com/using-switches-in-special-ed/",
       "x": 450,
-      "y": 284,
+      "y": 224,
       "w": 85,
       "h": 75
     },
@@ -204,7 +207,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/03.jpg",
       "url": "https://www.simplyspecialed.com/using-switches-in-special-ed/",
       "x": 490,
-      "y": 356,
+      "y": 296,
       "w": 148,
       "h": 111
     },
@@ -214,7 +217,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/05.jpg",
       "url": "https://www.pinterest.com/pin/849069336012537583/",
       "x": 661,
-      "y": 289,
+      "y": 229,
       "w": 131,
       "h": 54
     },
@@ -224,7 +227,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/25.jpg",
       "url": "https://www.youtube.com/watch?v=J4cj6r2QrHM",
       "x": 640,
-      "y": 395,
+      "y": 335,
       "w": 120,
       "h": 67
     },
@@ -234,7 +237,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/24.jpg",
       "url": "https://www.setbc.org/resources/eye-gaze-technology/",
       "x": 830,
-      "y": 332,
+      "y": 272,
       "w": 120,
       "h": 88
     },
@@ -244,7 +247,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/06.jpg",
       "url": "https://3divi.ai/news/tpost/what-is-face-recognition-how-it-works",
       "x": 1020,
-      "y": 367,
+      "y": 307,
       "w": 105,
       "h": 78
     },
@@ -254,7 +257,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/02.jpg",
       "url": "https://www.pinterest.com/pin/891290582491149466/",
       "x": 1090,
-      "y": 307,
+      "y": 247,
       "w": 116,
       "h": 77
     },
@@ -265,7 +268,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 524,
+      "y": 464,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -278,7 +281,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 628,
+      "y": 568,
       "w": 180,
       "h": 38,
       "url": ""
@@ -291,7 +294,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 674,
+      "y": 614,
       "w": 190,
       "h": 80,
       "url": "",
@@ -304,7 +307,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/11.jpg",
       "url": "https://www.pinterest.com/pin/467037423873368136/",
       "x": 260,
-      "y": 606,
+      "y": 546,
       "w": 54,
       "h": 58
     },
@@ -314,7 +317,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/12.jpg",
       "url": "https://hub.jhu.edu/2021/07/07/handwriting-more-effectively-teaches-reading-skills-brenda-rapp/",
       "x": 271,
-      "y": 668,
+      "y": 608,
       "w": 59,
       "h": 39
     },
@@ -324,7 +327,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/13.jpg",
       "url": "https://www.pinterest.com/pin/1050746156802105249/",
       "x": 329,
-      "y": 663,
+      "y": 603,
       "w": 67,
       "h": 55
     },
@@ -334,7 +337,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/14.jpg",
       "url": "https://libroediting.com/2014/10/15/how-to-use-spell-check-in-word-2007-2010/",
       "x": 450,
-      "y": 605,
+      "y": 545,
       "w": 111,
       "h": 115
     },
@@ -344,7 +347,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/08.jpg",
       "url": "https://support.apple.com/guide/iphone/use-predictive-text-iphd4ea90231/ios",
       "x": 640,
-      "y": 604,
+      "y": 544,
       "w": 102,
       "h": 125
     },
@@ -354,7 +357,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/07.jpg",
       "url": "https://support.apple.com/en-us/104995",
       "x": 709,
-      "y": 584,
+      "y": 524,
       "w": 83,
       "h": 101
     },
@@ -364,7 +367,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/09.jpg",
       "url": "https://digiwonk.gadgethacks.com/how-to/type-faster-emails-with-predictive-text-for-gmail-chrome-0156004/",
       "x": 714,
-      "y": 701,
+      "y": 641,
       "w": 85,
       "h": 39
     },
@@ -374,7 +377,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/10.jpg",
       "url": "https://www.theguardian.com/technology/2018/may/09/gmail-smart-compose-google-will-now-autocomplete-whole-emails",
       "x": 830,
-      "y": 568,
+      "y": 508,
       "w": 89,
       "h": 54
     },
@@ -384,7 +387,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/15.jpg",
       "url": "https://workspaceupdates.googleblog.com/2019/04/gmail-smart-compose-personalization.html",
       "x": 855,
-      "y": 629,
+      "y": 569,
       "w": 109,
       "h": 57
     },
@@ -394,7 +397,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/16.gif",
       "url": "https://www.pinterest.com/pin/25262447889795847/",
       "x": 846,
-      "y": 712,
+      "y": 652,
       "w": 67,
       "h": 45
     },
@@ -404,7 +407,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/18.jpg",
       "url": "https://9to5google.com/2026/05/07/gmail-ai-inbox-android-ios/",
       "x": 1049,
-      "y": 594,
+      "y": 534,
       "w": 83,
       "h": 47
     },
@@ -414,7 +417,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/17.jpg",
       "url": "https://www.grammarly.com/blog/product/transform-whole-sentences-clarity-suggestions/",
       "x": 1020,
-      "y": 676,
+      "y": 616,
       "w": 92,
       "h": 47
     },
@@ -424,7 +427,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/21.jpg",
       "url": "https://www.autoresponder.ai/",
       "x": 1135,
-      "y": 617,
+      "y": 557,
       "w": 66,
       "h": 113
     },
@@ -434,7 +437,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/19.jpg",
       "url": "https://spectrum.ieee.org/elon-musk-neuralink-advance-brains-ai",
       "x": 1210,
-      "y": 610,
+      "y": 550,
       "w": 85,
       "h": 63
     },
@@ -444,7 +447,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/20.jpg",
       "url": "https://investingnews.com/invest-neuralink-stock/",
       "x": 1234,
-      "y": 662,
+      "y": 602,
       "w": 78,
       "h": 52
     },
@@ -455,7 +458,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 813,
+      "y": 753,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -468,7 +471,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 857,
+      "y": 797,
       "w": 180,
       "h": 19,
       "url": ""
@@ -481,7 +484,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 885,
+      "y": 825,
       "w": 190,
       "h": 80,
       "url": "",
@@ -495,7 +498,7 @@ window.RESEARCH_LAYOUT = {
         "#e4eefb"
       ],
       "x": 260,
-      "y": 887,
+      "y": 827,
       "w": 180,
       "h": 40,
       "url": ""
@@ -507,7 +510,7 @@ window.RESEARCH_LAYOUT = {
         "#c6dbf6"
       ],
       "x": 450,
-      "y": 887,
+      "y": 827,
       "w": 180,
       "h": 40,
       "url": ""
@@ -519,7 +522,7 @@ window.RESEARCH_LAYOUT = {
         "#9fc2ef"
       ],
       "x": 640,
-      "y": 887,
+      "y": 827,
       "w": 180,
       "h": 40,
       "url": ""
@@ -531,7 +534,7 @@ window.RESEARCH_LAYOUT = {
         "#6fa1e3"
       ],
       "x": 830,
-      "y": 887,
+      "y": 827,
       "w": 180,
       "h": 40,
       "url": ""
@@ -543,7 +546,7 @@ window.RESEARCH_LAYOUT = {
         "#3f7bd2"
       ],
       "x": 1020,
-      "y": 887,
+      "y": 827,
       "w": 180,
       "h": 40,
       "url": ""
@@ -555,7 +558,7 @@ window.RESEARCH_LAYOUT = {
         "#1d55ad"
       ],
       "x": 1210,
-      "y": 887,
+      "y": 827,
       "w": 180,
       "h": 40,
       "url": ""
@@ -567,7 +570,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 1003,
+      "y": 943,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -580,7 +583,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 1047,
+      "y": 987,
       "w": 180,
       "h": 19,
       "url": ""
@@ -593,7 +596,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "color": "#6b6b6b",
       "x": 40,
-      "y": 1073,
+      "y": 1013,
       "w": 190,
       "h": 230,
       "url": "",
@@ -607,7 +610,7 @@ window.RESEARCH_LAYOUT = {
       "size": 12,
       "weight": 600,
       "x": 260,
-      "y": 1113,
+      "y": 1053,
       "w": 400,
       "h": 16,
       "url": ""
@@ -621,7 +624,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 260,
-      "y": 1135,
+      "y": 1075,
       "w": 180,
       "h": 28,
       "url": ""
@@ -635,7 +638,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 450,
-      "y": 1135,
+      "y": 1075,
       "w": 180,
       "h": 28,
       "url": ""
@@ -649,7 +652,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 640,
-      "y": 1135,
+      "y": 1075,
       "w": 180,
       "h": 28,
       "url": ""
@@ -663,7 +666,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 830,
-      "y": 1135,
+      "y": 1075,
       "w": 180,
       "h": 28,
       "url": ""
@@ -677,7 +680,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 1020,
-      "y": 1135,
+      "y": 1075,
       "w": 180,
       "h": 28,
       "url": ""
@@ -691,7 +694,7 @@ window.RESEARCH_LAYOUT = {
       "font": "\"Geist\", system-ui, sans-serif",
       "align": "left",
       "x": 1210,
-      "y": 1135,
+      "y": 1075,
       "w": 180,
       "h": 28,
       "url": ""
@@ -704,7 +707,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 600,
       "font": "\"Geist Mono\", ui-monospace, monospace",
       "x": 260,
-      "y": 1189,
+      "y": 1129,
       "w": 400,
       "h": 16,
       "url": "",
@@ -720,7 +723,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 260,
-      "y": 1213,
+      "y": 1153,
       "w": 180,
       "h": 28,
       "url": ""
@@ -735,7 +738,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 450,
-      "y": 1213,
+      "y": 1153,
       "w": 180,
       "h": 28,
       "url": ""
@@ -750,7 +753,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 640,
-      "y": 1213,
+      "y": 1153,
       "w": 180,
       "h": 28,
       "url": ""
@@ -765,7 +768,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 830,
-      "y": 1213,
+      "y": 1153,
       "w": 180,
       "h": 28,
       "url": ""
@@ -780,7 +783,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 1020,
-      "y": 1213,
+      "y": 1153,
       "w": 180,
       "h": 28,
       "url": ""
@@ -795,7 +798,7 @@ window.RESEARCH_LAYOUT = {
       "color": "#1d55ad",
       "align": "left",
       "x": 1210,
-      "y": 1213,
+      "y": 1153,
       "w": 180,
       "h": 28,
       "url": ""
@@ -807,7 +810,7 @@ window.RESEARCH_LAYOUT = {
         "#d9d9d9"
       ],
       "x": 40,
-      "y": 1363,
+      "y": 1303,
       "w": 1360,
       "h": 1,
       "url": ""
@@ -820,7 +823,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 500,
       "align": "left",
       "x": 40,
-      "y": 1492,
+      "y": 1432,
       "w": 180,
       "h": 19,
       "url": ""
@@ -833,7 +836,7 @@ window.RESEARCH_LAYOUT = {
       "weight": 400,
       "align": "left",
       "x": 40,
-      "y": 1518,
+      "y": 1458,
       "w": 190,
       "h": 30,
       "url": "",
@@ -845,7 +848,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l0.png",
       "url": "",
       "x": 260,
-      "y": 1407,
+      "y": 1347,
       "w": 15,
       "h": 100
     },
@@ -854,7 +857,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l1.png",
       "url": "",
       "x": 450,
-      "y": 1407,
+      "y": 1347,
       "w": 19,
       "h": 100
     },
@@ -863,7 +866,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l2.png",
       "url": "",
       "x": 640,
-      "y": 1407,
+      "y": 1347,
       "w": 1,
       "h": 100
     },
@@ -872,7 +875,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l3.png",
       "url": "",
       "x": 830,
-      "y": 1407,
+      "y": 1347,
       "w": 12,
       "h": 100
     },
@@ -881,7 +884,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l4.png",
       "url": "",
       "x": 1020,
-      "y": 1407,
+      "y": 1347,
       "w": 12,
       "h": 100
     },
@@ -890,7 +893,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/line-l5.png",
       "url": "",
       "x": 1210,
-      "y": 1414,
+      "y": 1354,
       "w": 79,
       "h": 86
     },
@@ -899,7 +902,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l0.png",
       "url": "",
       "x": 260,
-      "y": 1547,
+      "y": 1487,
       "w": 82,
       "h": 84
     },
@@ -908,7 +911,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l1.png",
       "url": "",
       "x": 450,
-      "y": 1547,
+      "y": 1487,
       "w": 76,
       "h": 84
     },
@@ -917,7 +920,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l2.png",
       "url": "",
       "x": 640,
-      "y": 1547,
+      "y": 1487,
       "w": 80,
       "h": 84
     },
@@ -926,7 +929,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l3.png",
       "url": "",
       "x": 830,
-      "y": 1547,
+      "y": 1487,
       "w": 81,
       "h": 84
     },
@@ -935,7 +938,7 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l4.png",
       "url": "",
       "x": 1020,
-      "y": 1547,
+      "y": 1487,
       "w": 81,
       "h": 84
     },
@@ -944,10 +947,10 @@ window.RESEARCH_LAYOUT = {
       "src": "research/images/circle-l5.png",
       "url": "",
       "x": 1210,
-      "y": 1547,
+      "y": 1487,
       "w": 84,
       "h": 84
     }
   ],
-  "stickHeight": 116
+  "stickHeight": 112
 };
