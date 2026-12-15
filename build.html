@@ -438,6 +438,7 @@ body.gaze-active .board { visibility: hidden; }
 .screen { transition: opacity 0.6s, background-color var(--theme-fade); }
 .end-buttons { width: min(900px, 90vw); }
 .end-buttons > * { font-size: 13px !important; letter-spacing: 0.1em !important; text-transform: uppercase; line-height: 1.3; flex: 1 1 0; min-width: 0; margin: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; }
+.end-buttons button, .end-screen .hint { transition: none !important; }
 .end-buttons button.scan-item { background: var(--ui-ink) !important; border-color: var(--ui-ink) !important; color: #fff !important; }
 .end-screen .hint { margin-top: 20px; opacity: 0; transition: opacity 0.6s; animation: none; }
 .end-screen .hint.show { opacity: 1; }
@@ -1177,7 +1178,8 @@ const CONFIG = {
   endAfterSent: 1800,     // how long "Sent to teacher." shows before the end screen
 
   // ---------- End screen ----------
-  endSpaceLock: 2500,     // spacebar ignored this long, so a stray press can't wipe the result
+  endSpaceLock: 800,      // spacebar ignored this long, so a stray press can't wipe the result
+  endScanSpeed: 2000,     // end screen: how long the highlight stays on "New question" / "Try again"
 
   // ---------- Camera input (only after "Use camera instead of switch") ----------
   gaze: {
@@ -3057,7 +3059,8 @@ function showEnd() {
   endScreen.classList.add("show");
   const hint = document.getElementById("endHint");
   hint.classList.remove("show");
-  setTimeout(() => { if (session.screen === "end") { hint.classList.add("show"); startEndScan(); } }, CONFIG.endSpaceLock);
+  hint.classList.add("show");
+  startEndScan();           // the highlight is there straight away
 }
 
 // End screen scanning: the highlight moves back and forth between
@@ -3069,7 +3072,7 @@ function startEndScan() {
   stopEndScan();
   endScan.index = 0; renderEndScan();
   endScan.timer = setInterval(() => { endScan.index = 1 - endScan.index; renderEndScan(); },
-    CONFIG.levels[session.level].space.scanSpeed || CONFIG.scanSpeed);
+    CONFIG.endScanSpeed);
 }
 function stopEndScan() { clearInterval(endScan.timer); endScan.timer = null; endScan.index = -1; renderEndScan(); }
 function chooseEnd(i) { stopEndScan(); if (i === 0) tryAgain(); else resetRun(true); }
@@ -3187,7 +3190,7 @@ document.addEventListener("keydown", e => {
   if (session.screen === "intro") { chooseLevel(); return; }
   if (session.screen === "choose") { begin(); return; }
   if (session.screen === "end") {
-    if (endScan.index >= 0) chooseEnd(endScan.index);
+    if (endScan.index >= 0 && Date.now() - session.endShownAt > CONFIG.endSpaceLock) chooseEnd(endScan.index);
     return;
   }
   if (gaze.active) gazeSelect(gaze.zone);   // camera mode: choose the zone you're facing now
