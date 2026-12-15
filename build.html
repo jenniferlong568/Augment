@@ -319,6 +319,10 @@ body.takeover .strip, body.sent .strip { flex: 1; min-height: 0; font-size: clam
 }
 .status.show { opacity: 1; }
 .status-wrap { position: relative; height: 0; }
+/* Once sent, "Sent to teacher." gets its own line, so the "Done for you" links never sit on top of it */
+body.sent .status-wrap { height: auto; flex-shrink: 0; display: flex; justify-content: flex-end; margin: 6px 40px 0; }
+body.sent .status { position: static; margin: 0; }
+body.sent .actions { flex-shrink: 0; row-gap: 12px; }
 
 /* ---------- Gaze mode: 6 large zones over the board ---------- */
 /* Shown only while the camera sees a face. The scanning board hides. */
